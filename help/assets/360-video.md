@@ -54,7 +54,7 @@ Amostra de ![360 vídeos com a estação espacial internacional flutuando no esp
 
 Você pode usar o Adobe Premiere Pro para exibir e editar a gravação 360/VR. Por exemplo, você pode adicionar logotipos, texto, efeitos ou transições.
 
-Consulte [Editar vídeo 360/VR](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html).
+Consulte [Editar vídeo 360/VR](https://helpx.adobe.com/br/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html).
 
 ## Fazer upload de ativos para uso com o visualizador de vídeo 360 {#uploading-assets-for-use-with-the-video-viewer}
 
