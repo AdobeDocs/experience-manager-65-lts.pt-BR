@@ -21,10 +21,10 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 15c96637807ac180453fa042168f375f4077a143
 workflow-type: tm+mt
 source-wordcount: '392'
-ht-degree: 59%
+ht-degree: 56%
 ---
 # Perguntas frequentes técnicas sobre o AEM 6.5 LTS {#technical-faq}
 
@@ -42,7 +42,7 @@ Para conferir a documentação detalhada sobre a estrutura de verificação da i
 
 ### Suporte ao console do AEM Groovy
 
-A versão do console do AEM Groovy que estava sendo usada no AEM 6.5 pode não funcionar no AEM 6.5 LTS devido à ausência de dependências de guava. A versão mais recente com suporte do Console do AEM Groovy é [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip).
+A versão do console do AEM Groovy que estava sendo usada no AEM 6.5 não funciona no AEM 6.5 LTS devido à ausência de dependências de guava. A versão mais recente com suporte do Console do AEM Groovy é [19.0.8](https://github.com/orbinson/aem-groovy-console/releases/download/19.0.8/aem-groovy-console-all-19.0.8.zip).
 
 #### Configuração adicional necessária para o console do AEM Groovy
 
@@ -56,7 +56,7 @@ Se você estiver usando o Console do AEM Groovy, deverá adicionar explicitament
 
 Sim, o AEM 6.5 LTS é compatível com a sincronização de usuários. Não houve nenhuma mudança na funcionalidade de sincronização de usuários entre o AEM 6.5 e o 6.5 LTS.
 
-### O Uber JAR do Maven Central parece estar corrompido. Qual é o problema?
+### O Uber JAR no Maven Central parece estar corrompido. Qual é o problema?
 
 Verifique se você está usando o Uber JAR com o classificador `apis`. Observe que a estrutura de empacotamento do Uber JAR mudou no AEM 6.5 LTS. Para mais informações, consulte [Atualizar a versão Uber Jar do do AEM](/help/sites-deploying/upgrading-code-and-customizations.md#update-the-aem-uber-jar-version).
 

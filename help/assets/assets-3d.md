@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: cb91d24c8751611a089f6624379a50c555914f61
 workflow-type: tm+mt
-source-wordcount: '2419'
+source-wordcount: '2410'
 ht-degree: 2%
 ---
 # Trabalhar com ativos 3D no Dynamic Media {#working-with-three-d-assets-dm}
@@ -62,15 +62,15 @@ Consulte também [formatos 3D compatíveis](/help/assets/assets-formats.md).
 
 ## Início rápido: ativos 3D no Dynamic Media {#quick-start-three-d}
 
-A descrição do fluxo de trabalho passo a passo a seguir foi projetada para ajudar você a começar a usar rapidamente os ativos 3D no modo Dynamic Media - Scene7.
+A descrição do fluxo de trabalho passo a passo a seguir foi projetada para ajudar você a começar a trabalhar com ativos 3D no modo Dynamic Media—Scene7.
 
 >[!IMPORTANT]
 >
->Os ativos 3D não são compatíveis com o Dynamic Media - modo híbrido.
+>Os ativos 3D não são compatíveis com o Dynamic Media — modo híbrido.
 
-Antes de trabalhar com ativos 3D no Dynamic Media, verifique se o administrador do Experience Manager já ativou e configurou os serviços de nuvem do Dynamic Media no modo Dynamic Media - Scene7.
+Antes de trabalhar com ativos 3D no Dynamic Media, verifique se o administrador do Experience Manager já ativou e configurou os serviços de nuvem do Dynamic Media no modo Dynamic Media—Scene7.
 
-Consulte [Configurar os serviços em nuvem do Dynamic Media](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services) em Configuração do Dynamic Media - modo Scene7 e [Solução de problemas do Dynamic Media - modo Scene7](/help/assets/troubleshoot-dms7.md).
+Consulte [Configurar Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services) em Configuração do Dynamic Media — modo Scene7 e [Solução de problemas do Dynamic Media — modo Scene7](/help/assets/troubleshoot-dms7.md).
 
 1. **Carregar ativos 3D**
 
@@ -104,19 +104,19 @@ Consulte [Configurar os serviços em nuvem do Dynamic Media](/help/assets/config
 
 Esta seção descreve como visualizar e interagir com ativos 3D de duas maneiras diferentes: na página Detalhes do ativo e no componente Mídia 3D no Experience Manager Sites.
 
-O visualizador 3D interativo inclui, entre outras coisas, uma coleção de controles interativos de câmera que permitem que você orbite, amplie e desloque o ativo 3D.
+O visualizador 3D interativo inclui uma coleção de controles interativos de câmera que permitem que você orbite, amplie e desloque o ativo 3D.
 
-O tempo necessário para abrir um ativo 3D na exibição de página Detalhes do ativo depende de vários fatores. Esses fatores incluem coisas como as seguintes:
+O tempo necessário para abrir um ativo 3D na exibição de página Detalhes do ativo depende de vários fatores. Esses fatores incluem:
 
 * Largura de banda do servidor.
-* Latências no servidor
+* Latências no servidor.
 * Complexidade da imagem.
 
-Além disso, os recursos do computador cliente - como estação de trabalho, notebook ou dispositivo de toque móvel - também são importantes ao manipular a câmera interativamente. Um sistema razoavelmente eficiente com boas capacidades gráficas pode tornar a experiência de visualização 3D interativa mais suave e favorável.
+Além disso, os recursos do computador cliente, como estação de trabalho, laptop ou dispositivo de toque móvel, também são importantes a serem considerados ao manipular a câmera interativamente. Um sistema razoavelmente eficiente com boas capacidades gráficas pode tornar a experiência de visualização 3D interativa mais eficiente.
 
 >[!TIP]
 >
->É possível abrir a predefinição do visualizador Dimensional no Editor de predefinições do visualizador para praticar a navegação em um ativo 3D sem precisar primeiro fazer upload de arquivos 3D. A predefinição do visualizador Dimensional tem um ativo 3D incorporado para você interagir.
+>Para praticar a navegação em um ativo 3D sem precisar fazer upload de arquivos 3D primeiro, é possível abrir a predefinição do visualizador Dimensional no Editor de predefinições do visualizador. A predefinição do visualizador Dimensional tem um ativo 3D incorporado para você interagir.
 >
 >Consulte [Gerenciar predefinições do visualizador](/help/assets/managing-viewer-presets.md).
 
@@ -133,7 +133,7 @@ Consulte também [Visualizar ativos usando a interface de software](/help/assets
 1. No Experience Manager, na página **[!UICONTROL Navegação]**, vá para **[!UICONTROL Assets]** > **[!UICONTROL Arquivos]**.
 1. Próximo ao canto superior direito da página, na lista suspensa **[!UICONTROL Exibir]**, selecione **[!UICONTROL Exibição de Cartão]**.
 1. Navegue até um ativo 3D que deseja visualizar.
-1. Selecione o cartão do ativo 3D.
+1. Select o cartão do ativo 3D.
 1. Na página da exibição de detalhes do ativo 3D, siga um destes procedimentos:
 
    | Exibir | Descrição | Ação do mouse | Ação da tela de toque |
@@ -184,22 +184,22 @@ O Dynamic Media inclui um componente de Mídia 3D do Dynamic Media que pode ser 
 
 * [Adicionar o componente de Mídia 3D ao modelo de página](#adding-three-d-media-component-to-page-template)
 * [Adicionar o componente de Mídia 3D a uma página da Web](#adding-the-three-d-media-component-to-a-web-page)
-  * [Opcional - Configurar o componente de Mídia 3D](#configuring-the-three-d-component)
+  * [Opcional — Configurar o componente de Mídia 3D](#configuring-the-three-d-component)
 * [Atribuir um ativo 3D ao componente de Mídia 3D](#assigning-a-three-d-asset-to-the-component)
 
 ## Adicionar o componente de Mídia 3D ao modelo de página {#adding-three-d-media-component-to-page-template}
 
 1. Navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Geral]** > **[!UICONTROL Modelos]**.
 1. Navegue até o modelo de página em que deseja ativar o componente 3D e selecione o modelo.
-1. Selecione **[!UICONTROL Editar]** para poder abrir o modelo.
+1. Select **[!UICONTROL Edite]** para poder abrir o modelo.
 1. Próximo ao canto superior direito da página, no menu suspenso, selecione o modo **[!UICONTROL Estrutura]**, se ele ainda não estiver ativo.
 
    ![3d-estrutura-componente-de-mídia](/help/assets/assets-dm/3d-media-component-structure.png)
 
-1. Selecione uma área vazia na região **[!UICONTROL Contêiner de layout]** para selecioná-la e abrir sua barra de ferramentas associada.
+1. Select uma área vazia na região **[!UICONTROL Contêiner de layout]** para que você a selecione e abra sua barra de ferramentas associada.
 1. Na barra de ferramentas, selecione o ícone **[!UICONTROL Política]** para abrir o **[!UICONTROL Editor de Políticas]**.
 1. Na seção **[!UICONTROL Propriedades]**, na guia **[!UICONTROL Componentes Permitidos]**, navegue até **[!UICONTROL Dynamic Media]**, expanda a lista e verifique a **[!UICONTROL 3D Media]**.
-1. Selecione **[!UICONTROL Concluído]** para salvar as alterações e fechar o **[!UICONTROL Editor de Políticas]**.
+1. Select **[!UICONTROL Concluído]** para salvar as alterações e fechar o **[!UICONTROL Editor de Políticas]**.
 
    Agora é possível inserir o componente de Mídia 3D do Dynamic Media em todas as páginas que usam esse modelo.
 
@@ -207,16 +207,16 @@ O Dynamic Media inclui um componente de Mídia 3D do Dynamic Media que pode ser 
 
 Se você usa o Experience Manager como sistema de gerenciamento de conteúdo da Web, é possível adicionar ativos 3D às páginas da Web por meio do componente de Mídia 3D.
 
-Consulte também [Adicionar ativos do Dynamic Media nas páginas](/help/assets/adding-dynamic-media-assets-to-pages.md).
+Consulte também [Adicionar o Dynamic Media Assets nas páginas](/help/assets/adding-dynamic-media-assets-to-pages.md).
 
 **Para adicionar o componente de Mídia 3D em uma página da Web:**
 
 1. Abra o Experience Manager Sites e selecione a página da Web à qual deseja adicionar o componente de Mídia 3D dinâmica.
-1. Selecione o ícone **[!UICONTROL Editar]** (lápis) para abrir a página no editor de páginas. Verifique se o modo **[!UICONTROL Editar]** está selecionado próximo ao canto superior direito da página.
+1. Select o ícone **[!UICONTROL Editar]** (lápis) para que você possa abrir a página no editor de páginas. Verifique se o modo **[!UICONTROL Editar]** está selecionado próximo ao canto superior direito da página.
 
    ![3d-media-component-add](/help/assets/assets-dm/3d-media-component-edit.png)
 
-1. Na barra de ferramentas, selecione o ícone Painel lateral para alternar ou &quot;ativar&quot; a exibição do painel.
+1. Na barra de ferramentas, selecione o ícone Painel lateral para alternar ou ativar a exibição do painel.
 
 1. No painel lateral, selecione o ícone de sinal de mais para abrir a lista **[!UICONTROL Componentes]**.
 
@@ -231,7 +231,7 @@ Consulte [Atribuir um ativo 3D ao componente de Mídia 3D](#assigning-a-three-d-
 ### Opcional - Configurar o componente de Mídia 3D {#configuring-the-three-d-component}
 
 1. No editor de páginas do Experience Manager Sites, selecione o componente **[!UICONTROL Visualizador de mídia 3D]** que você adicionou anteriormente à página.
-1. Selecione o ícone (chave inglesa) **[!UICONTROL Configuração]** para abrir a caixa de diálogo de configuração do componente.
+1. Select o ícone (chave inglesa) **[!UICONTROL Configuração]** para que você possa abrir a caixa de diálogo de configuração do componente.
 
    ![3d-media-component-config](/help/assets/assets-dm/3d-media-component-config.png)
 
@@ -270,7 +270,7 @@ Na **[!UICONTROL Exibição de cartão]**, um pequeno ícone de globo aparece lo
 
 Se você usar o Experience Manager como o WCM, use esse método de publicação para adicionar os ativos do Dynamic Media 3D diretamente na página da Web.
 
-Consulte também [Publicar ativos do Dynamic Media](publishing-dynamicmedia-assets.md).
+Consulte também [Publicar no Dynamic Media Assets](publishing-dynamicmedia-assets.md).
 
 Consulte também [Publicar páginas](/help/sites-authoring/publishing-pages.md).
 
@@ -281,19 +281,19 @@ Consulte também [Publicar páginas](/help/sites-authoring/publishing-pages.md).
 
    ![3d-asset-quick-publish](/help/assets/assets-dm/3d-asset-quick-publish.png)
 
-1. Selecione **[!UICONTROL Fechar]** para sair da caixa de diálogo e retornar à página de detalhes do ativo.
+1. Select **[!UICONTROL Fechar]** para sair da caixa de diálogo e retornar à página de detalhes do ativo.
 1. Na lista suspensa à esquerda do nome do arquivo do ativo 3D, selecione **[!UICONTROL Representações]**.
 
    ![3d-asset-renditions](/help/assets/assets-dm/3d-asset-renditions.png)
 
-1. Selecione **[!UICONTROL original]**. Quando um ativo 3D é publicado (ou &quot;ativado&quot;), o botão **[!UICONTROL URL]** é exibido próximo ao canto inferior esquerdo da página se todas as condições de ativos 3D a seguir forem atendidas:
+1. Select **[!UICONTROL original]**. Quando um ativo 3D é publicado (ou &quot;ativado&quot;), o botão **[!UICONTROL URL]** é exibido próximo ao canto inferior esquerdo da página se todas as condições de ativos 3D a seguir forem atendidas:
    * O ativo 3D é um formato compatível (GLB, OBJ, STL e USDZ).
    * O ativo 3D foi assimilado no Sistema de produção de imagem (IPS) do Dynamic Media.
    * O ativo 3D é publicado.
 
    ![3d-asset-url](/help/assets/assets-dm/3d-asset-url.png)
 
-1. Selecione **[!UICONTROL URL]** para exibir a URL de produção direta do ativo 3D, que pode ser copiada e usada em páginas da Web.
+1. **[!UICONTROL URL]** do Select para exibir a URL de produção direta do ativo 3D, que você pode copiar e usar em páginas da Web.
 
 ### Métodos alternativos para publicar ativos do Dynamic Media 3D usando o visualizador Dimensional {#alternate-publish-methods}
 
