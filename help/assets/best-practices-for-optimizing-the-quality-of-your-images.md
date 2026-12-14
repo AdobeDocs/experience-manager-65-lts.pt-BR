@@ -22,14 +22,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 65d084d16fde8600a9561cd94c84c8a78d9b4258
 workflow-type: tm+mt
-source-wordcount: '1506'
-ht-degree: 4%
+source-wordcount: '1451'
+ht-degree: 5%
 ---
 # Práticas recomendadas para otimização da qualidade de imagens no Dynamic Media {#best-practices-for-optimizing-the-quality-of-your-images}
 
-A otimização da qualidade da imagem pode ser um processo demorado, pois muitos fatores contribuem para a obtenção de resultados aceitáveis. O resultado é parcialmente subjetivo porque os indivíduos percebem a qualidade da imagem de forma diferente. A experimentação estruturada é fundamental.
+A otimização da qualidade da imagem pode ser um processo demorado, pois muitos fatores contribuem para a obtenção de resultados aceitáveis. O resultado é parcialmente subjetivo porque os indivíduos percebem a qualidade da imagem de forma diferente. Testes estruturados são essenciais.
 
 O Adobe Experience Manager inclui mais de 100 comandos de entrega de imagem do Dynamic Media para ajustar e otimizar imagens e renderizar resultados. As diretrizes a seguir podem ajudar você a simplificar o processo e obter bons resultados rapidamente usando alguns comandos essenciais e práticas recomendadas.
 
@@ -37,7 +37,7 @@ O Adobe Experience Manager inclui mais de 100 comandos de entrega de imagem do D
 
 * JPG ou PNG são as melhores opções para fornecer imagens em boa qualidade e com tamanho e peso gerenciáveis.
 * Se nenhum comando format for fornecido no URL, o padrão do Dynamic Media Image Delivery é JPG para entrega.
-* O JPG é compactado a uma proporção de 10:1 e geralmente produz arquivos de imagem menores. O PNG é compactado em uma proporção de aproximadamente 2:1, exceto às vezes, como quando as imagens contêm um fundo branco. Geralmente, porém, os tamanhos dos arquivos PNG são maiores que os arquivos JPG.
+* O JPG é compactado a uma proporção de 10:1 e geralmente produz arquivos de imagem menores. O PNG é compactado em uma proporção de aproximadamente 2:1, exceto às vezes quando as imagens têm planos de fundo brancos. Normalmente, porém, os tamanhos dos arquivos PNG são maiores que os de um JPEG.
 * O JPG usa compactação com perdas, o que significa que os elementos de imagem (pixels) são soltos durante a compactação. Por outro lado, o PNG usa compactação sem perdas.
 * O JPG geralmente compacta imagens fotográficas com melhor fidelidade do que imagens sintéticas com bordas nítidas e contraste.
 * Se as imagens contiverem transparência, use PNG, pois o JPG não oferece suporte a essa transparência.
@@ -48,14 +48,14 @@ Como prática recomendada para o formato de imagem, comece com a configuração 
 
 Reduzir dinamicamente o tamanho da imagem é uma das tarefas mais comuns. Envolve a especificação do tamanho e, opcionalmente, o modo de redução da resolução usado para diminuir a escala da imagem.
 
-* Para dimensionamento de imagem, a melhor e mais simples abordagem é usar `&wid=<value>` e `&hei=<value>,` ou apenas `&hei=<value>`. Esses parâmetros definem automaticamente a largura da imagem de acordo com a taxa de proporção.
-* `&resMode=<value>`controla o algoritmo usado para reduzir a resolução. Comece com `&resMode=sharp2`. Esse valor fornece a melhor qualidade de imagem. Embora o uso da redução de resolução `value =bilin` seja mais rápido, geralmente resulta no uso de alias de artefatos.
+* Para dimensionamento de imagem, use `&wid=<value>` e `&hei=<value>`. Esses parâmetros definem automaticamente a largura da imagem de acordo com a taxa de proporção.
+* Use `&resMode=<value>` para controlar o algoritmo usado para reduzir a resolução. Comece com `&resMode=sharp2`. Esse valor fornece a melhor qualidade de imagem. Embora o uso da redução de resolução `value=bilin` seja mais rápido, ele geralmente resulta em artefatos de suavização.
 
-Como prática recomendada para dimensionamento de imagem, use `&wid=<value>&hei=<value>&resMode=sharp2` ou `&hei=<value>&resMode=sharp2`
+Como prática recomendada para dimensionamento de imagem, use `&wid=<value>&hei=<value>&resMode=sharp2`. `&hei=<value>&resMode=sharp2`
 
 ## Práticas recomendadas para nitidez de imagem {#best-practices-for-image-sharpening}
 
-A nitidez de imagem é o aspecto mais complexo de controlar imagens no seu site e no qual muitos erros são cometidos. Reserve tempo para saber mais sobre como a nitidez e o mascaramento sem nitidez funcionam no Experience Manager, consultando os seguintes recursos úteis:
+A nitidez de imagem é o aspecto mais complexo de controlar imagens no seu site e onde ocorrem muitos problemas. Para saber mais sobre como a nitidez e o mascaramento sem nitidez funcionam no Experience Manager, consulte os seguintes recursos úteis:
 
 Informe oficial de práticas recomendadas [Nitidez de imagens no Adobe Dynamic Media Classic](/help/assets/assets/sharpening_images.pdf), que também se aplica ao Experience Manager.
 
@@ -64,19 +64,19 @@ To be reviewed and updated: Broken link.
 See also [Sharpening an image with unsharp mask](https://helpx.adobe.com/photoshop/atv/cs6-tutorials/sharpening-an-image-with-unsharp-mask.html).
 -->
 
-Com o Experience Manager, você pode ajustar a nitidez de imagens na assimilação, no delivery ou em ambos. No entanto, geralmente, ajuste a nitidez de imagens usando apenas um método ou outro, mas não ambos. A nitidez de imagens no delivery, em um URL, normalmente fornece os melhores resultados.
+Com o Experience Manager, você pode tornar as imagens mais nítidas durante a assimilação, a entrega ou ambas. No entanto, geralmente, você deve ajustar a nitidez das imagens usando apenas um método, não ambos. A nitidez de imagens na entrega usando um URL normalmente fornece os melhores resultados.
 
 Há dois métodos de nitidez de imagem que podem ser usados:
 
-* Nitidez simples ( `&op_sharpen`) - Semelhante ao filtro de nitidez usado no Photoshop, a nitidez simples aplica a nitidez básica à exibição final da imagem após o redimensionamento dinâmico. No entanto, esse método não é configurável pelo usuário. A prática recomendada é não usar &amp;op_sharpen, a menos que seja necessário.
-* Mascaramento sem nitidez ( `&op_USM`) - O mascaramento sem nitidez é um filtro de nitidez padrão do setor. A prática recomendada é tornar mais nítidas as imagens com mascaramento sem nitidez, seguindo as diretrizes abaixo. O mascaramento sem nitidez permite controlar os três parâmetros a seguir:
+* Nitidez simples usando `&op_sharpen`. Ela aplica nitidez básica à exibição final da imagem após o redimensionamento dinâmico. No entanto, esse método não é configurável pelo usuário. Use &amp;op_sharpen apenas quando necessário.
+* Mascaramento sem nitidez usando `&op_USM`. Ela aplica a máscara não nítida, um filtro de nitidez padrão do setor. Nitidez de imagens com mascaramento sem nitidez seguindo as diretrizes abaixo. O mascaramento sem nitidez permite controlar os três parâmetros a seguir:
 
   * `&op_sharpen=amount,radius,threshold`
 
     * **[!UICONTROL *quantidade *]**(0-5, intensidade do efeito.)
     * **[!UICONTROL *raio *]**(0-250, largura das &quot;linhas de nitidez&quot; desenhadas ao redor do objeto com nitidez, conforme medido em pixels.)
 
-    Lembre-se de que o raio e a quantidade dos parâmetros funcionam uns contra os outros. A redução do raio pode ser compensada pelo aumento da quantidade. O raio permite um controle mais fino, pois um valor mais baixo aplica nitidez apenas aos pixels da borda, enquanto um valor mais alto aplica nitidez a uma faixa mais ampla de pixels.
+    Observe que os parâmetros `radius` e `amount` têm efeitos opostos. Você pode compensar a redução de `radius` aumentando `amount`. O raio permite um controle mais fino, pois um valor mais baixo aplica nitidez apenas aos pixels da borda, enquanto um valor mais alto aplica nitidez a uma faixa mais ampla de pixels.
 
     * **[!UICONTROL *limite *]**(0-255, sensibilidade de efeito.)
 
@@ -97,29 +97,29 @@ Como prática recomendada, comece com o parâmetro Tirar nitidez do raio da más
 * **[!UICONTROL Impressão deslocada (266-300 ppi)]** - 0,7-1,0 pixels
 * **[!UICONTROL Impressão da tela de desenho (150 ppi)]** - 1,5-2,0 pixels
 
-Aumente gradualmente a quantidade de 1,75 para 4. Se a nitidez ainda não for a desejada, aumente o raio em um ponto decimal e execute a quantidade novamente de 1,75 para 4. Repita conforme necessário.
+Aumente gradualmente a quantidade de 1,75 para 4. Se a nitidez ainda não for o resultado desejado, aumente o raio em um incremento decimal e defina a quantidade novamente de 1,75 para 4. Repita conforme necessário.
 
 Deixe a configuração de parâmetro monocromático em 0.
 
 ### Práticas recomendadas para compactação JPEG (`&qlt=`) {#best-practices-for-jpeg-compression-qlt}
 
 * Esse parâmetro controla a qualidade da codificação do JPG. Um valor mais alto significa uma imagem de qualidade superior, mas um tamanho de arquivo grande; como alternativa, um valor mais baixo significa uma imagem de qualidade inferior, mas um tamanho de arquivo menor. O intervalo desse parâmetro é de 0 a 100.
-* Para otimizar a qualidade, não defina o valor do parâmetro como 100. A diferença entre uma configuração de 90 ou 95 e 100 é quase imperceptível, mas 100 aumenta desnecessariamente o tamanho do arquivo de imagem. Portanto, para otimizar a qualidade, mas evitar que os arquivos de imagem fiquem muito grandes, defina o `qlt= value` como 90 ou 95.
-* Para otimizar um tamanho de arquivo de imagem pequeno, mas manter a qualidade da imagem em um nível aceitável, defina o `qlt= value` como 80. Valores abaixo de 70 a 75 resultam em degradação significativa da qualidade da imagem.
-* Como prática recomendada, para ficar no meio, defina o `qlt= value` como 85 para ficar no meio.
-* Usando o sinalizador de croma em `qlt=`
+* Para otimizar a qualidade, não defina o valor do parâmetro como 100. A diferença entre uma configuração de 90 ou 95 e 100 é quase imperceptível, mas 100 aumenta desnecessariamente o tamanho do arquivo de imagem. Portanto, para otimizar a qualidade, mas evitar que os arquivos de imagem fiquem muito grandes, defina o valor `qlt=` como 90 ou 95.
+* Para otimizar um tamanho de arquivo de imagem pequeno, mas manter a qualidade da imagem em um nível aceitável, defina o valor `qlt=` como 80. Valores abaixo de 70 a 75 resultam em degradação significativa da qualidade da imagem.
+* Como prática recomendada, defina o valor `qlt=` como 85.
+* Usando o sinalizador chroma com `qlt=`.
 
   * O parâmetro `qlt=` tem uma segunda configuração que permite ativar a redução de resolução de cromaticidade de RGB usando o valor `,1` ou desativado usando o valor `,0`.
-  * Para simplificar, comece com a redução de resolução de cromaticidade do RGB desativada (`,0`). Essa configuração geralmente resulta em melhor qualidade de imagem, especialmente para imagens sintéticas com muitas bordas e contraste nítidos.
+  * Comece com a redução de resolução de cromaticidade do RGB desativada (`,0`). Essa configuração geralmente resulta em melhor qualidade de imagem, especialmente para imagens sintéticas com muitas bordas e contraste nítidos.
 
 Como prática recomendada para a compactação JPG, use `&qlt=85,0`.
 
 ## Práticas recomendadas para dimensionamento do JPEG (`&jpegSize=`) {#best-practices-for-jpeg-sizing-jpegsize}
 
-jpegSize é um parâmetro útil se você quiser garantir que uma imagem não exceda um determinado tamanho para ser entregue a dispositivos que tenham memória limitada.
+jpegSize é um parâmetro útil. Use-a para garantir que uma imagem não exceda um determinado tamanho. Esse parâmetro é para dispositivos com memória limitada.
 
 * Este parâmetro está definido em quilobytes (`jpegSize=&lt;size_in_kilobytes&gt;`). Ele define o tamanho máximo permitido para a entrega de imagens.
-* `&jpegSize=` interage com o parâmetro de compactação JPG `&qlt=`. Se a resposta do JPG com o parâmetro de compactação JPG especificado (`&qlt=`) não exceder o valor jpegSize, a imagem será retornada com `&qlt=` conforme definido. Caso contrário, `&qlt=` é diminuído gradualmente até que a imagem se ajuste ao tamanho máximo permitido ou até que o sistema determine que não é possível ajustá-la e retorne um erro.
+* O uso de `&jpegSize=` interage com o parâmetro de compactação JPG `&qlt=`. Se a resposta do JPG com o parâmetro de compactação JPG especificado (`&qlt=`) não exceder o valor jpegSize, a imagem será retornada com `&qlt=` conforme definido. Caso contrário, `&qlt=` é diminuído gradualmente até que a imagem se ajuste ao tamanho máximo permitido ou até que o sistema determine que não é possível ajustá-la e retorne um erro.
 
 Como prática recomendada, defina `&jpegSize=` e adicione o parâmetro `&qlt=` se estiver entregando imagens do JPG a dispositivos com memória limitada.
 
@@ -129,14 +129,14 @@ Como prática recomendada, para atingir uma alta qualidade de imagem e um tamanh
 
 `fmt=jpg&qlt=85,0&resMode=sharp2&op_usm=1.75,0.3,2,0`
 
-Esta combinação de produtos de configurações excelentes resultados na maioria das circunstâncias.
+Essa combinação de configurações produz excelentes resultados na maioria das circunstâncias.
 
-Se a imagem exigir mais otimização, ajuste gradualmente os parâmetros de nitidez (mascaramento sem nitidez), começando com um raio definido como 0,2 ou 0,3. Em seguida, aumente gradualmente o valor de 1,75 para no máximo 4 (equivalente a 400% no Photoshop). Verifique se o resultado desejado foi atingido.
+Se a imagem exigir mais otimização, ajuste gradualmente os parâmetros de nitidez (mascaramento sem nitidez), começando com um raio definido como 0,2 ou 0,3. Em seguida, aumente gradualmente o valor de 1,75 para no máximo 4 (equivalente a 400% no Adobe Photoshop). Verifique se o resultado desejado foi atingido.
 
-Se os resultados da nitidez ainda não forem satisfatórios, aumente o raio em incrementos decimais. Para cada incremento decimal, reinicie o valor em 1,75 e aumente gradualmente para 4. Repita esse processo até atingir o resultado desejado. Embora os valores acima sejam uma abordagem validada pelos estúdios de criação, lembre-se de que você pode começar com outros valores e seguir outras estratégias. Se os resultados são satisfatórios para você ou não é uma questão subjetiva, portanto, a experimentação estruturada é fundamental.
+Se os resultados da nitidez ainda não forem satisfatórios, aumente o raio em incrementos decimais. Para cada incremento decimal, reinicie o valor em 1,75 e aumente gradualmente para 4. Repita esse processo até atingir o resultado desejado. Embora os valores acima sejam uma abordagem validada pelos estúdios de criação, é possível começar com outros valores e seguir outras abordagens. Se os resultados são satisfatórios para você ou não é uma questão subjetiva; portanto, é necessário um teste estruturado.
 
 À medida que você experimenta, as seguintes sugestões gerais podem ser úteis para otimizar ainda mais seu fluxo de trabalho:
 
-* Experimente e teste diferentes parâmetros em tempo real, diretamente em um URL.
-* Como prática recomendada, lembre-se de agrupar comandos do Servidor de imagens do Dynamic Media em uma predefinição de imagem. Uma predefinição de imagem é basicamente uma macro de comando de URL com nomes predefinidos personalizados como `$thumb_low$` e `&product_high$`. O nome da predefinição personalizada em um caminho de URL chama essas predefinições. Essa funcionalidade ajuda a gerenciar comandos e configurações de qualidade para diferentes padrões de uso de imagens no site e reduz o comprimento geral dos URLs.
-* O Experience Manager também oferece maneiras mais avançadas de ajustar a qualidade da imagem, como aplicar nitidez às imagens na assimilação. Para casos de uso avançados em que há opções para ajustar e otimizar os resultados de renderização, o [Adobe Professional Services](https://business.adobe.com/br/customers/consulting-services/main.html) pode ajudá-lo com insight personalizado e práticas recomendadas.
+* Teste diferentes parâmetros em tempo real, usando diretamente um URL.
+* Como prática recomendada, lembre-se de agrupar comandos do Servidor de imagens do Dynamic Media em uma predefinição de imagem. Uma predefinição de imagem é um conjunto de macros de comando de URL com nomes predefinidos personalizados, como `$thumb_low$` e `&product_high$`. O nome da predefinição personalizada em um caminho de URL chama essas predefinições. Essa funcionalidade ajuda a gerenciar comandos e configurações de qualidade para diferentes padrões de uso de imagens no site e reduz o comprimento geral dos URLs.
+* O Experience Manager também oferece maneiras mais avançadas de ajustar a qualidade da imagem, como aplicar nitidez na assimilação. Para casos de uso avançados em que há opções para ajustar e otimizar os resultados de renderização, o [Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html) pode ajudá-lo com insight personalizado e práticas recomendadas.
