@@ -135,7 +135,7 @@ Consulte [Adicionar o Dynamic Media Assets às páginas](/help/assets/adding-dyn
    * Arraste o ponteiro do mouse pelo vídeo se desejar alterar o ângulo de visão da cena estática.
    * Clique no botão **[!UICONTROL Reproduzir]** do vídeo no Select se desejar iniciar a reprodução. Para alterar o ângulo de visão à medida que o vídeo é reproduzido, arraste o ponteiro do mouse sobre o vídeo.
 
-   ![Uma captura de tela da estação espacial internacional flutuando no espaço sideral com a Terra e o Sol em segundo plano ](assets/6_5_360video-preview-video360-social.png)*Uma captura de tela com 360 vídeos.*
+   ![Uma captura de tela da estação espacial internacional flutuando no espaço sideral com a Terra e o Sol em segundo plano &#x200B;](assets/6_5_360video-preview-video360-social.png)*Uma captura de tela com 360 vídeos.*
 
    * Na lista Visualizadores, selecione **[!UICONTROL Video360VR]**.
 
