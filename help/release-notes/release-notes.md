@@ -22,9 +22,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 5bc7e1ae18a7ee667241c2c82b55d3f32e71ce41
+source-git-commit: d6b2ed099ad237e14b752bb14d781c2376588324
 workflow-type: tm+mt
-source-wordcount: '7863'
+source-wordcount: '7862'
 ht-degree: 20%
 ---
 
@@ -83,7 +83,7 @@ Para obter a lista completa, consulte [Problemas corrigidos em 6.5 LTS, Service 
 
 ### [!DNL Sites]{#sites-65-LTS-SP3}
 
-* O AEM 6.5 LTS, Service Pack 3 inclui os pacotes Crosswalk, pacote de conteúdo, usuários do sistema, mapeamentos de usuário de serviço, opções de recurso e a configuração OSGi necessária. Novas instalações fornecem os pré-requisitos do Crosswalk automaticamente e exigem apenas configuração de tempo de execução específica do cliente. (SITES-41596)
+* O AEM 6.5 LTS, Service Pack 3 inclui os pacotes Crosswalk, pacote de conteúdo, usuários do sistema, mapeamentos de usuário de serviço, opções de recurso e a configuração OSGi necessária. As novas instalações fornecem os pré-requisitos do Crosswalk automaticamente e exigem apenas configuração de tempo de execução específica do cliente. (SITES-41596)
 * O AEM 6.5 LTS, Service Pack 3 atualiza o `cq-wcm-core` para oferecer suporte ao Crosswalk no Adobe Managed Services. A atualização adiciona a criação de modelo e o acesso ao Editor universal, além de remover códigos personalizados obsoletos e alternâncias de recursos. (SITES-37657)
 
 
@@ -118,7 +118,7 @@ Para obter a lista completa, consulte [Problemas corrigidos em 6.5 LTS, Service 
 * A navegação pelo teclado agora ignora os controles ocultos na barra de ferramentas Demográficos recolhida. Os usuários podem passar pela Visualização de layout sem encontrar opções indisponíveis na barra de ferramentas. (SITES-25304)
 * Os rótulos de texto na barra de ferramentas Demografia agora atendem aos requisitos mínimos de contraste durante a Visualização de layout. Os usuários podem ler rótulos como Recomendado com mais clareza no plano de fundo da barra de ferramentas. (SITES-25307)
 * A barra de ferramentas Demografia agora exibe indicadores de foco de botão com contraste suficiente. Os usuários podem identificar o controle ativo do Commerce, Persona ou Device durante a navegação pelo teclado. (SITES-25308)
-* A barra de ferramentas Editar layout usa um indicador de foco agrupado para o seletor de dispositivos. A estrutura inclui os controles relacionados do **Selecionar Dispositivo** e do **Girar Dispositivo** como parte do comportamento da barra de ferramentas pretendido. (SITES-25283)
+* A barra de ferramentas Editar layout usa um indicador de foco agrupado para o seletor de dispositivos. A estrutura inclui os controles relacionados do **Dispositivo Select** e do **Dispositivo de Rotação** como parte do comportamento da barra de ferramentas pretendido. (SITES-25283)
 * A barra de ferramentas Editar Layout não trunca mais o rótulo do **iPhone 8 Plus** quando os usuários selecionam outro dispositivo. O nome completo do dispositivo permanece visível em todos os estados do botão. (SITES-25284)
 * A régua Editar layout agora fornece contexto de medição aos leitores de tela. Os usuários ouvem um rótulo descritivo e o formato de medição em vez de uma série inexplicável de números. (SITES-25287)
 * A barra de ferramentas Editar Layout agora destaca o botão **Área de Trabalho** quando o modo de exibição de área de trabalho está ativo. O indicador visual deixa a seleção do dispositivo atual clara. (SITES-25290)
@@ -135,7 +135,7 @@ Para obter a lista completa, consulte [Problemas corrigidos em 6.5 LTS, Service 
 * Agora os títulos de componentes permanecem visíveis quando os usuários aumentam o espaçamento do texto. Títulos longos quebram automaticamente em vez de truncar ou sobrepor conteúdo próximo. (SITES-25219)
 * O botão **Editar** do painel lateral do Assets agora indica que ele abre uma nova guia do navegador. Indicações visuais e de leitores de tela preparam os usuários antes da navegação. (SITES-25220)
 * O Modo de anotação agora coloca o foco do teclado na barra de ferramentas de anotação quando ela é aberta. Usuários de teclado e leitor de tela podem se mover pelos controles em uma sequência lógica sem voltar do botão **Fechar**. (SITES-24996)
-* Os botões Selecionar para os campos Caminho e Tags não usam mais um ícone de caixa de seleção. O ícone atualizado mostra que o controle abre uma caixa de diálogo de seleção em vez de alterar um estado marcado. (SITES-25210)
+* Os botões Select para campos Caminho e Tags não usam mais um ícone de caixa de seleção. O ícone atualizado mostra que o controle abre uma caixa de diálogo de seleção em vez de alterar um estado marcado. (SITES-25210)
 * O campo Filtro, no painel Componentes do painel lateral, agora tem um rótulo acessível válido. Os leitores de tela anunciam a finalidade do campo em vez de depender de um ícone ou texto de espaço reservado. (SITES-25212)
 * O painel lateral do Assets agora oculta miniaturas decorativas de leitores de tela. Os usuários não ouvem mais o nome do ativo duas vezes ao navegar na grade de ativos. (SITES-25213)
 * Os botões de opção no painel Filtros agora exibem indicadores de foco com contraste suficiente. Os usuários do teclado podem rastrear o foco enquanto navegam pelas categorias de filtro. (SITES-24986)
@@ -150,14 +150,14 @@ Para obter a lista completa, consulte [Problemas corrigidos em 6.5 LTS, Service 
 * O texto do botão Excluir agora oferece contraste suficiente com o plano de fundo vermelho. Os usuários podem identificar a ação mais facilmente antes de confirmar a exclusão. (SITES-24772)
 * Os cartões de tela de desenho não expõem mais links de imagem e cabeçalho separados que levam ao mesmo destino. Um único link reduz interrupções duplicadas do teclado e anúncios repetidos do leitor de tela. (SITES-24947)
 * A Exibição de lista agora exibe o botão de movimento manual com maior destaque visual. O tamanho, o peso e o contraste atualizados dos ícones facilitam a localização e o uso do controle. (SITES-24951)
-* Os botões de cabeçalho agora fornecem nomes acessíveis concisos: Pesquisa, Aplicativos, Ajuda, Caixa de entrada e Usuário. Os leitores de tela não anunciam mais termos redundantes, como &quot;clicável&quot; ou &quot;gráfico&quot; durante a navegação pelo teclado. (SITES-24715)
+* Os botões de cabeçalho agora fornecem nomes acessíveis concisos: Pesquisa, Aplicativos, Ajuda, Caixa de entrada e Conta. Os leitores de tela não anunciam mais termos redundantes, como &quot;clicável&quot; ou &quot;gráfico&quot; durante a navegação pelo teclado. (SITES-24715)
 * Os links na Navegação do aplicativo agora exibem maior ênfase visual. O aumento do tamanho e do peso do texto melhora a legibilidade para usuários com pouca visão ou diferenças de visão por cores. (SITES-24723)
 * Agora os links da caixa de entrada usam a marcação de lista semântica. Os leitores de tela podem identificar os links como um grupo relacionado, anunciar a contagem de itens e oferecer suporte à navegação mais eficiente. (SITES-24730)
 * Os controles de dica de ferramenta na caixa de diálogo Preferências do usuário agora expõem nomes descritivos acessíveis. Os leitores de tela anunciam a finalidade de cada controle em vez de dizer &quot;em branco&quot; antes de ler o conteúdo da dica de ferramenta. (SITES-24732)
 * Cada ponto de referência do Trilho de filtro agora inclui um rótulo acessível exclusivo. Os leitores de tela podem distinguir o Painel de filtros de outras regiões da página e identificá-lo durante a navegação. (SITES-24686)
 * As caixas de diálogo do editor agora separam os botões Ajuda e Alternar tela cheia do elemento de cabeçalho. Os leitores de tela identificam esses controles interativos com precisão e não os anunciam mais como cabeçalhos. (SITES-24696)
 * O botão Relatório de CSV agora avisa os usuários antes de abrir uma nova guia do navegador. Seu rótulo acessível comunica o comportamento aos usuários de leitor de tela e teclado antes da ativação. (SITES-24704)
-* O painel Filtro agora carrega os rótulos para Pesquisas salvas e Selecionar diretório de pesquisa de forma consistente. O botão Filters não insere mais elementos de rótulo durante as interações de foco, teclado ou mouse. (SITES-24706)
+* O Trilho de filtros agora carrega os rótulos de Pesquisas salvas e Diretório de pesquisa da Select de forma consistente. O botão Filters não insere mais elementos de rótulo durante as interações de foco, teclado ou mouse. (SITES-24706)
 * Os botões Fechar e Remover localização agora fornecem destinos de toque maiores. Os usuários podem ativar qualquer um dos controles de forma mais confiável sem selecionar elementos adjacentes. (SITES-24530)
 * O botão Remover localização e seu indicador de foco agora atendem aos requisitos mínimos de contraste. Um contraste mais forte ajuda os usuários a identificar o controle e rastrear o foco do teclado. (SITES-24531)
 * Os iframes do editor agora incluem títulos descritivos na tela, nos painéis laterais, nas caixas de diálogo do componente e na pré-visualização de layout. Os leitores de tela podem identificar cada quadro quando o foco entra nele. (SITES-24650)
@@ -376,8 +376,8 @@ Os seguintes problemas foram corrigidos para o AEM Forms no JEE no 6.5 LTS Servi
 
 Para instalar o AEM Forms 6.5 LTS SP3 no JEE, siga estas etapas para:
 
-1. Instale o Service Pack usando o instalador do AEM Forms 6.5 LTS SP3 JEE para o seu servidor de aplicativos (baixe de [versões do AEM Forms](https://experienceleague.adobe.com/pt-br/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)) e siga os procedimentos padrão de instalação do AEM Forms no JEE.
-1. Atualize para o instalador mais recente do AEM Forms Workbench (disponível na mesma página [versões do AEM Forms](https://experienceleague.adobe.com/pt-br/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)).
+1. Instale o Service Pack usando o instalador do AEM Forms 6.5 LTS SP3 JEE para o seu servidor de aplicativos (baixe de [versões do AEM Forms](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)) e siga os procedimentos padrão de instalação do AEM Forms no JEE.
+1. Atualize para o instalador mais recente do AEM Forms Workbench (disponível na mesma página [versões do AEM Forms](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)).
 1. Se seu projeto usa a biblioteca do cliente SDK `adobe-livecycle-client.jar`, atualize-a no classpath do projeto. A última versão está disponível em `<AEM_Forms_Installation_dir>/sdk/client-libs/common/adobe-livecycle-client.jar`.
 
 #### Problemas conhecidos {#forms-known-issues-65-lts-sp3}
@@ -485,7 +485,7 @@ Os projetos de tradução agora mantêm contagens de status precisas à medida q
 #### Interface do usuário{#foundation-ui-65-lts-sp3}
 
 * O rótulo País/Região agora aparece no idioma de interface selecionado. As interfaces localizadas não exibem mais o rótulo em inglês. (NPR-43883)
-* A seleção de uma página irmã agora ativa **Selecionar** em seletores de caminho de vários campos compostos. Os autores podem confirmar o novo caminho sem aumentar a janela do navegador ou repetir a seleção. (GRANITE-69323)
+* Selecionar uma página irmã agora ativa o **Select** nos seletores de caminho de vários campos compostos. Os autores podem confirmar o novo caminho sem aumentar a janela do navegador ou repetir a seleção. (GRANITE-69323)
 
 
 <!-- #### WCM{#foundation-wcm-65-lts-sp3} -->
@@ -544,7 +544,7 @@ Veja também [Atualizar a versão do AEM Uber Jar](/help/sites-deploying/upgradi
 ### Atualizar {#upgrade}
 
 * Para mais detalhes sobre o procedimento de upgrade, consulte a [documentação de upgrade](/help/sites-deploying/upgrade.md).
-* Para obter instruções detalhadas de atualização, consulte o [Guia de atualização do AEM Forms 6.5 LTS SP1 no JEE](https://experienceleague.adobe.com/pt-br/docs/experience-manager-65-lts/content/forms/upgrade-aem-forms/upgrade)
+* Para obter instruções detalhadas de atualização, consulte o [Guia de atualização do AEM Forms 6.5 LTS SP1 no JEE](https://experienceleague.adobe.com/en/docs/experience-manager-65-lts/content/forms/upgrade-aem-forms/upgrade)
 
 ## Práticas recomendadas para as atualizações do Pacote de serviços do AEM 6.5 LTS
 
@@ -552,8 +552,8 @@ Veja também [Atualizar a versão do AEM Uber Jar](/help/sites-deploying/upgradi
 
 Aplicável a: clientes do AEM 6.5 LTS (no local) que instalam o Service Pack 3 (SP3). O SP3 é fornecido como um JAR de início rápido.
 
-**Por que esta prática de atualização é importante**
-O SP2 para o AEM 6.5 LTS é fornecido como um arquivo JAR do Quickstart, em vez de um ZIP para instalação pelo gerenciador de Pacotes. Os clientes locais atualizam substituindo o Quickstart JAR, extraindo-o e reiniciando. Este método é consistente com o procedimento de atualização padrão do Adobe.
+**Importância desta prática de atualização**
+O SP2 para o AEM 6.5 LTS é fornecido como um arquivo JAR do Quickstart, em vez de um ZIP para instalação pelo gerenciador de Pacotes. Os clientes locais atualizam substituindo o Quickstart JAR, desempacotando-o e reiniciando. Este método é consistente com o procedimento de atualização padrão do Adobe.
 
 
 **Fluxo de atualização recomendado (Autor ou Publicação)**
@@ -708,7 +708,7 @@ Para usar os seguintes recursos, instale o pacote `cq-dam-cfm-indices`:
 Baixe o pacote de índice [cq-dam-cfm-indices](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=%2Fcontent%2Fsoftware-distribution%2Fen%2Fdetails.html%2Fcontent%2Fdam%2Faem%2Fpublic%2Fcq-dam-cfm-indices-1.1.5.zip) do Portal de Distribuição de Software da Adobe.
 
 
-&#x200B;###
+###
 
 ### Falha de conexão do Dispatcher com o recurso somente SSL (corrigido no AEM 6.5 LTS SP1 e posterior){#ssl-only-feature}
 
@@ -748,5 +748,5 @@ Os seguintes arquivos zip contêm os documentos de texto que listam os pacotes O
 Estes sites só estão disponíveis para clientes. Se você for cliente e precisar de acesso, entre em contato com o seu gerente de conta da Adobe.
 
 * [Download do produto em licensing.adobe.com](https://licensing.adobe.com/)
-* [Fale com o suporte ao cliente da Adobe](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-customer-support-experience).
+* [Fale com o suporte ao cliente da Adobe](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-customer-support-experience).
 
