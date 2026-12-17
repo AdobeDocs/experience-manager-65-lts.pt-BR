@@ -22,9 +22,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
 workflow-type: tm+mt
-source-wordcount: '2530'
+source-wordcount: '2525'
 ht-degree: 0%
 ---
 # Definir configurações gerais do Dynamic Media
@@ -33,42 +33,42 @@ A definição de **[!UICONTROL Configurações Gerais do Dynamic Media]** só es
 
 * Você está executando o Dynamic Media no modo Scene7. Consulte [Habilitar Dynamic Media no modo Scene7](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode).
 * Você tem uma *Configuração existente* do **[!UICONTROL Dynamic Media]** (no **[!UICONTROL Cloud Services]**). Consulte [Criar uma configuração de Dynamic Media no Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services).
-* Você é um administrador de sistema da Experience Manager com privilégios de administrador.
+* Você é um administrador de sistema da Experience Manager com privilégios administrativos.
 
-As Configurações gerais do Dynamic Media são destinadas ao uso por desenvolvedores e programadores experientes de sites. O Adobe Dynamic Media recomenda que os usuários que alteram essas configurações de publicação estejam familiarizados com o Dynamic Media no Adobe Experience Manager e com a tecnologia básica de geração de imagens.
+As Configurações gerais do Dynamic Media são destinadas ao uso por desenvolvedores de sites e equipes de programação experientes. O Adobe Dynamic Media recomenda que os usuários que alteram essas configurações de publicação estejam familiarizados com o Dynamic Media no Adobe Experience Manager e com a tecnologia básica de geração de imagens.
 
-Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidores atribuídos à sua empresa. Esses servidores são usados para criar cadeias de caracteres de URL para o site e os aplicativos. Essas chamadas de URL são específicas da sua conta.
+Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidores atribuídos à sua empresa. Esses servidores são usados para criar cadeias de caracteres de URL para seu site e aplicativos. Essas chamadas de URL são específicas da sua conta.
 
-A página Configuração de publicação do Dynamic Media estabelece configurações padrão que determinam como os ativos são entregues dos servidores do Adobe Dynamic Media para sites ou aplicativos. Se nenhuma configuração for especificada, o servidor do Adobe Dynamic Media fornecerá um ativo de acordo com uma configuração padrão definida na página Configuração de publicação do Dynamic Media.
+A página Configuração de publicação do Dynamic Media estabelece configurações padrão que determinam como os ativos são entregues dos servidores do Adobe Dynamic Media para sites ou aplicativos. Se nenhuma configuração for especificada, o servidor do Adobe Dynamic Media fornecerá um ativo de acordo com a configuração padrão definida na página Configuração de publicação do Dynamic Media.
 
 Consulte também [Opcional - Configuração do Dynamic Media - Configurações do modo Scene7](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings) para obter mais tarefas de configuração opcionais.
 
 >[!NOTE]
 >
->Atualização do Dynamic Media Classic para o Dynamic Media no Adobe Experience Manager? As páginas Configurações gerais e [Configuração de publicação](/help/assets/dm-publish-settings.md) do Dynamic Media são pré-preenchidas com os valores obtidos da sua conta do Dynamic Media Classic. As exceções são todos os valores listados na área **[!UICONTROL Opções de carregamento padrão]** da página Configurações Gerais. Esses valores já estão no Experience Manager. Dessa forma, todas as alterações feitas em **[!UICONTROL Opções de carregamento padrão]**, em qualquer uma das cinco guias, por meio da interface do usuário do Experience Manager, serão refletidas no Dynamic Media, não no Dynamic Media Classic. Todas as outras configurações e valores na página Configurações gerais e na página [Configuração de publicação](/help/assets/dm-publish-settings.md) são mantidos entre o Dynamic Media Classic e o Dynamic Media no Experience Manager.
+>Atualização do Dynamic Media Classic para o Dynamic Media no Adobe Experience Manager? As páginas Configurações gerais e [Configuração de publicação](/help/assets/dm-publish-settings.md) do Dynamic Media são pré-preenchidas com os valores obtidos da sua conta do Dynamic Media Classic. As exceções são todos os valores listados na área **[!UICONTROL Opções de carregamento padrão]** da página Configurações Gerais. Esses valores já estão no Experience Manager. Dessa forma, todas as alterações feitas em **[!UICONTROL Opções de carregamento padrão]** nas cinco guias da interface do usuário do Experience Manager serão refletidas no Dynamic Media, em vez do Dynamic Media Classic. Todas as outras configurações e valores na página Configurações gerais e na página [Configuração de publicação](/help/assets/dm-publish-settings.md) são mantidos entre o Dynamic Media Classic e o Dynamic Media no Experience Manager.
 
 **Para definir as Configurações Gerais do Dynamic Media:**
 
 1. No modo Autor do Experience Manager, selecione o logotipo do Experience Manager para acessar o console de navegação global.
 1. No painel à esquerda, selecione o ícone Ferramentas e vá para **[!UICONTROL Assets]** > **[!UICONTROL Configurações gerais do Dynamic Media]**.
-1. Na página Servidor, defina o **[!UICONTROL Nome do Servidor Publicado]** e o **[!UICONTROL Nome do Servidor de Origem]** e use as cinco guias para configurar as opções de carregamento padrão para a Edição de Imagens e para arquivos Postscript, Photoshop, PDF e Illustrator.
+1. Na página Servidor, defina o **[!UICONTROL Nome do Servidor Publicado]** e o **[!UICONTROL Nome do Servidor de Origem]** e use as cinco guias para configurar as opções de carregamento padrão para a Edição de Imagens e para arquivos Postscript, Adobe Photoshop, PDF e Adobe Illustrator.
 
    * [Servidor](#server-general-setting)
    * [Carregar no aplicativo](#upload-to-application)
    * Guia [Edição de imagem](#image-editing-tab)
    * Guia [PostScript](#postscript-tab)
-   * Guia [Photoshop](#photoshop-tab)
+   * Guia [Adobe Photoshop](#photoshop-tab)
    * Guia [PDF](#pdf-tab)
-   * Guia [Illustrator](#illustrator-tab)
+   * Guia [Adobe Illustrator](#illustrator-tab)
 
    ![Página de configurações gerais do Dynamic Media](/help/assets/assets-dm/dm-general-settings.png)
-   *Página Configurações Gerais do Dynamic Media, com a guia **[!UICONTROL Edição de Imagem]**&#x200B;selecionada.*<br><br>
+   *Página Configurações Gerais do Dynamic Media, com a guia **[!UICONTROL Edição de Imagem]**selecionada.*<br><br>
 
 1. Quando terminar, próximo ao canto superior direito da página, selecione **[!UICONTROL Salvar]**.
 
 ## Servidor {#server-general-setting}
 
-Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidores atribuídos à sua empresa. Esses servidores são usados para criar cadeias de caracteres de URL para o site e os aplicativos. Essas chamadas de URL são específicas da sua conta.
+Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidores atribuídos à sua empresa. Esses servidores são usados para criar cadeias de caracteres de URL para seu site e aplicativos. Essas chamadas de URL são específicas da sua conta.
 
 | Opção | Descrição |
 | --- | --- |
@@ -79,7 +79,7 @@ Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidor
 
 * **[!UICONTROL Substituir imagens]**
 
-  O Adobe Dynamic Media não permite que dois arquivos tenham o mesmo nome. A ID do Adobe Dynamic Media de cada item (o nome da imagem menos a extensão do nome do arquivo) deve ser exclusiva. Devido a esta regra, **[!UICONTROL Carregar no Aplicativo]** tem uma substituição. O efeito exato dessa opção depende da opção &#39;Substituir imagens&#39; especificada que você escolheu. Essas opções especificam como as imagens de substituição são carregadas: se elas substituem as imagens originais ou se tornam imagens duplicadas. Imagens duplicadas são renomeadas com um `-1`. Por exemplo, `chair.tif` foi renomeado `chair-1.tif`. Essas opções afetam as imagens carregadas em uma pasta diferente da original ou as imagens com uma extensão de nome de arquivo diferente da original, como JPG, TIF ou PNG.
+  O Adobe Dynamic Media não permite que dois arquivos tenham o mesmo nome. A ID do Adobe Dynamic Media de cada item (o nome da imagem menos a extensão do nome do arquivo) deve ser exclusiva. Devido a esta regra, **[!UICONTROL Carregar no Aplicativo]** inclui uma opção de substituição. O efeito exato dessa opção depende da opção &#39;Substituir imagens&#39; especificada que você escolheu. Essas opções especificam como as imagens de substituição são carregadas: se elas substituem as imagens originais ou se tornam imagens duplicadas. Imagens duplicadas são renomeadas com um `-1`. Por exemplo, `chair.tif` foi renomeado `chair-1.tif`. Essas opções afetam as imagens carregadas em uma pasta diferente da original ou as imagens com uma extensão de nome de arquivo diferente da original, como JPG, TIF ou PNG.
 
   >[!NOTE]
   >
@@ -96,7 +96,7 @@ Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidor
 
   Controla a preservação de qualquer definição de corte manual existente.
 
-  Consulte também `preserveCrop` em [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html?lang=pt-BR) e [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html?lang=pt-BR), ambos no Guia de Referência de Visualizadores do Dynamic Media.
+  Consulte também `preserveCrop` em [UploadPostJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-upload-post-job.html) e [ReprocessAssetsJob](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-production-api/data-types/r-reprocess-assets-job.html), ambos no Guia de Referência de Visualizadores do Dynamic Media.
 
 ## Opções de upload padrão {#default-upload-options}
 
@@ -104,14 +104,14 @@ Na criação da conta, o Adobe Dynamic Media fornece automaticamente os servidor
 
 Esse filtro permite ajustar um efeito de filtro de nitidez na imagem final com resolução reduzida. Ela ajuda a controlar a intensidade do efeito, o raio do efeito (medido em pixels) e um limite de contraste ignorado.
 
-O efeito Tirar nitidez da máscara usa as mesmas opções do filtro Tirar nitidez da máscara do Photoshop. Ao contrário do que o nome sugere, Unsharp Mask é um filtro de nitidez.
+O efeito Tirar nitidez da máscara usa as mesmas opções do filtro Tirar nitidez da máscara do Adobe Photoshop. Tirar nitidez da máscara é um filtro de nitidez.
 
 | Opções de Tirar nitidez da máscara | Descrição |
 | --- | --- |
 | **[!UICONTROL Valor]** | Obrigatório.<br>Controla a quantidade de contraste aplicada aos pixels de borda.<br>Pense nisso como a intensidade do efeito. A principal diferença entre os valores de quantidade de Tirar nitidez da máscara no Adobe Dynamic Media e os valores de quantidade no Adobe Photoshop é que o Photoshop tem um intervalo de quantidade de 1% a 500%. Já no Adobe Dynamic Media, o intervalo de valores é de `0.0` a `5.0`. Um valor de 5,0 no Adobe Dynamic Media é o equivalente aproximado de 500% no Photoshop; um valor de 0,9 é o equivalente de 90% e assim por diante. |
 | **[!UICONTROL Raio]** | Obrigatório.<br>Controla o raio do efeito.<br>O intervalo de valores é de `0` a `250`. O efeito é executado em todos os pixels em uma imagem e irradia de todos os pixels em todas as direções. O raio é medido em pixels. Por exemplo, para obter um efeito de nitidez semelhante para uma imagem de 2000 x 2000 pixels e uma imagem de 500 x 500 pixels, você definiria um raio de dois pixels na imagem de 2000 x 2000 pixels. Em seguida, defina um valor de raio de um pixel na imagem de 500 x 500 pixels. Um valor maior é usado para uma imagem com mais pixels. |
 | **[!UICONTROL Limite]** | Obrigatório.<br>O limite é um intervalo de contraste ignorado quando o filtro Tirar nitidez da máscara é aplicado. Esse efeito é importante para que nenhum &quot;ruído&quot; seja introduzido em uma imagem quando esse filtro for usado. O intervalo de valores é `0` - `255`, que é o número de etapas de brilho em uma imagem em tons de cinza. `0`=preto, `128`=50% cinza e `255`=branco.<br>Um valor limite de `12` ignora pequenas variações no brilho do tom da pele para evitar a adição de ruído, mas ainda adiciona o contraste da borda a áreas contrastadas, como onde as pálpebras tocam a pele.<br>Se você tiver uma foto do rosto de alguém, a Máscara de Nitidez afetará as partes contrastadas da imagem. Por exemplo, onde pestanas e pele se encontram para criar uma área óbvia de contraste e a própria pele lisa. Mesmo a pele mais suave exibe alterações sutis nos valores de brilho. Se você não usar um valor de limite, o filtro acentua essas alterações sutis nos pixels de capa. Por sua vez, um efeito ruidoso e indesejável é criado enquanto o contraste das pálpebras é aumentado, aumentando a nitidez.<br>Para evitar esse problema, é introduzido um valor limite que informa ao filtro para ignorar os pixels que não alteram drasticamente o contraste, como a capa lisa.<br>No gráfico de zíper mostrado anteriormente, observe a textura ao lado dos zíperes. O ruído da imagem é exibido porque os valores de limite eram muito baixos para suprimir o ruído. |
-| **[!UICONTROL Monocromático]** | Selecione para desfazer a máscara de nitidez do brilho da imagem (intensidade).<br>Desmarque para desfazer a máscara de nitidez de cada componente de cor separadamente. |
+| **[!UICONTROL Monocromático]** | Select para aumentar a nitidez da máscara de brilho da imagem (intensidade).<br>Desmarque para aumentar a nitidez de cada componente de cor separadamente. |
 
 Consulte também [Nitidez de imagens no Adobe Dynamic Media e no Servidor de Imagens](/help/assets/assets/sharpening_images.pdf).
 
@@ -130,7 +130,7 @@ Ao fazer upload de arquivos de imagem do PostScript (EPS), você pode formatá-l
 | **[!UICONTROL Resolução (pixel/polegada)]** | Determina a configuração de resolução. Essa configuração determina quantos pixels são exibidos por polegada no arquivo. |
 | **[!UICONTROL Espaço de cor]** | · **[!UICONTROL Detectar automaticamente]** - Mantém o espaço de cores do arquivo.<br>· **[!UICONTROL Forçar como RGB]** - Converte para o espaço de cores do RGB.<br>· **[!UICONTROL Forçar como CMYK]** - Converte para o espaço de cores CMYK.<br>· **[!UICONTROL Forçar como Tons de Cinza]** - Converte para o espaço de cores Tons de Cinza. |
 
-### Guia Photoshop {#photoshop-tab}
+### Guia Adobe Photoshop {#photoshop-tab}
 
 É possível criar modelos a partir de arquivos Adobe® Photoshop®, manter camadas, especificar o nome das camadas, extrair texto e especificar como as imagens são ancoradas nos modelos.
 
@@ -154,13 +154,13 @@ Ao fazer upload de arquivos de imagem do PostScript (EPS), você pode formatá-l
 | **[!UICONTROL Resolução (pixel/polegada)]** | Determina a configuração de resolução. Essa configuração determina quantos pixels são exibidos por polegada no arquivo PDF. O padrão é 150. |
 | **[!UICONTROL Espaço de cor]** | · **[!UICONTROL Detectar automaticamente]** - Mantém o espaço de cores do arquivo PDF.<br>· **[!UICONTROL Forçar como RGB]** - Converte para o espaço de cores do RGB.<br>· **[!UICONTROL Forçar como CMYK]** - Converte para o espaço de cores CMYK.<br>· **[!UICONTROL Forçar como Tons de Cinza]** - Converte para o espaço de cores Tons de Cinza. |
 
-### Guia Illustrator {#illustrator-tab}
+### Guia Adobe Illustrator {#illustrator-tab}
 
 É possível rasterizar arquivos Adobe Illustrator®, manter planos de fundo transparentes, escolher uma resolução e um espaço de cores.
 
 Você pode usar os arquivos do Adobe® Illustrator® (AI) no Adobe Dynamic Media. O Adobe Dynamic Media oferece comandos para configurar esses arquivos à medida que você os carrega.
 
-Ao fazer upload de arquivos de imagem do Illustrator (AI), você pode formatá-los de várias maneiras. É possível rasterizar os arquivos, manter o plano de fundo transparente, escolher uma resolução e escolher um espaço de cores. As opções de formatação de arquivos PostScript e Illustrator estão disponíveis na tela Fazer upload, em Opções da PostScript e Opções do Illustrator na caixa Fazer upload das opções de trabalho.
+Ao fazer upload de arquivos de imagem do Adobe Illustrator (AI), você pode formatá-los de várias maneiras. É possível rasterizar os arquivos, manter o plano de fundo transparente, escolher uma resolução e escolher um espaço de cores. As opções de formatação de arquivos PostScript e Adobe Illustrator estão disponíveis na tela Fazer upload, em Opções da PostScript e Opções do Adobe Illustrator na caixa Fazer upload das opções de trabalho.
 
 
 | opção Illustrator | Descrição |
