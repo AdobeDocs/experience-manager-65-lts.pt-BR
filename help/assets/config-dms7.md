@@ -24,14 +24,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
+source-wordcount: '6526'
 ht-degree: 3%
 ---
 # Configurar o Dynamic Media - Modo Scene7{#configuring-dynamic-media-scene-mode}
 
-Se você usar o Adobe Experience Manager configurado para ambientes diferentes, como desenvolvimento, preparo e produção, configure os Serviços de nuvem do Dynamic Media para cada um desses ambientes.
+Se você usar o Adobe Experience Manager em ambientes diferentes, configure o Dynamic Media Cloud Services para cada um.
 
 ## Diagrama de arquitetura do Dynamic Media - Modo Scene7 {#architecture-diagram-of-dynamic-media-scene-mode}
 
@@ -40,7 +40,7 @@ O diagrama de arquitetura a seguir descreve como funciona o modo Dynamic Media -
 Com a nova arquitetura, a Experience Manager é responsável pelos ativos de origem principal e sincroniza com o Dynamic Media para processamento e publicação de ativos:
 
 1. Quando o ativo de origem principal é carregado para o Experience Manager, ele é replicado para o Dynamic Media. Nesse ponto, o Dynamic Media lida com todo o processamento de ativos e a geração de representações, como a codificação de vídeo e as variantes dinâmicas de uma imagem.
-(No modo Dynamic Media - Scene7, o tamanho padrão do arquivo de upload é de 2 GB ou menos. Para habilitar o tamanho dos arquivos de upload de 2 GB até 15 GB, consulte [(Opcional) Configurar Dynamic Media - Modo Scene7 para o upload de ativos maiores que 2 GB](#optional-config-dms7-assets-larger-than-2gb).)
+(O padrão do modo Dynamic Media - Scene7 é 2 GB ou menos. Para habilitar uploads de até 15 GB, consulte [(Opcional) Configurar Dynamic Media - Modo Scene7 para upload de ativos maiores que 2 GB](#optional-config-dms7-assets-larger-than-2gb).)
 1. Depois que as representações são geradas, o Experience Manager pode acessar e pré-visualizar com segurança as representações remotas do Dynamic Media (nenhum binário é enviado de volta para a instância do Experience Manager).
 1. Depois que o conteúdo está pronto para ser publicado e aprovado, ele aciona o serviço Dynamic Media para enviar o conteúdo para os servidores de entrega e armazená-lo em cache na CDN (Content Delivery Network).
 
@@ -48,7 +48,7 @@ Com a nova arquitetura, a Experience Manager é responsável pelos ativos de ori
 
 >[!IMPORTANT]
 >
->A lista de recursos a seguir requer o uso da CDN integrada que acompanha o Adobe Experience Manager - Dynamic Media. Nenhum outro CDN personalizado é compatível com esses recursos.
+>A lista de recursos a seguir requer o uso da CDN padrão fornecida com o Adobe Experience Manager - Dynamic Media. Nenhum outro CDN personalizado é compatível com esses recursos.
 >
 >* [Imagem inteligente](/help/assets/imaging-faq.md)
 >* [Invalidação de cache](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ Com a nova arquitetura, a Experience Manager é responsável pelos ativos de ori
 
 ## Ativar o Dynamic Media no modo Scene7 {#enabling-dynamic-media-in-scene-mode}
 
-A [Dynamic Media](https://business.adobe.com/br/products/experience-manager/assets/dynamic-media.html) está desabilitada por padrão. Para aproveitar os recursos do Dynamic Media, é necessário ativá-lo.
+Por padrão, o Adobe desativa o [Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html). Para usar os recursos do Dynamic Media, você deve habilitá-lo.
 
 >[!WARNING]
 >
->O modo Dynamic Media - Scene7 é somente para a *instância de autor do Experience Manager*. Dessa forma, você deve configurar `runmode=dynamicmedia_scene7` na instância do Autor do Experience Manager, *não* na instância de Publicação do Experience Manager.
+>O modo Dynamic Media - Scene7 é somente para a *instância de autor do Experience Manager*. Portanto, você deve configurar o `runmode=dynamicmedia_scene7` na instância do Autor do Experience Manager, em vez de na instância de Publicação do Experience Manager.
 
-Para habilitar o Dynamic Media, inicie o Experience Manager usando o modo de execução `dynamicmedia_scene7` na linha de comando digitando o seguinte em uma janela de terminal (a porta de exemplo usada é 4502):
+Para habilitar o Dynamic Media, configure o Experience Manager usando o modo de execução `dynamicmedia_scene7` na linha de comando inserindo o seguinte em uma janela de terminal (a porta de exemplo usada é 4502):
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -91,14 +91,14 @@ Para migrar qualquer predefinição e configuração personalizada do visualizad
 
 A instalação do pacote de recursos 18912 é *opcional*.
 
-O Feature Pack 18912 permite assimilar ativos em massa por meio do FTP ou migrar ativos do Dynamic Media - modo híbrido ou do Dynamic Media Classic para o modo Dynamic Media - Scene7 no Experience Manager. Ele está disponível em [Adobe Professional Services](https://business.adobe.com/br/customers/consulting-services/main.html).
+O pacote de recursos 18912 permite assimilar ativos em massa via FTP ou migrar ativos do Dynamic Media - Híbrido ou Dynamic Media Classic para o Dynamic Media - Modo Scene7 no Experience Manager. Ele está disponível em [Adobe Professional Services](https://business.adobe.com/customers/consulting-services/main.html).
 
 Consulte [Instalar o pacote de recursos 18912 para migração de ativos em massa](/help/assets/bulk-ingest-migrate.md) para obter mais informações.
 
 ## Criar uma configuração de mídia dinâmica no Cloud Services {#configuring-dynamic-media-cloud-services}
 
 <!--
-**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=pt-BR#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
+**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
 
    ![dynamicmediaconfiguration2updated](assets/dynamicmediaconfiguration2updated.png)
 
@@ -107,9 +107,9 @@ Consulte [Instalar o pacote de recursos 18912 para migração de ativos em massa
 
 1. No modo Autor do Experience Manager, selecione o logotipo Experience Manager para acessar o console de navegação global, selecione o ícone Ferramentas e vá para **[!UICONTROL Cloud Services]** > **[!UICONTROL Configuração do Dynamic Media]**.
 1. Na página Navegador de configuração do Dynamic Media, no painel esquerdo, selecione **[!UICONTROL global]** (não selecione o ícone de pasta à esquerda de **[!UICONTROL global]**) e, em seguida, **[!UICONTROL Criar]**.
-1. Na página **[!UICONTROL Criar configuração do Dynamic Media]**, digite um título, o endereço de email da conta do Dynamic Media, a senha e selecione sua região. Essas informações são fornecidas pela Adobe no email de provisionamento. Entre em contato com o Suporte ao cliente da Adobe se não tiver recebido o email.
+1. Na página **[!UICONTROL Criar configuração do Dynamic Media]**, digite um título, o endereço de email da conta do Dynamic Media, a senha e selecione sua região. A Adobe fornece essas informações no email de provisionamento. Entre em contato com o Suporte ao cliente da Adobe se não tiver recebido o email.
 
-   Selecione **[!UICONTROL Conectar ao Dynamic Media]**.
+   Select **[!UICONTROL Conectar ao Dynamic Media]**.
 
 1. Na caixa de diálogo **[!UICONTROL Alterar Senha]**, no campo **[!UICONTROL Nova Senha]**, digite uma nova senha que contenha de 8 a 25 caracteres. A senha deve conter pelo menos um dos seguintes itens:
 
@@ -120,13 +120,13 @@ Consulte [Instalar o pacote de recursos 18912 para migração de ativos em massa
 
    O campo **[!UICONTROL Senha Atual]** foi intencionalmente preenchido previamente e está oculto na interação.
 
-   Se necessário, você pode verificar a ortografia de uma senha digitada ou digitada novamente selecionando o ícone de olho da senha para revelar a senha. Selecione o ícone novamente para ocultar a senha.
+   Se necessário, você pode verificar a ortografia de uma senha digitada ou digitada novamente selecionando o ícone de senha para revelar a senha. Select o ícone novamente para ocultar a senha.
 
 1. No campo **[!UICONTROL Repetir Senha]**, digite novamente a nova senha e selecione **[!UICONTROL Concluído]**.
 
    A nova senha é salva ao selecionar **[!UICONTROL Salvar]** no canto superior direito da página **[!UICONTROL Criar configuração do Dynamic Media]**.
 
-   Se você selecionou **[!UICONTROL Cancelar]** na caixa de diálogo **[!UICONTROL Alterar senha]**, ainda deverá digitar uma nova senha ao salvar a configuração do Dynamic Media recém-criada.
+   Se você selecionar **[!UICONTROL Cancelar]** na caixa de diálogo **[!UICONTROL Alterar senha]**, ainda deverá digitar uma nova senha ao salvar a nova configuração do Dynamic Media.
 
    Consulte também [Alterar a senha para Dynamic Media](#change-dm-password).
 
@@ -154,12 +154,12 @@ Consulte [Instalar o pacote de recursos 18912 para migração de ativos em massa
    * **[!UICONTROL Servidor de Visualização Seguro]** - permite que você especifique o caminho da URL para seu servidor de visualização de representações seguras. Ou seja, depois que as representações são geradas, o Experience Manager pode acessar e pré-visualizar com segurança as representações remotas do Dynamic Media (nenhum binário é enviado de volta para a instância do Experience Manager).
      A menos que você tenha uma organização especial para usar o servidor de sua própria empresa ou um servidor especial, a Adobe recomenda que você deixe essa configuração conforme especificado.
 
-   * **[!UICONTROL Sincronizar todo o conteúdo]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->Selecionado por padrão. Desmarque essa opção se desejar incluir ou excluir seletivamente ativos da sincronização com o Dynamic Media. Desmarcar essa opção permite escolher entre os dois modos de sincronização do Dynamic Media a seguir:
+   * **[!UICONTROL Sincronizar todo o conteúdo]** - <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->Selecionado por padrão. Desmarque essa opção se desejar incluir ou excluir ativos da sincronização com o Dynamic Media seletivamente. Desmarcar essa opção permite escolher entre os dois modos de sincronização do Dynamic Media a seguir:
 
    * **[!UICONTROL Modo de sincronização do Dynamic Media]**
-     * **[!UICONTROL Habilitado por padrão]** - A configuração é aplicada a todas as pastas por padrão, a menos que você marque uma pasta especificamente para exclusão. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL Habilitado por padrão]** - O sistema aplica a configuração a todas as pastas por padrão, a menos que você marque uma pasta especificamente para exclusão. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL Desabilitado por padrão]** - A configuração não é aplicada a nenhuma pasta até que você marque explicitamente uma pasta selecionada para sincronização com o Dynamic Media.
-       Para marcar uma pasta selecionada para sincronização com o Dynamic Media, selecione uma pasta de ativos e, na barra de ferramentas, selecione **[!UICONTROL Propriedades]**. Na guia **[!UICONTROL Detalhes]**, na lista suspensa **[!UICONTROL Modo de sincronização do Dynamic Media]**, escolha uma das três opções a seguir. Quando terminar, selecione **[!UICONTROL Salvar]**. *Lembre-se: estas três opções não estarão disponíveis se você tiver selecionado **[!UICONTROL Sincronizar todo o conteúdo]**&#x200B;anteriormente.* Consulte também [Trabalhar com publicação seletiva no nível da pasta no Dynamic Media](/help/assets/selective-publishing.md).
+       Para marcar uma pasta selecionada para sincronização com o Dynamic Media, selecione uma pasta de ativos e, na barra de ferramentas, selecione **[!UICONTROL Propriedades]**. Na guia **[!UICONTROL Detalhes]**, na lista suspensa **[!UICONTROL Modo de sincronização do Dynamic Media]**, escolha uma das três opções a seguir. Quando terminar, selecione **[!UICONTROL Salvar]**. *Lembre-se: estas três opções não estarão disponíveis se você tiver selecionado **[!UICONTROL Sincronizar todo o conteúdo]**anteriormente.* Consulte também [Trabalhar com publicação seletiva no nível da pasta no Dynamic Media](/help/assets/selective-publishing.md).
        * **[!UICONTROL Herdado]** - Nenhum valor de sincronização explícito na pasta; em vez disso, a pasta herda o valor de sincronização de uma de suas pastas ancestrais ou o modo padrão na configuração de nuvem. O status detalhado de herdado é exibido por meio de uma dica de ferramenta.
        * **[!UICONTROL Habilitar para subpastas]** - Incluir tudo nesta subárvore para sincronização com o Dynamic Media. As configurações específicas da pasta substituem o modo padrão na configuração da nuvem.
        * **[!UICONTROL Desabilitado para subpastas]** - Exclua tudo nesta subárvore da sincronização com o Dynamic Media.
@@ -171,9 +171,9 @@ Consulte [Instalar o pacote de recursos 18912 para migração de ativos em massa
    >Depois que um ativo é ativado, todas as atualizações são publicadas imediatamente no Delivery S7.
 
 1. Selecione **[!UICONTROL Salvar]**.
-1. Para visualizar com segurança o conteúdo do Dynamic Media antes de sua publicação, o Experience Manager Author usa a validação baseada em token e, portanto, o Experience Manager Author visualiza o conteúdo do Dynamic Media por padrão. No entanto, você pode &quot;incluir na lista de permissões&quot; mais IPs para fornecer aos usuários acesso à visualização segura do conteúdo. Para configurar essa ação no Experience Manager, consulte [Configurar configuração de publicação do Dynamic Media para o servidor de imagens - guia Segurança](/help/assets/dm-publish-settings.md#security-tab).
+1. Para visualizar o conteúdo do Dynamic Media com segurança antes de sua publicação, o Experience Manager Author usa a validação baseada em token; portanto, o Experience Manager Author visualiza o conteúdo do Dynamic Media por padrão. No entanto, você pode &quot;incluir na lista de permissões&quot; mais IPs para fornecer aos usuários acesso à visualização segura do conteúdo. Para configurar essa ação no Experience Manager, consulte [Configurar configuração de publicação do Dynamic Media para o servidor de imagens - guia Segurança](/help/assets/dm-publish-settings.md#security-tab).
 
-Se quiser personalizar ainda mais sua configuração, como habilitar permissões de ACL (Access Control List, Lista de Controle de Acesso), você pode, opcionalmente, concluir qualquer uma das tarefas em [(Opcional) Definir Configurações Avançadas no Dynamic Media - Modo Scene7](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode).
+Para personalizar sua configuração, como habilitar permissões de ACL, conclua as tarefas em [(Opcional) Definir Configurações Avançadas no Dynamic Media - Modo Scene7](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode).
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -187,7 +187,7 @@ Se quiser personalizar ainda mais sua configuração, como habilitar permissões
 
 Agora você concluiu a configuração básica; você está pronto para usar o modo Dynamic Media - Scene7.
 
-### Alterar a senha para Dynamic Media {#change-dm-password}
+### Alterar a senha do Dynamic Media {#change-dm-password}
 
 A expiração da senha no Dynamic Media é definida como 100 anos a partir da data atual do sistema.
 
@@ -198,11 +198,11 @@ A senha deve conter pelo menos um dos seguintes itens:
 * Número
 * Caractere especial: `# $ & . - _ : { }`
 
-Se necessário, você pode verificar a ortografia de uma senha digitada ou digitada novamente selecionando o ícone de olho da senha para revelar a senha. Selecione o ícone novamente para ocultar a senha.
+Se necessário, você pode verificar a ortografia de uma senha digitada ou digitada novamente selecionando o ícone de senha para revelar a senha. Select o ícone novamente para ocultar a senha.
 
 A senha alterada é salva quando você seleciona **[!UICONTROL Salvar]** no canto superior direito da página **[!UICONTROL Editar Configuração do Dynamic Media]**.
 
-**Para alterar a senha para Dynamic Media:**
+**Para alterar a senha do Dynamic Media:**
 
 1. No modo Autor do Experience Manager, selecione o logotipo do Experience Manager para acessar o console de navegação global.
 1. À esquerda do console, selecione o ícone Ferramentas e vá para **[!UICONTROL Cloud Services] > [!UICONTROL Configuração do Dynamic Media]**.
@@ -220,7 +220,7 @@ A senha alterada é salva quando você seleciona **[!UICONTROL Salvar]** no cant
 
 ## (Opcional) Definir configurações avançadas no modo Dynamic Media - Scene7 {#optional-configuring-advanced-settings-in-dynamic-media-scene-mode}
 
-Se quiser personalizar ainda mais a configuração do Dynamic Media - Modo Scene7 ou otimizar seu desempenho, conclua uma ou mais das seguintes tarefas *opcionais*:
+Se quiser personalizar ainda mais a configuração do Dynamic Media - Scene7 ou otimizar seu desempenho, conclua uma ou mais das seguintes tarefas *opcionais*:
 
 * [(Opcional) Ativar permissões de ACL no Dynamic Media - modo Scene7](#optional-enable-acl)
 
@@ -228,9 +228,9 @@ Se quiser personalizar ainda mais a configuração do Dynamic Media - Modo Scene
 
 * [(Opcional) Definição e configuração do Dynamic Media - configurações do modo Scene7](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [(Opcional) Ajuste o desempenho do Dynamic Media - Modo Scene7](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [(Opcional) Otimizar o desempenho do Dynamic Media - Modo Scene7](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
-* [(Opcional) Filtrar ativos para replicação](#optional-filtering-assets-for-replication)
+* [(Opcional) Filtrar Assets para replicação](#optional-filtering-assets-for-replication)
 
 ### (Opcional) Ativar permissões da Lista de controle de acesso no modo Dynamic Media - Scene7 {#optional-enable-acl}
 
@@ -246,7 +246,7 @@ Quando você executa o Dynamic Media - Modo Scene7 no AEM, ele encaminha atualme
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. Na página, role até o nome *Adobe CQ Scene7 PlatformServer*.
+1. Na página, role para baixo até o nome *Adobe CQ Scene7 PlatformServer*.
 
 1. À direita do nome, selecione o ícone de lápis (**[!UICONTROL Editar os valores de configuração]**).
 
@@ -265,8 +265,8 @@ No modo Dynamic Media - Scene7, o tamanho padrão do arquivo de upload de ativos
 
 Se você pretende usar esse recurso, esteja ciente dos seguintes pré-requisitos e pontos:
 
-* Você deve executar o Experience Manager 6.5 LTS no modo Dynamic Media - Scene7.
-* Este grande recurso de carregamento só tem suporte para clientes do [*Managed Services*](https://business.adobe.com/br/products/experience-manager/managed-services.html).
+* Execute o Experience Manager 6.5 LTS no modo Dynamic Media - Scene7.
+* Este grande recurso de carregamento só tem suporte para clientes do [*Managed Services*](https://business.adobe.com/products/experience-manager/managed-services.html).
 * Verifique se a sua instância do Experience Manager está configurada com o armazenamento Amazon S3 ou Microsoft® Azure Blob.
 
   >[!NOTE]
@@ -278,7 +278,7 @@ Se você pretende usar esse recurso, esteja ciente dos seguintes pré-requisitos
   Para habilitar o download do Acesso Binário Direto, defina a propriedade `presignedHttpDownloadURIExpirySeconds > 0` na configuração do armazenamento de dados. O valor deve ser longo o suficiente para baixar binários maiores e possivelmente tentar novamente.
 
 * Assets maiores que 15 GB não são carregados. (O limite de tamanho é definido na etapa 8 abaixo.)
-* Quando o fluxo de trabalho **[!UICONTROL Reprocessamento de ativos do Dynamic Media]** é acionado em uma pasta, ele reprocessa todos os ativos grandes que já estão em sincronia com a empresa do Dynamic Media. No entanto, se algum ativo grande ainda não estiver sincronizado na pasta, ele não fará upload do ativo. Portanto, para sincronizar ativos grandes existentes no Dynamic Media, você pode executar o **[!UICONTROL fluxo de trabalho de reprocessamento de ativos do Dynamic Media]** em ativos individuais.
+* Quando o fluxo de trabalho do Assets **[!UICONTROL Reprocessamento do Dynamic Media]** é acionado em uma pasta, ele reprocessa todos os ativos grandes que já estão em sincronia com a empresa do Dynamic Media. No entanto, se algum ativo grande ainda não estiver sincronizado na pasta, ele não fará upload dos ativos. Portanto, para sincronizar ativos grandes existentes no Dynamic Media, você pode executar o fluxo de trabalho do Assets **[!UICONTROL Reprocessamento do Dynamic Media]** em ativos individuais.
 
 **Para configurar o Dynamic Media - Modo Scene7 para carregar ativos maiores que 2 GB:**
 
@@ -317,7 +317,7 @@ Você pode inserir um valor de até 15 GB (`2013265920` bytes). Nesse caso, ativ
 
 1. Próximo ao canto superior esquerdo da janela do CRXDE Lite, selecione **[!UICONTROL Salvar tudo]**.
 
-   *Agora defina o tempo limite para o Manipulador de trabalho do processo externo do fluxo de trabalho do Adobe Granite fazendo o seguinte:*
+   *Defina o tempo limite para o Manipulador de trabalho do processo externo do fluxo de trabalho do Adobe Granite fazendo o seguinte:*
 
 1. No Experience Manager, selecione o logotipo Experience Manager para acessar o console de navegação global.
 1. Siga um destes procedimentos:
@@ -334,7 +334,7 @@ Você pode inserir um valor de até 15 GB (`2013265920` bytes). Nesse caso, ativ
 
 1. No canto inferior direito da caixa de diálogo, selecione **[!UICONTROL Salvar]**.
 
-   *Agora defina o tempo limite para a etapa do processo de Carregamento Binário Direto do Scene7 fazendo o seguinte:*
+   *Defina o tempo limite para a etapa do processo de Carregamento Binário Direto do Scene7 fazendo o seguinte:*
 
 1. No Experience Manager, selecione o logotipo Experience Manager para acessar o console de navegação global.
 1. Navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Fluxo de trabalho]** > **[!UICONTROL Modelos]**.
@@ -342,8 +342,8 @@ Você pode inserir um valor de até 15 GB (`2013265920` bytes). Nesse caso, ativ
 1. Na barra de ferramentas, selecione **[!UICONTROL Editar]**.
 1. Na página de fluxo de trabalho, clique duas vezes na etapa de processo **[!UICONTROL Upload binário direto do Scene7]**.
 1. Na caixa de diálogo **[!UICONTROL Propriedades da Etapa]**, na guia **[!UICONTROL Comum]**, no cabeçalho **[!UICONTROL Configurações Avançadas]**, no campo **[!UICONTROL Tempo Limite]**, insira um valor de `18000` segundos (cinco horas). O padrão é `3600` segundos (uma hora).
-1. Selecione **[!UICONTROL OK]**.
-1. Selecione **[!UICONTROL Sincronizar]**.
+1. Select **[!UICONTROL OK]**.
+1. Select **[!UICONTROL Sincronizar]**.
 1. Repita as etapas 14 a 21 para o modelo de fluxo de trabalho **[!UICONTROL Ativo de atualização do DAM]** e o modelo de fluxo de trabalho **[!UICONTROL Reprocessamento do Dynamic Media]**.
 
 ### (Opcional) Definição e configuração do Dynamic Media - configurações do modo Scene7 {#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings}
@@ -381,7 +381,7 @@ Consulte [Configurar predefinições de imagem](/help/assets/managing-image-pres
 
 #### Editar tipos MIME para formatos compatíveis {#editing-mime-types-for-supported-formats}
 
-Você pode definir quais tipos de ativos são processados pelo Dynamic Media e personalizar os parâmetros avançados de processamento de ativos. Por exemplo, você pode especificar parâmetros de processamento de ativos para fazer o seguinte:
+Você pode definir quais tipos de ativos o Dynamic Media processa e personalizar os parâmetros avançados de processamento de ativos. Por exemplo, você pode especificar parâmetros de processamento de ativos para fazer o seguinte:
 
 * Converter um Adobe PDF em um ativo de eCatalog.
 * Converta um documento do Adobe Photoshop (.PSD) em um ativo de modelo de banner para personalização.
@@ -402,7 +402,7 @@ Consulte [Carregando Assets](/help/assets/manage-assets.md#uploading-assets).
 1. Na pasta mimeTypes, selecione um tipo mime.
 1. No lado direito da página do CRXDE Lite, na parte inferior:
 
-   * Clique duas vezes no campo **[!UICONTROL habilitado]**. Por padrão, todos os tipos MIME de ativos estão habilitados (definidos como **[!UICONTROL true]**), o que significa que os ativos estão sincronizados com o Dynamic Media para processamento. Se você deseja excluir este tipo de ativo mime de ser processado, altere esta configuração para **[!UICONTROL false]**.
+   * Clique duas vezes no campo **[!UICONTROL habilitado]**. Por padrão, todos os tipos MIME do ativo são habilitados (definidos como **[!UICONTROL true]**), o que significa que os ativos são sincronizados com o Dynamic Media para processamento. Se você deseja excluir este tipo de ativo mime de ser processado, altere esta configuração para **[!UICONTROL false]**.
 
    * Selecione duas vezes **[!UICONTROL jobParam]** para abrir seu campo de texto associado. Consulte [Tipos MIME suportados](/help/assets/assets-formats.md#supported-mime-types) para obter uma lista de valores de parâmetro de processamento permitidos que você pode usar para um determinado tipo MIME.
 
@@ -415,7 +415,7 @@ Consulte [Carregando Assets](/help/assets/manage-assets.md#uploading-assets).
 
 #### Adição de tipos MIME para formatos não compatíveis {#adding-mime-types-for-unsupported-formats}
 
-Você pode adicionar tipos MIME personalizados para formatos não compatíveis com o Experience Manager Assets. Certifique-se de que qualquer novo nó adicionado no CRXDE Lite não seja excluído pelo Experience Manager movendo o tipo MIME antes de `image_`. Além disso, verifique se o valor habilitado está definido como **[!UICONTROL false]**.
+Você pode adicionar tipos MIME personalizados para formatos não compatíveis com o Experience Manager Assets. Certifique-se de que o Experience Manager não exclua nenhum novo nó adicionado no CRXDE Lite colocando o tipo MIME antes de `image_`. Além disso, verifique se o valor habilitado está definido como **[!UICONTROL false]**.
 
 **Para adicionar tipos MIME para formatos sem suporte:**
 
@@ -435,7 +435,7 @@ Você pode adicionar tipos MIME personalizados para formatos não compatíveis c
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. Digite `DWG=image/vnd.dwg` no campo de texto vazio que você acabou de adicionar.
+1. Digite `DWG=image/vnd.dwg` no campo de texto adicionado.
 
    O exemplo `DWG=image/vnd.dwg` é somente para fins de demonstração. O tipo MIME adicionado aqui pode ser qualquer outro formato não suportado.
 
@@ -454,11 +454,11 @@ Você pode adicionar tipos MIME personalizados para formatos não compatíveis c
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. Arraste o tipo MIME `image_vnd.dwg` e solte-o diretamente acima de `image_` na árvore, como visto na seguinte captura de tela.
+1. Arraste o tipo MIME `image_vnd.dwg` e solte-o acima de `image_` na árvore mostrada na captura de tela.
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
-1. Com o tipo mime `image_vnd.dwg` ainda selecionado, na guia **[!UICONTROL Propriedades]**, na linha **[!UICONTROL habilitada]**, no cabeçalho da coluna **[!UICONTROL Valor]**, selecione duas vezes o valor para abrir a lista suspensa **[!UICONTROL Valor]**.
+1. Com o tipo mime `image_vnd.dwg` ainda selecionado, na guia **[!UICONTROL Propriedades]**, na linha **[!UICONTROL habilitada]**, no cabeçalho da coluna **[!UICONTROL Valor]**, clique duas vezes no valor para abrir a lista suspensa **[!UICONTROL Valor]**.
 1. Digite `false` no campo (ou selecione **[!UICONTROL false]** na lista suspensa).
 
    ![2019-08-02_16-60-30](assets/2019-08-02_16-60-30.png)
@@ -467,27 +467,27 @@ Você pode adicionar tipos MIME personalizados para formatos não compatíveis c
 
 #### Criar predefinições de conjunto de lotes para gerar automaticamente conjuntos de imagens e conjuntos de rotação {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-Use predefinições de conjunto de lotes para automatizar a criação de conjuntos de imagens ou conjuntos de rotação enquanto os ativos são carregados no Dynamic Media.
+Para automatizar a criação de conjuntos de imagens ou conjuntos de rotação enquanto os ativos são carregados no Dynamic Media, use predefinições de conjunto de lotes.
 
-Primeiro, defina a convenção de nomenclatura para como os ativos são agrupados em um conjunto. Em seguida, crie uma predefinição de conjunto de lotes que seja um conjunto de instruções com nome exclusivo e independente. Ele deve definir como construir o conjunto usando imagens que correspondam às convenções de nomenclatura definidas na fórmula predefinida.
+Primeiro, defina a convenção de nomenclatura para como os ativos são agrupados em um conjunto. Em seguida, crie uma predefinição de conjunto de lotes que seja um conjunto de instruções independente e com nome exclusivo. Ele deve definir como construir o conjunto usando imagens que correspondam às convenções de nomenclatura definidas na fórmula predefinida.
 
 Ao fazer upload de arquivos, o Dynamic Media cria automaticamente um conjunto com todos os arquivos que correspondem à convenção de nomenclatura definida nas predefinições ativas.
 
 ##### Configurar nomenclatura padrão
 
-Crie uma convenção de nomenclatura padrão que seja usada em qualquer fórmula predefinida de conjunto de lotes. A convenção de nomenclatura padrão selecionada na definição de predefinição de conjunto de lotes é provavelmente tudo o que é necessário para a empresa gerar conjuntos em lote. Uma predefinição de conjunto de lotes é criada para usar a convenção de nomenclatura padrão que você define. É possível criar quantas predefinições de Conjunto de Lotes precisarem com convenções de nomenclatura alternativas e personalizadas para um conjunto específico de conteúdo nos casos em que houver uma exceção à nomenclatura padrão definida pela empresa.
+Crie uma convenção de nomenclatura padrão que seja usada em qualquer fórmula predefinida de conjunto de lotes. A convenção de nomenclatura padrão selecionada na definição de predefinição de conjunto de lotes é suficiente para que sua empresa gere conjuntos em lote. Uma predefinição de conjunto de lotes é criada para usar a convenção de nomenclatura padrão que você define. Crie quantas predefinições de Conjunto de lotes com convenções de nomenclatura personalizadas forem necessárias, quando diferirem do padrão definido pela empresa.
 
-Embora a configuração de uma convenção de nomenclatura padrão não seja necessária para usar a funcionalidade de predefinição de conjunto de lotes, a prática recomendada é usar a convenção de nomenclatura padrão. Ela permite definir quantos elementos de sua convenção de nomenclatura você quiser agrupar em um conjunto, de modo que possa simplificar a criação do conjunto de lotes.
+Embora a configuração de uma convenção de nomenclatura padrão não seja necessária para usar a funcionalidade de predefinição de conjunto de lotes, é recomendável usar a convenção de nomenclatura padrão. Ela permite definir quantos elementos da sua convenção de nomenclatura você quiser agrupar em um conjunto, de modo que possa simplificar a criação do conjunto de lotes.
 
 Como alternativa, você pode usar **[!UICONTROL Exibir Código]** sem campos de formulário disponíveis. Nesta visualização, você cria suas definições de convenção de nomenclatura inteiramente usando expressões regulares.
 
-Dois elementos estão disponíveis para definição: Correspondência e Nome de base. Esses campos permitem definir todos os elementos de uma convenção de nomenclatura e identificar a parte da convenção usada para nomear o conjunto no qual eles estão contidos. A convenção de nomenclatura individual de uma empresa geralmente usa uma ou mais linhas de definição para cada um desses elementos. É possível usar quantas linhas forem necessárias para a definição exclusiva e agrupá-las em elementos distintos, como Imagem principal, Elemento de cor, Elemento de exibição alternativa e Elemento de amostra.
+Dois elementos estão disponíveis para definição: Correspondência e Nome de base. Esses campos permitem definir todos os elementos de uma convenção de nomenclatura. Eles também identificam a parte da convenção usada para nomear o conjunto que os contém. A convenção de nomenclatura individual de uma empresa geralmente usa uma ou mais linhas de definição para cada um desses elementos. Use quantas linhas forem necessárias para agrupar definições em elementos, como Imagem principal, Cor, Exibição alternativa ou Amostra.
 
 **Para configurar a nomeação padrão:**
 
-1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=pt-BR#getting-started) e entre na sua conta.
+1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started) e entre na sua conta.
 
-   Suas credenciais e detalhes de logon foram fornecidos pela Adobe no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
+   A Adobe forneceu suas credenciais e detalhes de logon no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
 
 1. Na barra de navegação próxima à parte superior da página, navegue até **[!UICONTROL Configuração]** > **[!UICONTROL Configuração do Aplicativo]** > **[!UICONTROL Predefinições do Conjunto de Lotes]** > **[!UICONTROL Nomeação Padrão]**.
 1. Selecione **[!UICONTROL Exibir formulário]** ou **[!UICONTROL Exibir código]** para especificar como deseja exibir e inserir informações sobre cada elemento.
@@ -501,27 +501,27 @@ Dois elementos estão disponíveis para definição: Correspondência e Nome de 
 1. Expanda cada elemento conforme necessário e insira as convenções de nomenclatura que deseja usar.
 1. Conforme necessário, execute um dos procedimentos a seguir:
 
-   * Selecione **[!UICONTROL Adicionar]** para adicionar outra convenção de nomenclatura para um elemento.
-   * Selecione **[!UICONTROL Remover]** para excluir uma convenção de nomenclatura de um elemento.
+   * Select **[!UICONTROL Add]** para adicionar outra convenção de nomenclatura a um elemento.
+   * Select **[!UICONTROL Remove]** para excluir uma convenção de nomenclatura de um elemento.
 
 1. Siga uma das seguintes opções:
 
-   * Selecione **[!UICONTROL Salvar como]** e digite um nome para a predefinição.
-   * Selecione **[!UICONTROL Salvar]** se estiver editando uma predefinição existente.
+   * Select **[!UICONTROL Salvar como]** e digite um nome para a predefinição.
+   * Select **[!UICONTROL Salvar]** se você estiver editando uma predefinição existente.
 
 ##### Criar uma predefinição de conjunto de lotes
 
 O Dynamic Media usa predefinições de conjunto de lotes para organizar ativos em conjuntos de imagens (imagens alternativas, opções de cor, rotação de 360) para exibição em visualizadores. As predefinições de conjunto de lotes são executadas automaticamente junto com os processos de upload de ativos no Dynamic Media.
 
-É possível criar, editar e gerenciar predefinições de conjunto de lotes. Há duas formas de definições de predefinições de conjunto de lotes: uma para uma convenção de nomenclatura padrão que você pode configurar e outra para convenções de nomenclatura personalizadas que você cria dinamicamente.
+É possível criar, editar e gerenciar predefinições de conjunto de lotes. Há duas formas de definições de predefinição de conjunto de lotes: uma para uma convenção de nomenclatura padrão que você pode configurar e outra para convenções de nomenclatura personalizadas que você cria dinamicamente.
 
 Você pode usar o método de campo de formulário para definir uma predefinição de conjunto de lotes ou o método de código, que permite usar expressões regulares. Como na Nomeação padrão, você pode escolher Exibir código ao mesmo tempo em que está definindo na Exibição de formulário e usar expressões regulares para criar suas definições. Como alternativa, você pode desmarcar qualquer exibição para usar uma ou a outra exclusivamente.
 
 **Para criar uma Predefinição de conjunto de lotes:**
 
-1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=pt-BR#getting-started) e entre na sua conta.
+1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started) e entre na sua conta.
 
-   Suas credenciais e detalhes de logon foram fornecidos pela Adobe no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
+   A Adobe forneceu suas credenciais e detalhes de logon no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
 
 1. Na barra de navegação próxima à parte superior da página, navegue até **[!UICONTROL Configuração]** > **[!UICONTROL Configuração do Aplicativo]** > **[!UICONTROL Predefinições do conjunto de lotes]** > **[!UICONTROL Predefinição do conjunto de lotes]**.
 
@@ -545,13 +545,13 @@ Você pode usar o método de campo de formulário para definir uma predefiniçã
    Se você definir um grande número de conjuntos, mantenha os conjuntos separados das pastas que contêm os próprios ativos. Por exemplo, crie uma pasta de Conjuntos de imagens e coloque os conjuntos gerados aqui.
 
 1. No painel Detalhes, selecione **[!UICONTROL Salvar]**.
-1. Selecione **[!UICONTROL Ativo]** ao lado do novo nome de predefinição.
+1. Select **[!UICONTROL Ativo]** ao lado do novo nome predefinido.
 
    A ativação da predefinição garante que, ao fazer upload de ativos no Dynamic Media, a predefinição de conjunto de lotes seja aplicada para gerar o conjunto.
 
 ##### Criar uma predefinição de conjunto de lotes para a geração automática de um conjunto de rotação 2D
 
-Você pode usar o Tipo de conjunto de lotes **[!UICONTROL Conjunto de rotação com vários eixos]** para criar uma fórmula que automatize a geração de conjuntos de rotação 2D. O agrupamento de imagens usa expressões regulares de Linha e Coluna para que os ativos de imagem sejam alinhados corretamente no local correspondente na matriz multidimensional. Não há número mínimo ou máximo de linhas ou colunas que você deve ter em um conjunto de rotação multieixo.
+Você pode usar o Tipo de conjunto de lotes **[!UICONTROL Conjunto de rotação com vários eixos]** para criar uma fórmula que automatize a geração de conjuntos de rotação 2D. O agrupamento de imagens usa expressões regulares de Linha e Coluna para alinhar ativos de imagem na matriz multidimensional. Não há número mínimo ou máximo de linhas ou colunas que você deve ter em um conjunto de rotação multieixo.
 
 Por exemplo, suponha que você queira criar um conjunto de rotação multieixo chamado `spin-2dspin`. Você tem um conjunto de imagens do conjunto de rotação que contém três linhas, com 12 imagens por linha. As imagens são nomeadas da seguinte maneira:
 
@@ -571,13 +571,13 @@ Com essas informações, a fórmula Tipo de conjunto de lotes pode ser criada da
 
 O agrupamento para a parte do nome do ativo compartilhado do conjunto de rotação é adicionado ao campo **[!UICONTROL Correspondência]** (como destacado). A parte variável do nome do ativo que contém a linha e a coluna é adicionada aos campos **[!UICONTROL Linha]** e **[!UICONTROL Coluna]**, respectivamente.
 
-Quando o Conjunto de rotação é carregado e publicado, você ativaria o nome da fórmula do Conjunto de rotação 2D que está listada em **[!UICONTROL Predefinições de conjunto de lote]** na caixa de diálogo **[!UICONTROL Opções de processo de upload]**.
+Quando o Conjunto de rotação for carregado e publicado, ative o nome da fórmula do Conjunto de rotação 2D listada em **[!UICONTROL Predefinições do conjunto de lote]** na caixa de diálogo **[!UICONTROL Opções de trabalho de upload]**.
 
 **Para criar uma predefinição de conjunto de lotes para a geração automática de um conjunto de rotação 2D:**
 
-1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=pt-BR#getting-started) e entre na sua conta.
+1. Abra o [aplicativo de desktop do Dynamic Media Classic](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started) e entre na sua conta.
 
-   Suas credenciais e detalhes de logon foram fornecidos pela Adobe no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
+   A Adobe forneceu suas credenciais e detalhes de logon no momento do provisionamento. Se você não tiver essas informações, entre em contato com o Suporte ao cliente da Adobe.
 
 1. Na barra de navegação próxima à parte superior da página, navegue até **[!UICONTROL Configuração]** > **[!UICONTROL Configuração do Aplicativo]** > **[!UICONTROL Predefinições do conjunto de lotes]** > **[!UICONTROL Predefinição do conjunto de lotes]**.
 
@@ -627,13 +627,13 @@ Quando o Conjunto de rotação é carregado e publicado, você ativaria o nome d
    Se você definir um grande número de conjuntos, mantenha os conjuntos separados das pastas que contêm os próprios ativos. Por exemplo, crie uma pasta de Conjuntos de rotação para colocar conjuntos gerados aqui.
 
 1. No painel Detalhes, selecione **[!UICONTROL Salvar]**.
-1. Selecione **[!UICONTROL Ativo]** ao lado do novo nome de predefinição.
+1. Select **[!UICONTROL Ativo]** ao lado do novo nome predefinido.
 
    A ativação da predefinição garante que, ao fazer upload de ativos no Dynamic Media, a predefinição de conjunto de lotes seja aplicada para gerar o conjunto.
 
-### (Opcional) Ajuste o desempenho do Dynamic Media - Modo Scene7 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### (Opcional) Otimizar o desempenho do Dynamic Media - Modo Scene7 {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-Para manter o modo Dynamic Media - Scene7 em execução sem problemas, a Adobe recomenda as seguintes dicas de ajuste de desempenho/escalabilidade de sincronização:
+Para manter o modo Dynamic Media - Scene7 em execução com eficiência, a Adobe recomenda as seguintes recomendações de ajuste de desempenho/escalabilidade de sincronização:
 
 * Atualização dos parâmetros de Job predefinidos para processamento de diferentes formatos de arquivo.
 * Atualizar as threads de trabalho da fila de fluxo de trabalho predefinidas do Granite (ativos de vídeo).
@@ -692,7 +692,7 @@ By default, the maximum number of parallel jobs depends on the number of availab
 
 #### Atualizar a fila de fluxo de trabalho do Granite {#updating-the-granite-workflow-queue}
 
-A fila de Fluxo de trabalho do Granite é usada para fluxos de trabalho não transitórios. No Dynamic Media, ele era usado para processar vídeo com o fluxo de trabalho **[!UICONTROL Codificação de vídeo do Dynamic Media]**.
+A fila de Fluxo de trabalho do Granite é usada para fluxos de trabalho não transitórios. No Dynamic Media, ele é usado para processar vídeo com o fluxo de trabalho **[!UICONTROL Codificação de vídeo do Dynamic Media]**.
 
 **Para atualizar a fila de fluxo de trabalho do Granite:**
 
@@ -712,7 +712,7 @@ A fila de Fluxo de trabalho do Granite é usada para fluxos de trabalho não tra
 
 #### Atualizar a conexão de upload do Dynamic Media Classic {#updating-the-scene-upload-connection}
 
-A configuração Fazer upload de conexão do Scene7 sincroniza ativos do Experience Manager com os servidores da Dynamic Media Classic.
+A configuração Upload Connection do Scene7 sincroniza o Experience Manager Assets com os servidores da Dynamic Media Classic.
 
 **Para atualizar a conexão de carregamento do Dynamic Media Classic:**
 
@@ -721,7 +721,7 @@ A configuração Fazer upload de conexão do Scene7 sincroniza ativos do Experie
 
    A configuração **[!UICONTROL Número de conexões]** controla o número máximo de conexões HTTP permitidas para o carregamento do Experience Manager para o Dynamic Media. Normalmente, o valor predefinido de dez conexões é suficiente.
 
-   A configuração **[!UICONTROL Tempo limite do trabalho ativo]** determina o tempo de espera para que os ativos carregados do Dynamic Media sejam publicados no servidor de entrega. Esse valor é de 2100 segundos (35 minutos) por padrão.
+   A configuração **[!UICONTROL Tempo limite do trabalho ativo]** determina o tempo de espera para que o Dynamic Media Assets carregado seja publicado em um servidor de entrega. Esse valor é de 2100 segundos (35 minutos) por padrão.
 
    Para a maioria dos casos de uso, a configuração de 2100 é suficiente.
 
@@ -729,11 +729,11 @@ A configuração Fazer upload de conexão do Scene7 sincroniza ativos do Experie
 
 1. Selecione **[!UICONTROL Salvar]**.
 
-### (Opcional) Filtrar ativos para replicação {#optional-filtering-assets-for-replication}
+### (Opcional) Filtrar Assets para replicação {#optional-filtering-assets-for-replication}
 
 Em implantações de mídia não dinâmica, você replica *todos* ativos (tanto imagens quanto vídeos) do ambiente de criação do Experience Manager para o nó de publicação do Experience Manager. Esse fluxo de trabalho é necessário porque os servidores de publicação do Experience Manager também fornecem os ativos.
 
-No entanto, nas implantações do Dynamic Media, como os ativos são entregues por meio do Cloud Service, não há necessidade de replicar esses mesmos ativos para os nós de publicação do Experience Manager. Esse fluxo de trabalho de &quot;publicação híbrida&quot; evita custos adicionais de armazenamento e tempos de processamento mais longos para replicar ativos. Outros conteúdos, como páginas do site, continuam a ser oferecidos pelos nós de publicação do Experience Manager.
+No entanto, nas implantações do Dynamic Media, como a Cloud Service fornece ativos, não há necessidade de replicar esses mesmos ativos para os nós de publicação do Experience Manager. Esse fluxo de trabalho de &quot;publicação híbrida&quot; reduz os custos adicionais de armazenamento e os tempos de processamento mais longos para replicar ativos. Outros conteúdos, como páginas do site, continuam a ser oferecidos pelos nós de publicação do Experience Manager.
 
 Os filtros fornecem uma maneira de *excluir* ativos da replicação para o nó de publicação do Experience Manager.
 
@@ -769,7 +769,7 @@ Se você usar o Dynamic Media para criação de imagens, vídeo ou ambos, é pos
 
    Para que esse filtro seja aplicado a todas as imagens, independentemente do formato, defina o valor como `image/*`, onde `*` é uma expressão regular aplicada a todas as imagens de qualquer formato.
 
-   Para que o filtro seja aplicado apenas a imagens do tipo JPEG, digite um valor de `image/jpeg`.
+   Para que o filtro seja aplicado somente a imagens JPEG, digite um valor de `image/jpeg`.
 
 1. Defina quais representações você deseja incluir ou excluir da replicação.
 
@@ -787,4 +787,4 @@ Se você usar o Dynamic Media para criação de imagens, vídeo ou ambos, é pos
 
    ![chlimage_1-4](assets/chlimage_1-4.png)
 
-   Se você quiser replicar apenas o original, digite `+original`.
+   Para replicar somente o original, digite `+original`.

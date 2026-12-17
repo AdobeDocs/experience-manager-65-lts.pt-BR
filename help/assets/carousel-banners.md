@@ -26,18 +26,18 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 4788121f6dab71ae6dcc34b7e552798e945b0b64
 workflow-type: tm+mt
-source-wordcount: '4676'
-ht-degree: 3%
+source-wordcount: '4611'
+ht-degree: 2%
 ---
-# Banners em carrossel{#carousel-banners}
+# Banners em carrossel {#carousel-banners}
 
 Os banners do carrossel permitem que os profissionais de marketing impulsionem a conversão criando facilmente conteúdo promocional rotativo interativo e entregando-o em qualquer tela.
 
 Criar e modificar conteúdo em destaque em banners promocionais pode ser demorado, limitando sua capacidade de publicar rapidamente novo conteúdo ou torná-lo mais direcionado. Os banners do carrossel permitem criar ou modificar rapidamente banners giratórios. É possível adicionar interatividade, como pontos de acesso vinculados a detalhes do produto ou recursos relacionados, e entregá-los em qualquer tela, permitindo que você coloque novos conteúdos promocionais no mercado mais rapidamente.
 
-Os banners do carrossel são designados por um banner com a palavra **[!UICONTROL CAROUSELSET]**
+Um banner com a palavra [!DNL Carousel] designa banners do carrossel **[!UICONTROL CAROUSELSET]**
 
 ![chlimage_1-438](assets/chlimage_1-438.png)
 
@@ -45,7 +45,7 @@ Em seu site, um banner de carrossel pode ter a seguinte aparência:
 
 ![chlimage_1-439](assets/chlimage_1-439.png)
 
-Aqui você pode navegar pelas imagens (clicando nos números). Além disso, os slides giram automaticamente com base em um intervalo de tempo que pode ser personalizado. As imagens adicionadas nos banners do carrossel são compatíveis com pontos de acesso e mapas de imagem, nos quais os usuários podem selecionar ou acessar um hiperlink ou uma janela do Quickview.
+Aqui você pode navegar pelas imagens (clicando nos números). Além disso, os slides giram automaticamente com base em um intervalo de tempo que pode ser personalizado. As imagens adicionadas nos banners do carrossel são compatíveis com pontos de acesso e mapas de imagem, em que os usuários podem selecionar ou acessar um hiperlink ou uma janela do Quickview.
 
 Neste exemplo, um usuário tocou ou clicou em um mapa de imagem e acessou a janela Quickview para luvas:
 
@@ -61,11 +61,11 @@ Execute uma apresentação sobre [como os banners do carrossel são criados](htt
 
 ## Início rápido: banners do Carousel {#quick-start-carousel-banners}
 
-Para começar a usar rapidamente os banners do carrossel:
+Para configurar banners do carrossel rapidamente:
 
 1. [Identificar variáveis de ponto de acesso e mapa de imagem](#identifying-hotspot-and-image-map-variables) (somente para clientes que usam Experience Manager Assets + Dynamic Media)
 
-   Comece identificando variáveis dinâmicas usadas pela implementação existente do Quickview para que você possa inserir hotspots e dados de mapa de imagem corretamente durante o processo de criação do banner do carrossel no Adobe Experience Manager Assets.
+   Identifique variáveis dinâmicas usadas pela implementação existente do Quickview para inserir hotspots e dados de mapa de imagem corretamente durante a criação do banner do carrossel no Adobe Experience Manager Assets.
 
    >[!NOTE]
    >
@@ -81,7 +81,7 @@ Para começar a usar rapidamente os banners do carrossel:
 
 1. [Criar Conjuntos De Carrossel](#creating-carousel-sets).
 
-   Em Conjuntos de carrosséis, os usuários navegam por imagens de banner e selecionam pontos de acesso ou mapas de imagem para acessar conteúdo relevante.
+   Nos Conjuntos de carrossel, os usuários navegam por imagens de banner e selecionam pontos de acesso ou mapas de imagem para acessar conteúdo relevante.
 
    Para criar um Conjunto de carrossel no Assets, selecione **[!UICONTROL Criar]** e selecione **[!UICONTROL Conjuntos de carrossel]**. Adicione ativos a cada slide e selecione **[!UICONTROL Salvar]**. Além disso, edite a aparência e o comportamento do carrossel diretamente no editor.
 
@@ -93,7 +93,7 @@ Para começar a usar rapidamente os banners do carrossel:
 
 1. [Publicar banners do carrossel](#publishing-carousel-banners).
 
-   Publique um Conjunto de carrossel como faria com qualquer ativo. No Assets, navegue até o Conjunto de carrosséis, selecione-o e, em seguida, **[!UICONTROL Publicar]**. A publicação de um Conjunto de carrossel ativa o URL e a sequência de caracteres Incorporada.
+   Publique um Conjunto de carrossel como você faz com qualquer ativo. No Assets, navegue até o Conjunto de carrosséis, selecione-o e, em seguida, **[!UICONTROL Publicar]**. A publicação de um Conjunto de carrossel ativa o URL e a sequência de caracteres Incorporada.
 
 1. Siga uma das seguintes opções:
 
@@ -101,13 +101,13 @@ Para começar a usar rapidamente os banners do carrossel:
 
      * [Integre o banner do carrossel a um Quickview existente](#integrating-the-carousel-banner-with-an-existing-quickview). Se você usa um sistema de gerenciamento de conteúdo da Web de terceiros, é necessário integrar o novo banner do carrossel com a implementação do Quickview existente em seu site.
 
-   * [Adicionar um banner de carrossel ao seu site no Experience Manager](/help/assets/adding-dynamic-media-assets-to-pages.md) Se você for um cliente do Experience Manager Sites, poderá adicionar o conjunto de carrossel diretamente à página no Experience Manager, usando o componente Mídia interativa.
+   * [Adicione um banner de carrossel ao seu site no Experience Manager](/help/assets/adding-dynamic-media-assets-to-pages.md). Se você for um cliente do Experience Manager Sites, poderá adicionar o conjunto de carrossel diretamente à página no Experience Manager, usando o componente Mídia interativa.
 
 Para editar Conjuntos de carrossel, consulte [edição de Conjuntos de carrossel](#editing-carousel-sets). Além disso, você pode exibir e editar [propriedades do Conjunto de carrosséis](manage-assets.md#editing-properties).
 
 ## Identificar variáveis de ponto de acesso e Mapa de imagem {#identifying-hotspot-and-image-map-variables}
 
-Comece identificando variáveis dinâmicas usadas pela implementação existente do Quickview para que você possa inserir pontos de acesso ou dados de mapa de imagem corretamente durante o processo de criação do conjunto de carrossel no Experience Manager Assets.
+Comece identificando variáveis dinâmicas que a implementação do Quickview usa para inserir hotspots ou dados de mapa de imagem corretamente durante a criação do conjunto de carrossel no Experience Manager Assets.
 
 Ao adicionar pontos de acesso ou mapas de imagem a uma imagem de banner no Experience Manager Assets, atribua uma SKU e variáveis adicionais opcionais a cada ponto de acesso ou mapa de imagem. Essas variáveis são usadas posteriormente para corresponder pontos de acesso ou mapas de imagem ao conteúdo do Quickview.
 
@@ -115,13 +115,13 @@ Ao adicionar pontos de acesso ou mapas de imagem a uma imagem de banner no Exper
 >
 >Se você for um cliente do Experience Manager Assets ou Media, publique o URL ou o código incorporado e, em seguida, integre o ao seu sistema de gerenciamento de conteúdo de terceiros e identifique pontos de acesso e mapas de imagem manualmente.
 
-É importante identificar corretamente o número e o tipo de variáveis a serem associadas aos dados de ponto de acesso ou mapa de imagem. Cada ponto de acesso ou mapa de imagem adicionado a uma imagem de banner deve carregar informações suficientes para identificar sem ambiguidade o produto no sistema de back-end existente. Ao mesmo tempo, cada ponto de acesso ou mapa de imagem não deve incluir mais dados do que o necessário. O motivo é que isso tornaria o processo de entrada de dados muito complexo e contínuo, como o gerenciamento de pontos de acesso ou de mapas de imagem, mais sujeito a erros.
+É importante identificar o número e o tipo de variáveis adequadamente para associar aos dados de ponto de acesso ou mapa de imagem. Cada ponto de acesso ou mapa de imagem adicionado a uma imagem de banner deve conter informações suficientes para identificar o produto de forma inequívoca no sistema de back-end existente. Ao mesmo tempo, cada ponto de acesso ou mapa de imagem não deve incluir mais dados do que o necessário. Isso torna mais difícil o gerenciamento contínuo e complexo do ponto de acesso ou do mapa de imagem.
 
 Há diferentes maneiras de identificar um conjunto de variáveis a serem usadas para dados de ponto de acesso ou mapa de imagem.
 
-Às vezes, basta consultar especialistas de TI responsáveis pela implementação do Quickview existente. Eles provavelmente saberão qual é o conjunto mínimo de dados necessários para identificar o Quickview no sistema. No entanto, geralmente também é possível simplesmente analisar o comportamento existente do código front-end.
+Às vezes, é suficiente consultar a equipe de TI responsável pela implementação do Quickview existente. Eles sabem qual é o conjunto mínimo de dados necessários para identificar o Quickview no sistema. No entanto, é possível analisar o comportamento existente do código front-end.
 
-A maioria das implementações do Quickview usa o seguinte paradigma:
+A maioria das implementações do Quickview usa o seguinte modelo:
 
 * O usuário ativa um elemento da interface do usuário no site. Por exemplo, tocar em um botão **[!UICONTROL Quickview]**.
 * O site envia uma solicitação de Ajax para o backend a fim de carregar os dados ou o conteúdo da Visualização rápida, se necessário.
@@ -130,7 +130,7 @@ A maioria das implementações do Quickview usa o seguinte paradigma:
 
 A abordagem então é visitar diferentes áreas do site existente onde o recurso de Visualização rápida é implementado. Acione o Quickview e capture o URL do Ajax enviado pela página da Web para carregar os dados ou conteúdo do Quickview.
 
-Normalmente, não há necessidade de usar ferramentas de depuração especializadas. Navegadores da Web modernos possuem inspetores da Web que fazem um trabalho adequado. A seguir estão alguns exemplos de navegadores da Web que incluem inspetores da Web:
+Normalmente, não há necessidade de usar ferramentas de depuração especializadas. Navegadores da Web modernos possuem inspetores da Web suficientes. A seguir estão alguns exemplos de navegadores da Web que incluem inspetores da Web:
 
 * Para ver todas as solicitações HTTP de saída no Google Chrome, pressione F12 (Windows) ou Command-Option-I (Mac) para abrir o painel Ferramentas do desenvolvedor e selecione a guia Rede.
 * No Firefox, você pode ativar o plug-in do Firebug pressionando F12 (Windows) ou Command-Option-I (Mac) e usar a guia Net, ou usar a ferramenta Inspetor integrada e a guia Rede.
@@ -139,7 +139,7 @@ Quando o monitoramento de rede estiver ativado no navegador, acione o Quickview 
 
 Agora, localize o URL do Ajax Quickview no log de rede e copie o URL gravado para análise futura. Geralmente, quando você aciona a Visualização rápida, várias solicitações são enviadas para o servidor. Normalmente, o URL do Ajax Quickview é um dos primeiros na lista. Ele tem uma parte ou um caminho de cadeia de caracteres de consulta complexo e seu tipo MIME de resposta é `text/html`, `text/xml` ou `text/javascript`.
 
-Durante esse processo, é importante visitar diferentes áreas do site, com diferentes categorias e tipos de produtos. O motivo é que os URLs do Quickview têm partes comuns em determinada categoria de site, mas só são alterados se você visitar outra área do site.
+Durante esse processo, é importante visitar diferentes áreas do site, com diferentes categorias e tipos de produtos. Os URLs de visualização rápida têm partes comuns a uma determinada categoria de site, mas só são alterados se você visitar uma área diferente do site.
 
 No caso mais simples, a única parte variável no URL do Quickview é o SKU do produto. Nesse caso, o valor do SKU é a única parte dos dados necessária para adicionar pontos de acesso ou mapas de imagem à imagem do banner.
 
@@ -153,10 +153,10 @@ Considere os seguintes exemplos de URLs do Quickview e seus pontos de acesso ou 
    <td>SKU única, encontrada na cadeia de caracteres de consulta.</td>
    <td><p>Os URLs de Quickview gravados incluem o seguinte:</p>
     <ul>
-     <li><p><code>https://server/json?productId=866558&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1196184&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1081492&source=100</code></p> </li>
-     <li><p><code>https://server/json?productId=1898294&source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=866558&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1196184&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1081492&amp;source=100</code></p> </li>
+     <li><p><code>https://server/json?productId=1898294&amp;source=100</code></p> </li>
     </ul> <p>A única parte variável na URL é o valor do parâmetro da cadeia de caracteres de consulta <code>productId=</code>, e é claramente um valor de SKU. Portanto, os pontos de acesso ou mapas de imagem precisam apenas de campos SKU preenchidos com valores como <code>866558,</code> <code>1196184,</code> <code>1081492,</code> <code>1898294.</code></p> </td>
   </tr>
   <tr>
@@ -172,9 +172,9 @@ Considere os seguintes exemplos de URLs do Quickview e seus pontos de acesso ou 
    <td>SKU e ID de categoria na cadeia de caracteres de consulta.</td>
    <td><p>Os URLs de Quickview gravados incluem o seguinte:</p>
     <ul>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=305466</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1100004&prodId=310181</code></p> </li>
-     <li><p><code>https://server/quickView/product/?category=1740148&prodId=308706</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=305466</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1100004&amp;prodId=310181</code></p> </li>
+     <li><p><code>https://server/quickView/product/?category=1740148&amp;prodId=308706</code></p> </li>
     </ul> <p>Nesse caso, há duas partes variáveis no URL. O SKU é armazenado no parâmetro <code>prodId</code> e a ID da categoria é armazenada no parâmetro <code>category=</code>.</p> <p>Dessa forma, as definições de ponto de acesso/mapa de imagem são pares. Isto é, um valor de SKU e uma variável extra chamada <code>categoryId</code>. Os pares resultantes são os seguintes:</p>
     <ul>
      <li><p>A SKU é <strong><code>305466</code></strong> e <code>categoryId</code> é <code>1100004</code>.</p> </li>
@@ -208,24 +208,24 @@ Para carregar banners de imagem, consulte [Carregar ativos](/help/assets/manage-
 
    * Próximo ao meio da página, selecione **[!UICONTROL Toque para abrir o Seletor de ativos]**.
 
-   Selecione para selecionar os ativos que deseja incluir no Conjunto de carrosséis. Os ativos selecionados têm um ícone de marca de seleção sobre eles. Quando terminar, próximo ao canto superior direito da página, selecione **[!UICONTROL Selecionar]**.
+   Os ativos do Select que você deseja incluir no Conjunto de carrossel. Os ativos selecionados têm um ícone de marca de seleção sobre eles. Quando terminar, próximo ao canto superior direito da página, selecione **[!UICONTROL Select]**.
 
-   Com o Seletor de ativos, procure por ativos ao digitar uma palavra-chave e tocar ou clicar em **[!UICONTROL Retornar]**. Aplique filtros para refinar os resultados da pesquisa. Filtre por caminho, coleção, tipo de arquivo e tag. Selecione o filtro e o ícone **[!UICONTROL Filtro]** na barra de ferramentas. Altere a exibição ao tocar no ícone Exibir e selecionar **[!UICONTROL Exibição em coluna]**, **[!UICONTROL Exibição de cartão]** ou **[!UICONTROL Exibição em lista]**.
+   Com o Seletor de ativos, procure por ativos ao digitar uma palavra-chave e tocar ou clicar em **[!UICONTROL Retornar]**. Para refinar os resultados da pesquisa, aplique filtros. Filtre por caminho, coleção, tipo de arquivo e tag. Select o filtro e selecione o ícone **[!UICONTROL Filtro]** na barra de ferramentas. Altere a exibição ao tocar no ícone Exibir e selecionar **[!UICONTROL Exibição em coluna]**, **[!UICONTROL Exibição de cartão]** ou **[!UICONTROL Exibição em lista]**.
 
    Consulte [Trabalhar com seletores](/help/assets/working-with-selectors.md) para obter mais informações.
 
-1. Continue a adicionar slides até ter adicionado todas as imagens que deseja girar no Conjunto de carrossel.
+1. Continue a adicionar slides. Adicione todas as imagens que você deseja girar no Conjunto de carrossel.
 1. (Opcional) Siga qualquer um destes procedimentos:
 
-   * Se necessário, arraste o slide para reordenar as imagens na lista.
+   * Se necessário, arraste slides para reordenar imagens na lista de conjuntos.
    * Para excluir uma imagem, selecione-a e, em seguida, selecione **[!UICONTROL Excluir Slide]** na barra de ferramentas.
 
    * Para aplicar uma predefinição, próximo ao canto superior direito da página, selecione a lista suspensa predefinição e, em seguida, selecione uma predefinição para aplicar simultaneamente ao conjunto.
 
-   Para excluir um slide, selecione-o e, na barra de ferramentas, selecione **[!UICONTROL Excluir Slide]**. Para mover um slide, selecione o ícone de reordenação, mantenha pressionada a tecla e mova-o para o local desejado.
+   Para excluir um slide, selecione-o e, na barra de ferramentas, selecione **[!UICONTROL Excluir Slide]**. Para mover um slide, selecione e mantenha pressionado o ícone de reordenação e mova-o para o local desejado.
 
 1. Depois de adicionar as imagens aos slides, é possível adicionar um ponto de acesso, um mapa de imagem ou ambos à imagem. Consulte [Adicionar pontos de acesso ou mapas de imagem a um Banner de imagem](#adding-hotspots-or-image-maps-to-an-image-banner).
-1. Você pode alterar o design visual e o comportamento dos conjuntos de carrossel. Selecione as guias **[!UICONTROL Comportamento]** e **[!UICONTROL Aparência]** e ajuste como o banner do carrossel aparece ou como componentes específicos se comportam. Consulte [Gerenciar predefinições do visualizador](/help/assets/viewer-presets.md) para obter mais informações sobre como usar o editor do visualizador.
+1. Você pode alterar o design visual e o comportamento dos conjuntos de carrossel. Select as guias **[!UICONTROL Comportamento]** e **[!UICONTROL Aparência]** e ajuste como o banner do carrossel aparece ou como componentes específicos se comportam. Consulte [Gerenciar predefinições do visualizador](/help/assets/viewer-presets.md) para obter mais informações sobre como usar o editor do visualizador.
 
    >[!NOTE]
    >
@@ -241,7 +241,7 @@ Para carregar banners de imagem, consulte [Carregar ativos](/help/assets/manage-
 
    Você também pode visualizar como o banner do carrossel é exibido. Consulte [(Opcional) banners do carrossel de visualização](#optional-previewing-carousel-banners).
 
-1. Selecione **[!UICONTROL Salvar]** quando terminar.
+1. Select **[!UICONTROL Salvar]** ao concluir.
 
 ## Adicionar pontos de acesso ou mapas de imagem a um banner de imagem {#adding-hotspots-or-image-maps-to-an-image-banner}
 
@@ -253,7 +253,7 @@ Consulte [Fragmento de experiência](/help/sites-authoring/experience-fragments.
 
 >[!NOTE]
 >
->As ferramentas de compartilhamento de redes sociais no banner do carrossel não são compatíveis quando você incorpora o visualizador em um Fragmento de experiência.
+>As ferramentas de compartilhamento de redes sociais em banners de carrossel não são compatíveis quando você incorpora o visualizador em um Fragmento de experiência.
 >
 >Para contornar esse problema, é possível usar ou criar predefinições do visualizador que não tenham ferramentas de compartilhamento de redes sociais. Essas predefinições do visualizador permitem incorporá-lo com sucesso aos Fragmentos de experiência.
 
@@ -278,8 +278,8 @@ Consulte também [Adicionar mapas de imagem](/help/assets/image-maps.md).
 **Para adicionar hotspots ou mapas de imagem a um Banner de Imagem:**
 
 1. No Assets, navegue até o conjunto de carrossel que deseja tornar interativo.
-1. Selecione o conjunto de carrosséis e selecione **[!UICONTROL Editar]**. O Editor do visualizador do carrossel é aberto.
-1. Selecione o slide que você deseja tornar interativo.
+1. Select o conjunto de carrosséis e selecione **[!UICONTROL Editar]**. O Editor do visualizador do carrossel é aberto.
+1. Select o slide que você deseja tornar interativo.
 1. Próximo ao canto superior esquerdo da página, selecione **[!UICONTROL Ponto de acesso]** ou **[!UICONTROL Mapa de imagem]**.
 1. Siga um destes procedimentos:
 
@@ -288,23 +288,23 @@ Consulte também [Adicionar mapas de imagem](/help/assets/image-maps.md).
 
    Se necessário, arraste o ponto de acesso ou o mapa de imagem para um novo local. Adicione mais pontos de acesso ou mapas de imagem, conforme necessário.
 
-   Para excluir um ponto de acesso ou mapa de imagem, selecione a guia **[!UICONTROL Ações]**. No cabeçalho **[!UICONTROL Mapas e pontos de acesso]**, no menu suspenso **[!UICONTROL Tipo selecionado]**, selecione o nome do ponto de acesso ou mapa de imagem que deseja remover. Selecione o ícone **[!UICONTROL Lixeira]** ao lado do menu e selecione **[!UICONTROL Excluir]**.
+   Para excluir um ponto de acesso ou mapa de imagem, selecione a guia **[!UICONTROL Ações]**. No cabeçalho **[!UICONTROL Mapas e pontos de acesso]**, no menu suspenso **[!UICONTROL Tipo selecionado]**, selecione o nome do ponto de acesso ou mapa de imagem que deseja remover. Select o ícone **[!UICONTROL Lixeira]** ao lado do menu e selecione **[!UICONTROL Excluir]**.
 
-1. No campo de texto Nome, digite o nome do ponto de acesso ou do mapa de imagem. Esse nome também aparece na lista suspensa **[!UICONTROL Mapas e pontos de acesso]**. Fornecer um nome facilita a identificação do ponto de acesso ou mapa de imagem se você decidir alterá-lo no futuro.
+1. No campo de texto Nome, digite o nome do ponto de acesso ou do mapa de imagem. Esse nome também aparece na lista suspensa **[!UICONTROL Mapas e pontos de acesso]**. Fornecer um nome facilita a identificação do ponto de acesso ou mapa de imagem. Você pode alterá-la no futuro, se necessário.
 1. Siga um destes procedimentos na guia **[!UICONTROL Ações]**:
 
-   * Selecione **[!UICONTROL Quickview]**.
+   * Select **[!UICONTROL Quickview]**.
 
-     * Se você for um cliente do Experience Manager Sites, selecione o ícone Seletor de produtos (lupa) para abrir a página Selecionar produto. Selecione o produto que deseja usar e marque a marca de seleção no canto superior direito da página para que você possa retornar ao editor de banner do carrossel.
+     * Se você for um cliente do Experience Manager Sites, selecione o ícone Seletor de produto (lupa) para abrir a página do produto Select. Select o produto que deseja usar e marque a marca de seleção no canto superior direito da página para que você possa retornar ao editor de banner do carrossel.
      * Se você não for um cliente do Experience Manager Sites
 
        * Consulte [Identificar variáveis de ponto de acesso](#identifying-hotspot-and-image-map-variables) se desejar definir essas variáveis.
        * Em seguida, insira manualmente o valor do SKU. No campo de texto Valor do SKU, digite o SKU (Unidade de manutenção de estoque) do produto, que é um identificador exclusivo para cada produto ou serviço distinto que você oferece. O valor de SKU inserido preenche automaticamente a parte variável do modelo Quickview para que o sistema saiba como associar o ponto de acesso tocado a uma Quickview de SKU específica.
-       * (Opcional) Se houver outras variáveis no Quickview que você deve usar para identificar melhor um produto, selecione **[!UICONTROL Adicionar variável genérica]**. No campo de texto, especifique uma variável extra. Por exemplo, category=Mens é uma variável adicionada.
+       * (Opcional) Se houver outras variáveis no Quickview que você deve usar para identificar um produto adicional, selecione **[!UICONTROL Adicionar variável genérica]**. No campo de texto, especifique uma variável extra. Por exemplo, category=Menswear é uma variável adicionada.
 
        * Consulte [Trabalhar com seletores](/help/assets/working-with-selectors.md) para obter mais informações.
 
-   * Selecione **[!UICONTROL Hiperlink]**.
+   * Select **[!UICONTROL Hiperlink]**.
 
      * Se você for um cliente do Experience Manager Sites, selecione o ícone Seletor de sites (pasta) para navegar até um URL.
        >[!NOTE]
@@ -317,9 +317,9 @@ Consulte também [Adicionar mapas de imagem](/help/assets/image-maps.md).
 
    Consulte [Trabalhando com seletores](/help/assets/working-with-selectors.md) para obter mais informações.
 
-   * Selecione **[!UICONTROL Fragmento de experiência]**.
+   * **[!UICONTROL Fragmento de experiência]** do Select.
 
-     * Se você for um cliente do Experience Manager Sites, selecione o ícone Pesquisar (lupa) para abrir a página Fragmento de experiência. Selecione o Fragmento de experiência que deseja usar e selecione **[!UICONTROL Selecionar]** no canto superior direito da página para poder retornar à página de gerenciamento de pontos de acesso.
+     * Se você for um cliente do Experience Manager Sites, selecione o ícone Pesquisar (lupa) para abrir a página Fragmento de experiência. Select o Fragmento de experiência que deseja usar e selecione **[!UICONTROL Select]** no canto superior direito da página para poder retornar à página de gerenciamento de pontos de acesso.
        Consulte [Fragmentos de experiência](/help/sites-authoring/experience-fragments.md).
 
      * Especifique a largura e a altura do Fragmento de experiência conforme ele aparece no banner.
@@ -361,9 +361,9 @@ Consulte também [Adicionar mapas de imagem](/help/assets/image-maps.md).
 1. Siga um destes procedimentos:
 
    * Passe o mouse sobre um ativo Conjunto de carrossel e selecione **[!UICONTROL Editar]** (ícone de lápis).
-   * Passe o mouse sobre um ativo Conjunto de carrosséis, selecione **[!UICONTROL Selecionar]** (ícone de marca de seleção) e **[!UICONTROL Editar]** na barra de ferramentas.
+   * Passe o mouse sobre um ativo Conjunto de carrosséis, selecione **[!UICONTROL Select]** (ícone de marca de seleção) e **[!UICONTROL Editar]** na barra de ferramentas.
 
-   * Selecione um ativo Conjunto de carrosséis e, no canto superior esquerdo da página, selecione **[!UICONTROL Editar]** (ícone de lápis).
+   * Select um ativo Conjunto de carrossel, em seguida, no canto superior esquerdo da página, selecione **[!UICONTROL Editar]** (ícone de lápis).
 
 1. Para editar o Conjunto de carrosséis, siga um destes procedimentos:
 
@@ -384,11 +384,11 @@ Consulte também [Adicionar mapas de imagem](/help/assets/image-maps.md).
 
 ## (Opcional) Visualizar banners do carrossel {#optional-previewing-carousel-banners}
 
-Você pode usar a Visualização para ver como o banner do carrossel é exibido para os clientes e testar os pontos de acesso e mapas de imagem dos banners do carrossel para garantir que eles estejam se comportando conforme esperado.
+Você pode usar a Visualização para ver como o banner do carrossel aparece para os clientes. Para garantir que eles estejam se comportando conforme o esperado, teste os banners do carrossel, pontos de acesso e mapas de imagem.
 
 Quando estiver satisfeito com o banner do carrossel, você poderá publicá-lo.
 Consulte [Incorporação do Visualizador de Vídeo ou Imagem a uma Página da Web](/help/assets/embed-code.md).
-Consulte [Vinculando URLs ao aplicativo Web](/help/assets/linking-urls-to-yourwebapplication.md). O método de vinculação baseado em URL não é possível se o conteúdo interativo tiver links com URLs relativos, principalmente links para páginas do Experience Manager Sites.
+Consulte [Vinculando URLs ao aplicativo Web](/help/assets/linking-urls-to-yourwebapplication.md). O método de vinculação baseado em URL não é possível se o conteúdo interativo tiver links com URLs relativos, como links para páginas do Experience Manager Sites.
 Consulte [Adicionando o Dynamic Media Assets a páginas](/help/assets/adding-dynamic-media-assets-to-pages.md).
 
 Você pode visualizar banners do carrossel no Editor do carrossel (método preferencial) ou na lista **[!UICONTROL Visualizadores]**.
@@ -402,14 +402,14 @@ Você pode visualizar banners do carrossel no Editor do carrossel (método prefe
    ![experience_fragment-carouselbanner-viewerdropdown](assets/experience_fragment-carouselbanner-viewerdropdown.png)
 
 1. Selecione **[!UICONTROL Visualizar]**.
-1. Selecione os pontos de acesso ou mapas de imagem na imagem para testar as ações associadas a eles.
+1. Select os pontos de acesso ou mapas de imagem na imagem para que você possa testar suas ações associadas.
 
 **Para visualizar banners do carrossel da lista Visualizadores:**
 
 1. No **[!UICONTROL Assets]**, navegue até um banner de carrossel existente que você criou e selecione para abri-lo.
 1. Próximo ao canto superior esquerdo da página Visualizar, selecione o ícone Conteúdo.
 1. Na lista **[!UICONTROL Visualizadores]**, no painel à esquerda da página, selecione o nome da predefinição do visualizador do banner do carrossel que deseja usar.
-1. Selecione os pontos de acesso ou mapas de imagem na imagem para testar as ações associadas a eles.
+1. Select os pontos de acesso ou mapas de imagem na imagem para que você possa testar suas ações associadas.
 
 ## Publicar banners do carrossel {#publishing-carousel-banners}
 
@@ -429,9 +429,9 @@ Depois de carregar as imagens do banner para criar um carrossel, adicionar ponto
 
 >[!NOTE]
 >
->Se você for um cliente do Experience Manager Sites, poderá adicionar o banner do carrossel diretamente à sua página arrastando o componente de Mídia interativa para sua página. Consulte [Adicionar ativos do Dynamic Media a páginas](/help/assets/adding-dynamic-media-assets-to-pages.md).
+>Se você for um cliente do Experience Manager Sites, poderá adicionar o banner do carrossel diretamente à sua página arrastando o componente de Mídia interativa para sua página. Consulte [Adicionar o Dynamic Media Assets às páginas](/help/assets/adding-dynamic-media-assets-to-pages.md).
 
-No entanto, se você for um cliente independente do Experience Manager Assets, poderá adicionar manualmente o banner do carrossel à página de aterrissagem do site, conforme descrito nesta seção.
+No entanto, se você for um cliente independente do Experience Manager Assets, poderá adicionar manualmente o banner do carrossel à landing page do site, conforme descrito nesta seção.
 
 1. Copie o código incorporado do conjunto de carrossel publicado.
 Consulte [Incorporar o vídeo ou o Visualizador de Imagens em uma página da Web](/help/assets/embed-code.md).
@@ -445,7 +445,7 @@ O código incorporado copiado é responsivo, portanto, deve se ajustar automatic
 >
 >Essa etapa se aplica somente se você for um cliente independente do Experience Manager Assets.
 
-A última etapa deste processo é integrar o banner do carrossel a uma implementação do Quickview existente no seu site. Cada implementação do Quickview é única e é necessária uma abordagem específica que envolva a assistência de um profissional de TI de front-end.
+A última etapa deste processo é integrar o banner do carrossel a uma implementação do Quickview existente no seu site. Cada implementação do Quickview é única e é necessária uma abordagem específica que envolva a assistência da equipe de TI de front-end.
 
 A implementação existente do Quickview normalmente representa uma cadeia de ações inter-relacionadas que ocorrem na página da Web na seguinte ordem:
 
@@ -457,9 +457,9 @@ A implementação existente do Quickview normalmente representa uma cadeia de a�
 1. Como opção, o código de front-end converte os dados do Quickview carregados em uma representação do HTML.
 1. O código de front-end exibe uma caixa de diálogo ou painel modal e renderiza o conteúdo do HTML na tela para o usuário final.
 
-Essas chamadas não representam chamadas de API públicas independentes que podem ser chamadas pela lógica da página da Web de uma etapa arbitrária. Em vez disso, é uma chamada encadeada em que cada próxima etapa é ocultada na última fase (retorno de chamada) da etapa anterior.
+Essas chamadas não representam chamadas de API públicas independentes que a lógica da página da Web pode chamar de uma etapa arbitrária. Em vez disso, é uma chamada encadeada em que cada próxima etapa é ocultada na última fase (retorno de chamada) da etapa anterior.
 
-Ao mesmo tempo em que o banner do carrossel substitui a etapa 1 e parcialmente a etapa 2, quando um usuário toca em um ponto de acesso ou mapa de imagem dentro do banner do carrossel, essa interação é realizada pelo visualizador. O visualizador retorna um evento à página da Web que contém todos os dados de ponto de acesso ou mapa de imagem adicionados anteriormente.
+Quando um usuário toca em um ponto de acesso ou mapa de imagem dentro do banner do carrossel, o visualizador lida com a interação, substituindo as etapas 1 e 2 parcialmente. O visualizador retorna um evento à página da Web que contém todos os dados de ponto de acesso ou mapa de imagem adicionados anteriormente.
 
 Nesse manipulador de eventos, o código de front-end faz o seguinte:
 
@@ -475,7 +475,7 @@ O processo de construção do URL do Quickview é oposto do processo usado para 
 
 Consulte [Identificar variáveis de ponto de acesso e Mapa de Imagem](#identifying-hotspot-and-image-map-variables).
 
-A última etapa para acionar o URL do Quickview e ativar o painel do Quickview provavelmente requer a assistência de um profissional de TI de front-end do seu departamento de TI. Eles têm o conhecimento para saber melhor como acionar com precisão a implementação do Quickview a partir da etapa adequada, tendo um URL do Quickview pronto para uso.
+A última etapa para acionar o URL do Quickview e ativar o painel do Quickview requer a assistência da equipe de TI de front-end do seu departamento de TI. Eles sabem melhor como acionar a implementação do Quickview com precisão a partir da etapa adequada. Eles têm um URL Quickview pronto para uso.
 
 ## Criar pop-ups personalizados usando o Quickview {#using-quickviews-to-create-custom-pop-ups}
 
