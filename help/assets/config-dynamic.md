@@ -24,9 +24,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 4083c0007e6f07f55a94b61e8605d4fb0af7e166
+source-git-commit: 6da6c9b36f762ca49c9b4da83755baf546562751
 workflow-type: tm+mt
-source-wordcount: '8126'
+source-wordcount: '8018'
 ht-degree: 1%
 ---
 # Configurar o Dynamic Media - modo híbrido {#configuring-dynamic-media-hybrid-mode}
@@ -67,7 +67,7 @@ O Dynamic Media-Hybrid deve ser ativado e configurado para uso. Dependendo do ca
 
 >[!NOTE]
 >
->Se você pretende configurar e executar o Dynamic Media no modo de execução do Scene7, consulte [Configurar o Dynamic Media - Modo Scene7](/help/assets/config-dms7.md).
+>Se você pretende configurar e executar o Dynamic Media no modo de execução do Scene7, consulte [Configurar o Dynamic Media—Modo Scene7](/help/assets/config-dms7.md).
 >
 >Se você pretende configurar e executar o Dynamic Media no modo de execução híbrido, siga as instruções nesta página.
 
@@ -75,7 +75,7 @@ Saiba mais sobre como trabalhar com [vídeo](/help/assets/video.md) no Dynamic M
 
 >[!NOTE]
 >
->Se você usar o Adobe Experience Manager configurado para ambientes diferentes, como um para desenvolvimento, armazenamento temporário e produção em tempo real, configure os Serviços de nuvem do Dynamic Media para cada ambiente.
+>Se você usar o Adobe Experience Manager para ambientes diferentes, configure o Dynamic Media Cloud Services para cada um.
 
 >[!NOTE]
 >
@@ -86,7 +86,7 @@ Saiba mais sobre como trabalhar com [vídeo](/help/assets/video.md) no Dynamic M
 >
 >Eles estão documentados em [Monitorar e manter sua instância do Experience Manager](/help/sites-deploying/monitoring-and-maintaining.md).
 
-A publicação e a entrega híbridas são um recurso principal da adição do Dynamic Media ao Adobe Experience Manager. A publicação híbrida permite que você forneça ativos do Dynamic Media, como imagens, conjuntos e vídeos, a partir da nuvem em vez de partir dos nós de publicação do Experience Manager.
+A publicação e a entrega híbridas são um recurso principal da adição do Dynamic Media ao Adobe Experience Manager. A publicação híbrida permite que você forneça ativos do Dynamic Media pela nuvem, em vez de nos nós de publicação do Experience Manager.
 
 Outros conteúdos, como visualizadores do Dynamic Media, páginas do site e conteúdo estático continuam a ser veiculados a partir dos nós de publicação do Experience Manager.
 
@@ -181,18 +181,18 @@ Você pode optar por implementar o Dynamic Media apenas para criação de imagen
 
 ## Ativar Dynamic Media {#enabling-dynamic-media}
 
-A [Dynamic Media](https://business.adobe.com/br/products/experience-manager/assets/dynamic-media.html) está desabilitada por padrão. Para aproveitar os recursos do Dynamic Media, habilite o Dynamic Media usando o modo de execução `dynamicmedia` da mesma maneira que você faria, por exemplo, com o modo de execução `publish`. Antes de habilitar, verifique os [requisitos técnicos](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on).
+Por padrão, o Adobe desativa o [Dynamic Media](https://business.adobe.com/br/products/experience-manager/assets/dynamic-media.html). Para aproveitar os recursos do Dynamic Media, habilite o Dynamic Media usando o modo de execução `dynamicmedia` como você faz, por exemplo, o modo de execução `publish`. Antes de habilitar, verifique os [requisitos técnicos](/help/sites-deploying/technical-requirements.md#requirements-for-aem-dynamic-media-add-on).
 
 >[!NOTE]
 >
 >Habilitar o Dynamic Media pelo modo de execução substitui a funcionalidade no Experience Manager 6.1 e no Experience Manager 6.0, onde você habilita o Dynamic Media definindo o sinalizador `dynamicMediaEnabled` como **[!UICONTROL true]**. Esse sinalizador não tem funcionalidade no Experience Manager 6.2 e posteriores. Além disso, não é necessário reiniciar o quickstart para ativar o Dynamic Media.
 
-Ao habilitar o Dynamic Media, os recursos do Dynamic Media estão disponíveis na interface e cada ativo de imagem carregado recebe uma representação *cqdam.pyramid.tiff* usada para a entrega rápida de representações de imagem dinâmicas. Esses PTIFFs têm vantagens significativas, como as seguintes:
+Ao habilitar o Dynamic Media, os recursos do Dynamic Media ficam disponíveis na interface e cada ativo de imagem carregado recebe uma representação *cqdam.pyramid.tiff* usada para a entrega eficiente de representações de imagem dinâmicas. Esses PTIFFs têm vantagens significativas, como as seguintes:
 
-* A capacidade de gerenciar apenas uma única imagem de origem principal e gerar representações infinitas a qualquer momento, sem armazenamento adicional.
+* A capacidade de gerenciar apenas uma única imagem de origem principal e gerar muitas representações automaticamente sem armazenamento adicional.
 * A capacidade de usar visualização interativa, como zoom, panorâmica e rotação.
 
-Se quiser usar o Dynamic Media Classic no Experience Manager, não habilite o Dynamic Media, a menos que esteja usando um [cenário específico](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media). O Dynamic Media está desativado, a menos que você o ative no modo de execução.
+Se quiser usar o Dynamic Media Classic no Experience Manager, habilite o Dynamic Media somente se estiver usando um [cenário específico](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media). O Dynamic Media está desativado, a menos que você o ative no modo de execução.
 
 Para ativar o Dynamic Media, você deve ativar o modo de execução do Dynamic Media na linha de comando ou no nome do arquivo de início rápido.
 
@@ -245,11 +245,11 @@ Em uma implantação do Experience Manager QuickStart WAR, o número da porta e 
 
 >[!NOTE]
 >
->Em uma [implantação autônoma do Experience Manager Quickstart](/help/sites-deploying/deploy.md), um **autodomínio** geralmente não precisa ser configurado, pois o número da porta e o caminho de contexto podem ser configurados automaticamente. No entanto, se todas as interfaces de rede estiverem desativadas, você deverá configurar o **autodomínio**.
+>Em uma [implantação autônoma do Experience Manager Quickstart](/help/sites-deploying/deploy.md), um **autodomínio** não precisa ser configurado porque o número da porta e o caminho de contexto são configurados automaticamente. No entanto, se todas as interfaces de rede estiverem desativadas, você deverá configurar o **autodomínio**.
 
 ## Desativar Dynamic Media  {#disabling-dynamic-media}
 
-O Dynamic Media não está habilitado por padrão. No entanto, se você tiver ativado o Dynamic Media anteriormente, poderá desativá-lo mais tarde.
+A Adobe não ativa o Dynamic Media por padrão. No entanto, se você tiver ativado o Dynamic Media anteriormente, poderá desativá-lo mais tarde.
 
 Para desabilitar o Dynamic Media depois de habilitá-lo, remova o sinalizador de modo de execução `-r dynamicmedia`.
 
@@ -273,14 +273,14 @@ Para desabilitar o Dynamic Media depois de habilitá-lo, remova o sinalizador de
 
 ## Configurar replicação de imagem {#configuring-image-replication}
 
-A entrega de imagens do Dynamic Media funciona publicando ativos de imagem, incluindo miniaturas de vídeo, do Experience Manager Author e replicando-os para o serviço de replicação sob demanda da Adobe (o URL do Serviço de replicação). O Assets é então fornecido por meio do serviço de entrega de imagens sob demanda (o URL do serviço de imagem).
+A entrega de imagens do Dynamic Media funciona publicando ativos de imagem, incluindo miniaturas de vídeo, do Experience Manager Author e replicando-os para o serviço de replicação sob demanda da Adobe (o URL do Serviço de replicação). O serviço de entrega de imagens por demanda (o URL do serviço de imagem) fornece ativos.
 
 Faça o seguinte:
 
 1. [Configurar autenticação](#setting-up-authentication).
 1. [Configurar o agente de replicação](#configuring-the-replication-agent).
 
-O Agente de replicação publica ativos do Dynamic Media, como imagens, metadados de vídeo e conjuntos, no Serviço de imagens hospedado pela Adobe. O Agente de replicação não está habilitado por padrão.
+O Agente de replicação publica ativos do Dynamic Media, como imagens, metadados de vídeo e conjuntos, no Serviço de imagens hospedado pela Adobe. Por padrão, o Adobe não habilita o Agente de replicação.
 
 Após configurar o agente de replicação, você deve [validar e testar se ele foi configurado com êxito](#validating-the-replication-agent-for-dynamic-media). Esta seção descreve esses procedimentos.
 
@@ -288,7 +288,7 @@ Após configurar o agente de replicação, você deve [validar e testar se ele f
 >
 >O limite de memória padrão para a criação de PTIFF é de 3 GB em todos os fluxos de trabalho. Por exemplo, você pode processar uma imagem que requer 3 GB de memória enquanto outros fluxos de trabalho estão pausados ou processar 10 imagens em paralelo que exigem 300 MB de memória cada.
 >
->O limite de memória é configurável e se ajusta à disponibilidade de recursos do sistema e ao tipo de conteúdo de imagem que está sendo processado. Se você tiver muitos ativos grandes e memória suficiente no sistema, poderá aumentar esse limite para garantir que as imagens sejam processadas em paralelo.
+>O limite de memória é configurável e se ajusta à disponibilidade de recursos do sistema e ao tipo de conteúdo de imagem que está sendo processado. Para garantir que as imagens sejam processadas em paralelo quando você tiver muitos ativos grandes e memória de sistema suficiente, aumente esse limite.
 >
 >Uma imagem que requer mais do que o limite máximo de memória é rejeitada.
 >
@@ -322,15 +322,15 @@ Configure a autenticação de replicação no autor para replicar imagens para o
 
 1. Na página **[!UICONTROL Editar Configurações de Usuário para replicação de mídia dinâmica]**, expanda a área **Adicionar Chave Privada do arquivo KeyStore** e adicione o seguinte (veja as imagens a seguir):
 
-   * No campo **[!UICONTROL Novo Alias]**, digite o nome de um alias que você deseja usar posteriormente na configuração de replicação. Por exemplo, você poderia usar `replication` como um alias.
-   * Selecione **[!UICONTROL Arquivo do KeyStore]**. Navegue até o arquivo do KeyStore fornecido pelo Adobe, selecione-o e, em seguida, **[!UICONTROL Abrir]**.
+   * No campo **[!UICONTROL Novo Alias]**, digite o nome de um alias que você deseja usar posteriormente na configuração de replicação. Por exemplo, use `replication` como um alias.
+   * **[!UICONTROL Arquivo do KeyStore]** do Select. Navegue até o arquivo do KeyStore fornecido pelo Adobe, selecione-o e, em seguida, **[!UICONTROL Abrir]**.
    * No campo **[!UICONTROL Senha do arquivo do KeyStore]**, digite a senha do arquivo do KeyStore. Esta senha é **não** a senha do KeyStore que você criou na Etapa 5, mas é a senha do Arquivo do KeyStore que a Adobe fornece no email de boas-vindas enviado a você durante o provisionamento. Entre em contato com o Suporte ao cliente da Adobe se você não recebeu uma senha do arquivo do KeyStore.
    * No campo **[!UICONTROL Senha da Chave Privada]**, digite a senha da chave privada (pode ser a mesma senha da chave privada fornecida na etapa anterior). O Adobe fornece a senha da chave privada no email de boas-vindas enviado a você durante o provisionamento. Entre em contato com o Suporte ao cliente da Adobe se você não recebeu uma senha de chave privada.
    * No campo **[!UICONTROL Alias da Chave Privada]**, insira o alias da chave privada. Por exemplo, `*companyname*-alias`. O Adobe fornece o alias da chave privada no email de boas-vindas enviado a você durante o provisionamento. Entre em contato com o Suporte ao cliente da Adobe se você não recebeu um alias de chave privada.
 
    ![edit_settings_fordynamic-media-replication2](assets/edit_settings_fordynamic-media-replication2.png)
 
-1. Selecione **[!UICONTROL Salvar e fechar]** para salvar suas alterações neste usuário.
+1. Select **[!UICONTROL Salvar e fechar]** para salvar suas alterações neste usuário.
 
    Em seguida, você deve [configurar o agente de replicação](#configuring-the-replication-agent).
 
@@ -339,25 +339,25 @@ Configure a autenticação de replicação no autor para replicar imagens para o
 1. No Experience Manager, selecione o logotipo do Experience Manager para acessar o console de navegação global e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Implantação]** > **[!UICONTROL Replicação]** > **[!UICONTROL Agentes no autor]**.
 1. Na página Agentes no autor, selecione **[!UICONTROL Replicação de imagem híbrida do Dynamic Media (s7delivery)]**.
 1. Selecione **[!UICONTROL Editar]**.
-1. Selecione a guia **[!UICONTROL Configurações]** e digite o seguinte:
+1. Select na guia **[!UICONTROL Configurações]** e digite o seguinte:
 
-   * **[!UICONTROL Habilitado]** - marque esta caixa de seleção para habilitar o agente de replicação.
+   * **[!UICONTROL Habilitado]** - Marque esta caixa de seleção para habilitar o agente de replicação.
    * **[!UICONTROL Região]** - Defina para a região apropriada: América do Norte, Europa ou Ásia
-   * **[!UICONTROL ID do Locatário]** - Este valor é o nome da sua empresa/locatário que está publicando no Serviço de Replicação. Esse valor é a ID do locatário fornecida pela Adobe no email de boas-vindas enviado a você durante o provisionamento. Se você não recebeu essas informações, entre em contato com o Suporte ao cliente da Adobe.
+   * **[!UICONTROL ID do Locatário]** - Este valor é o nome da sua organização/locatário que está publicando no Serviço de Replicação. Esse valor é a ID do locatário fornecida pela Adobe no email de boas-vindas enviado a você durante o provisionamento. Se você não recebeu essas informações, entre em contato com o Suporte ao cliente da Adobe.
    * **[!UICONTROL Alias do Repositório de Chaves]** - Este valor é igual ao valor **Novo Alias** definido ao gerar a chave em [Configurando a Autenticação](#setting-up-authentication); por exemplo, `replication`. (Consulte a etapa 7 em [Configurando a Autenticação](#setting-up-authentication).)
-   * **[!UICONTROL Senha do Key Store]** - A senha do KeyStore que foi criada quando você tocou em **[!UICONTROL Criar KeyStore]**. A Adobe não fornece essa senha. Consulte a etapa 5 de [Configurando a autenticação](#setting-up-authentication).
+   * **[!UICONTROL Senha do Key Store]** - A senha do KeyStore criada quando você selecionou **[!UICONTROL Criar KeyStore]**. A Adobe não fornece essa senha. Consulte a etapa 5 de [Configurando a autenticação](#setting-up-authentication).
 
    A imagem a seguir mostra o agente de replicação com dados de amostra:
 
    ![chlimage_1-509](assets/chlimage_1-509.png)
 
-1. Selecione **[!UICONTROL OK]**.
+1. Select **[!UICONTROL OK]**.
 
 ### Validar o agente de replicação para Dynamic Media {#validating-the-replication-agent-for-dynamic-media}
 
 Para validar o agente de replicação do Dynamic Media, faça o seguinte:
 
-Selecione **[!UICONTROL Testar Conexão]**. O exemplo de saída é o seguinte:
+Select **[!UICONTROL Testar Conexão]**. O exemplo de saída é o seguinte:
 
 ```shell
 11.03.2016 10:57:55 - Transferring content for ReplicationAction{type=TEST, path[0]='/content/dam', time=1457722675402, userId='admin', revision='null'}
@@ -377,17 +377,17 @@ Replication test succeeded
 >
 >Você também pode verificar executando um dos procedimentos a seguir:
 >
->* Verifique os logs de replicação para garantir que o ativo seja replicado.
->* Publique uma imagem. Selecione a imagem e **[!UICONTROL Visualizadores]** no menu suspenso, em seguida, selecione uma predefinição do visualizador. Selecione **[!UICONTROL URL]**. Para verificar se você pode ver a imagem, copie e cole o caminho do URL no navegador.
+>* Para garantir que o ativo seja replicado, verifique os logs de replicação.
+>* Publique uma imagem. Select a imagem e selecione **[!UICONTROL Visualizadores]** no menu suspenso, em seguida, selecione uma predefinição do visualizador. Select **[!UICONTROL URL]**. Para verificar se você pode ver a imagem, copie e cole o caminho do URL no navegador.
 >
 
 ### Solução de problemas de autenticação {#troubleshooting-authentication}
 
-Ao configurar a autenticação, veja a seguir alguns problemas que você pode encontrar com as soluções da. Antes de verificar esses problemas, verifique se você configurou a replicação.
+Ao configurar a autenticação, veja a seguir alguns problemas que você pode encontrar e suas resoluções. Antes de verificar esses problemas, verifique se você configurou a replicação.
 
 #### Problema: Código de Status HTTP 401 com Mensagem - Autorização Necessária {#problem-http-status-code-with-message-authorization-required}
 
-Esse problema pode ser causado por uma falha ao configurar o KeyStore para o usuário `dynamic-media-replication`.
+Uma falha ao configurar o KeyStore para o usuário `dynamic-media-replication` causa esse problema.
 
 ```shell
 Replication test to s7delivery:https://s7bern.macromedia.com:8580/is-publish/
@@ -451,7 +451,7 @@ Verifique se o processo Java™ no Autor do Experience Manager tem a propriedade
 
 #### Problema: KeyStore não está configurado ou não foi inicializado {#problem-keystore-is-either-not-set-up-or-it-is-not-initialized}
 
-Esse problema provavelmente é causado por um hot fix ou um pacote de recursos que substitui o nó do usuário de mídia dinâmica ou do armazenamento de chaves.
+Um hot fix ou um pacote de recursos que substitui o nó dynamic-media-user ou keystore causa esse problema.
 
 Exemplo de log de replicação:
 
@@ -470,19 +470,19 @@ Replication test to s7delivery:https://replicate-na.assetsadobe.com/is-publish
 1. Navegue até a página Gerenciamento de usuários:
    `localhost:4502/libs/granite/security/content/useradmin.html`
 1. Na página Gerenciamento de usuários, navegue até o usuário `dynamic-media-replication` e selecione para abrir.
-1. Selecione a guia **[!UICONTROL KeyStore]**. Se o botão **[!UICONTROL Criar KeyStore]** for exibido, você deverá refazer as etapas em [Configurando a Autenticação](#setting-up-authentication) anteriormente.
+1. Select na guia **[!UICONTROL KeyStore]**. Se o botão **[!UICONTROL Criar KeyStore]** for exibido, você deverá refazer as etapas em [Configurando a Autenticação](#setting-up-authentication) anteriormente.
 1. Se você tiver que refazer a configuração do KeyStore, também deverá [Configurar o Agente de Replicação](/help/assets/config-dynamic.md#configuring-the-replication-agent) novamente.
 
    Reconfigure o Agente de replicação s7delivery.
    `localhost:4502/etc/replication/agents.author/s7delivery.html`
 
-1. Selecione **[!UICONTROL Testar Conexão]** para verificar se a configuração é válida.
+1. **[!UICONTROL Testar Conexão]** do Select para verificar se a configuração é válida.
 
 #### Problema: o Agente de Publicação está usando SSL em vez de OAuth {#problem-publish-agent-is-using-ssl-instead-of-oauth}
 
-Esse problema provavelmente é causado por um hot fix ou um pacote de recursos que não foi instalado corretamente ou substituiu as configurações.
+Um hot fix ou um pacote de recursos que não foi instalado corretamente ou que substituiu as configurações causa esse problema.
 
-Exemplo de log replicado:
+Exemplo de log de replicação:
 
 ```shell
 01.08.2016 18:42:59 - Transferring content for ReplicationAction{type=TEST, path[0]='/content/dam', time=1470073379634, userId='admin', revision='null'}
@@ -521,13 +521,13 @@ Certifique-se de já ter feito o seguinte antes de iniciar este teste:
 **Para testar sua configuração:**
 
 1. Fazer upload de um ativo de imagem. (No Assets, navegue até **[!UICONTROL Criar]** > **[!UICONTROL Arquivos]** e selecione o arquivo.)
-1. Aguarde a conclusão do fluxo de trabalho.
-1. Publique o ativo de imagem. (Selecione o ativo e selecione **[!UICONTROL Publicação rápida]**.)
+1. Para concluir o fluxo de trabalho, aguarde.
+1. Publique o ativo de imagem. (Select o ativo e selecione **[!UICONTROL Publicação rápida]**.)
 1. Navegue até as representações dessa imagem, abrindo a imagem e tocando em **[!UICONTROL Representações]**.
 
    ![chlimage_1-510](assets/chlimage_1-510.png)
 
-1. Selecione qualquer representação dinâmica.
+1. Select qualquer representação dinâmica.
 1. Para obter a URL para este ativo, selecione **[!UICONTROL URL]**.
 1. Navegue até o URL selecionado e verifique se a imagem se comporta conforme esperado.
 
@@ -541,7 +541,7 @@ Como parte da configuração, você deve inserir uma ID de registro, um URL de s
 
 >[!NOTE]
 >
->Antes de configurar o Dynamic Media Cloud Services, certifique-se de configurar a instância de publicação. Você também deve ter a replicação configurada antes de configurar o Dynamic Media Cloud Services.
+>Antes de configurar o Dynamic Media Cloud Services, certifique-se de configurar a instância de publicação. Configure a replicação antes de configurar os Serviços em nuvem do Dynamic Media.
 
 **Para configurar os Serviços de Nuvem do Dynamic Media:**
 
@@ -554,14 +554,14 @@ Como parte da configuração, você deve inserir uma ID de registro, um URL de s
    * No campo **[!UICONTROL URL do Serviço de Vídeo]**, digite a URL do serviço de vídeo para o Gateway do Dynamic Media.
 
 1. Se você estiver configurando o Dynamic Media para geração de imagens, no campo **[!UICONTROL URL do Serviço de Imagem]**, digite a URL do serviço de imagem para o Gateway do Dynamic Media.
-1. Selecione **[!UICONTROL Salvar]** para retornar à página Navegador de Configuração do Dynamic Media.
+1. Select **[!UICONTROL Save]** para retornar à página Navegador de Configuração do Dynamic Media.
 1. Para acessar o console de navegação global, selecione o logotipo do Experience Manager.
 
 ## Configurar relatórios de vídeo {#configuring-video-reporting}
 
 Você pode configurar relatórios de vídeo em várias instalações do Experience Manager usando o Dynamic Media Hybrid.
 
-**Quando usar:** No momento em que você define a Configuração do Dynamic Media (Pré 6.3), vários recursos são iniciados, incluindo relatórios de vídeo. A configuração cria um conjunto de relatórios em uma empresa regional do Analytics. Se você configurar vários nós de Autor, criará um conjunto de relatórios separado para cada um. Como resultado, os dados de relatórios são inconsistentes entre as instalações. Além disso, se cada nó Autor se referir ao mesmo servidor de publicação híbrido, a última instalação do Autor alterará o conjunto de relatórios de destino para todos os relatórios de vídeo. Esse problema sobrecarrega o sistema Analytics com muitos conjuntos de relatórios.
+**Quando usar:** Ao definir a Configuração do Dynamic Media (Pré 6.3), vários recursos são iniciados, incluindo relatórios de vídeo. A configuração cria um conjunto de relatórios em uma empresa regional do Analytics. Se você configurar vários nós de Autor, criará um conjunto de relatórios separado para cada um. Como resultado, os dados de relatórios são inconsistentes entre as instalações. Além disso, se cada nó Autor se referir ao mesmo servidor de publicação híbrido, a última instalação do Autor alterará o conjunto de relatórios de destino para todos os relatórios de vídeo. Esse problema sobrecarrega o sistema Analytics com muitos conjuntos de relatórios.
 
 **Introdução:** configure relatórios de vídeo concluindo as três tarefas a seguir.
 
@@ -576,7 +576,7 @@ Ao concluir essa tarefa, você terá um arquivo de pacote que contém as predefi
 1. Se ainda não tiver feito isso, defina a Configuração do Dynamic Media (Pré 6.3).
 1. (Opcional) Visualize e copie a ID do conjunto de relatórios (você deve ter acesso ao JCR). Embora não seja necessário ter a ID do conjunto de relatórios, a validação facilita.
 1. Criar um pacote usando o Gerenciador de pacotes.
-1. Edite o pacote para incluir um filtro.
+1. Para incluir um filtro, edite o pacote.
 
    No Experience Manager: `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
@@ -600,7 +600,7 @@ Verifique se o pacote de predefinição do Video Analytics do primeiro nó Autor
    * **Verifique a predefinição do Video Analytics por meio do JCR**
      Para verificar a predefinição do Video Analytics por meio do JCR, é necessário ter acesso ao CRXDE Lite.
 
-     Experience Manager - No CRXDE Lite, navegue até `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
+     Experience Manager — No CRXDE Lite, navegue até `/conf/global/settings/dam/dm/presets/analytics/jcr:content/userdata`
 
      Como em `https://localhost:4502/crx/de/index.jsp#/conf/global/settings/dam/dm/presets/analytics/jcr%3Acontent/userdata`
 
@@ -643,13 +643,13 @@ Verifique se o pacote de predefinição do Video Analytics do primeiro nó Autor
 
 ### Solucionar problemas de configuração de relatórios de vídeo {#troubleshooting-the-video-reporting-configuration}
 
-* Durante a instalação, às vezes, as conexões com o servidor de API do Analytics atingem o tempo limite. A instalação repete a conexão 20 vezes, mas ainda falha. Quando essa situação ocorre, o arquivo de log registra vários erros. Pesquisar por `SiteCatalystReportService`.
+* Durante a instalação, às vezes, as conexões com o servidor da API do Analytics atingem o tempo limite. A instalação repete a conexão 20 vezes, mas ainda falha. Quando essa situação ocorre, o arquivo de log registra vários erros. Pesquisar por `SiteCatalystReportService`.
 * Não instalar o pacote de predefinição do Analytics primeiro pode causar a criação de um novo conjunto de relatórios.
 * A atualização do Experience Manager 6.3 para o Experience Manager 6.4 ou Experience Manager 6.4.1 e, em seguida, a configuração do Dynamic Media (Pré 6.3) ainda criam um conjunto de relatórios. Este problema é conhecido e programado para ser corrigido para o Experience Manager 6.4.2.
 
 ### Sobre a predefinição do Video Analytics {#about-the-video-analytics-preset}
 
-A predefinição do Video Analytics, às vezes conhecida simplesmente como predefinição do Analytics, é armazenada ao lado das predefinições do Visualizador no Dynamic Media. É basicamente o mesmo que uma predefinição do visualizador, mas com informações usadas para configurar os relatórios do AppMeasurement e do Video Heartbeat.
+A predefinição do Video Analytics, conhecida como predefinição de análise, é armazenada ao lado das predefinições do Visualizador no Dynamic Media. É o mesmo que uma predefinição do Visualizador, mas com informações usadas para configurar relatórios do Adobe AppMeasurement e do Video Heartbeat.
 
 As propriedades da predefinição são as seguintes:
 
@@ -672,12 +672,12 @@ Publique suas próprias configurações padrão do catálogo como parte do proce
 
    `https://<*server*>:<*port*>/crx/de/index.jsp#/conf/global/settings/dam/dm/imageserver/`
 
-1. Selecione a guia **[!UICONTROL Replicação]**.
-1. Selecione **[!UICONTROL Replicar]**.
+1. Select na guia **[!UICONTROL Replicação]**.
+1. Select **[!UICONTROL Replicar]**.
 
 ## Replicar predefinições do visualizador {#replicating-viewer-presets}
 
-Para entregar *um ativo com uma predefinição do visualizador, você deve replicar/publicar* a predefinição do visualizador. (Todas as predefinições do visualizador devem ser ativadas *e* replicadas para obter a URL ou o código de inserção de um ativo.
+Para fornecer um ativo com uma predefinição do visualizador, você deve replicar/publicar a predefinição do visualizador. Todas as predefinições do visualizador devem ser ativadas e replicadas para obter o URL ou o código incorporado de um ativo.
 Consulte [Publicar predefinições do visualizador](/help/assets/managing-viewer-presets.md#publishing-viewer-presets) para obter mais informações.
 
 >[!NOTE]
@@ -688,7 +688,7 @@ Consulte [Publicar predefinições do visualizador](/help/assets/managing-viewer
 
 Em implantações de mídia não dinâmica, você replica *todos* ativos (tanto imagens quanto vídeos) do ambiente de criação do Experience Manager para o nó de publicação do Experience Manager. Esse fluxo de trabalho é necessário porque os servidores de publicação do Experience Manager também fornecem os ativos.
 
-No entanto, nas implantações do Dynamic Media, como os ativos são entregues por meio da nuvem, não há necessidade de replicar esses mesmos ativos para os nós de publicação do Experience Manager. Esse fluxo de trabalho de &quot;publicação híbrida&quot; evita custos adicionais de armazenamento e tempos de processamento mais longos para replicar ativos. Outros conteúdos, como visualizadores do Dynamic Media, páginas do site e conteúdo estático continuam a ser veiculados a partir dos nós de publicação do Experience Manager.
+No entanto, nas implantações do Dynamic Media, como a nuvem fornece ativos, não há necessidade de replicar esses mesmos ativos para os nós de publicação do Experience Manager. Esse fluxo de trabalho de &quot;publicação híbrida&quot; evita custos adicionais de armazenamento e tempos de processamento mais longos para replicar ativos. Outros conteúdos, como visualizadores do Dynamic Media, páginas do site e conteúdo estático continuam a ser veiculados a partir dos nós de publicação do Experience Manager.
 
 Além de replicar os ativos, os seguintes não ativos também são replicados:
 
@@ -755,24 +755,24 @@ Se você estiver usando o Dynamic Media somente para vídeo, siga estas etapas p
 1. Na página Agentes na criação, selecione **[!UICONTROL Agente padrão (publicação)]**.
 1. Selecione **[!UICONTROL Editar]**.
 1. Na caixa de diálogo **[!UICONTROL Configurações do Agente]**, na guia **[!UICONTROL Configurações]**, marque **[!UICONTROL Habilitado]** para ativar o agente.
-1. Selecione **[!UICONTROL OK]**.
+1. Select **[!UICONTROL OK]**.
 1. No Experience Manager, navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Geral]** > **[!UICONTROL CRXDE Lite]**.
 1. Na árvore de pastas à esquerda, navegue até `/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 1. Localize o **[!UICONTROL filtro-vídeo]**, clique com o botão direito nele e selecione **[!UICONTROL Copiar]**.
 1. Na árvore de pastas à esquerda, navegue até `/etc/replication/agents.author/publish`
 1. Localize `jcr:content`, clique com o botão direito do mouse e selecione **[!UICONTROL Colar]**.
 
-Essas etapas configuram a instância de publicação do Experience Manager para fornecer a imagem de pôster do vídeo e os metadados de vídeo necessários para a reprodução, enquanto o próprio vídeo é entregue pelo Dynamic Media Cloud Service. O filtro também exclui da replicação as representações originais de vídeo e miniatura estática, que não são necessárias na instância de publicação.
+Essas etapas configuram a instância de publicação do Experience Manager para fornecer a imagem de pôster do vídeo e os metadados de vídeo necessários para a reprodução, enquanto o Dynamic Media Cloud Service fornece o próprio vídeo. O filtro também exclui da replicação as representações originais de vídeo e miniatura estática, que não são necessárias na instância de publicação.
 
 ### Configurar filtros de ativos para imagens em implantações de não produção {#setting-up-asset-filters-for-imaging-in-non-production-deployments}
 
-Se você estiver usando o Dynamic Media para criação de imagens em implantações de não produção, siga estas etapas para configurar filtros de ativos para replicação:
+Para configurar filtros de ativos para replicação em implantações de não produção usando o Dynamic Media para criação de imagens, siga estas etapas:
 
 1. No Experience Manager, selecione o logotipo do Experience Manager para acessar o console de navegação global e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Implantação]** > **[!UICONTROL Replicação]** > **[!UICONTROL Agentes no autor]**.
 1. Na página Agentes na criação, selecione **[!UICONTROL Agente padrão (publicação)]**.
 1. Selecione **[!UICONTROL Editar]**.
 1. Na caixa de diálogo **[!UICONTROL Configurações do Agente]**, na guia **[!UICONTROL Configurações]**, marque **[!UICONTROL Habilitado]** para ativar o agente.
-1. Selecione **[!UICONTROL OK]**.
+1. Select **[!UICONTROL OK]**.
 1. No Experience Manager, navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Geral]** > **[!UICONTROL CRXDE Lite]**.
 1. Na árvore de pastas à esquerda, navegue até `/etc/replication/agents.author/dynamic_media_replication/jcr:content/damRenditionFilters`
 
@@ -789,7 +789,7 @@ Essas etapas configuram a instância de publicação do Experience Manager para 
 >
 >Se houver vários filtros diferentes em um autor, cada agente precisará de um usuário diferente atribuído a ele. O código granite impõe o modelo de um filtro por usuário. Sempre tenha um usuário diferente para cada configuração de filtro.
 >
->Você está usando mais de um filtro em um servidor? Por exemplo, um filtro para publicação da replicação e um segundo filtro para s7delivery. Em caso afirmativo, você deve garantir que esses dois filtros tenham um **userId** diferente atribuído a eles no nó `jcr:content`. Veja a imagem a seguir:
+>Você está usando mais de um filtro em um servidor? Por exemplo, um filtro para publicação da replicação e um segundo filtro para s7delivery. Em caso afirmativo, você deve garantir que esses dois filtros tenham **userId** s diferentes atribuídos a eles no nó `jcr:content`. Veja a imagem a seguir:
 
 ![image-2018-01-16-10-26-28-465](assets/image-2018-01-16-10-26-28-465.png)
 
@@ -812,7 +812,7 @@ Essas etapas configuram a instância de publicação do Experience Manager para 
 
    Para que esse filtro seja aplicado a todas as imagens, independentemente do formato, defina o valor como `image/*`, onde `*` é uma expressão regular aplicada a todas as imagens de qualquer formato.
 
-   Para que o filtro seja aplicado apenas a imagens do tipo JPEG, digite um valor de `image/jpeg`.
+   Para que o filtro seja aplicado somente a imagens do tipo JPEG, digite um valor de `image/jpeg`.
 
 1. Defina quais representações você deseja incluir ou excluir da replicação.
 
@@ -830,9 +830,9 @@ Essas etapas configuram a instância de publicação do Experience Manager para 
 
    ![chlimage_1-513](assets/chlimage_1-4.png)
 
-   Usando o exemplo acima, se você deseja apenas replicar o PTIFF (Pyramid TIFF), digite `+cqdam,*`, que inclui todas as representações que começam com `cqdam`. No exemplo, essa representação é `cqdam.pyramid.tiff`.
+   Usando o exemplo acima, para replicar o PTIFF (Pyramid TIFF), digite `+cqdam,*`, que inclui todas as representações que começam com `cqdam`. No exemplo, essa representação é `cqdam.pyramid.tiff`.
 
-   Se você quiser replicar apenas o original, digite `+original`.
+   Para replicar o original, digite `+original`.
 
 ## Definição das configurações do Servidor de imagens do Dynamic Media {#configuring-dynamic-media-image-server-settings}
 
@@ -842,7 +842,7 @@ A configuração do Dynamic Media Image Server envolve a edição do pacote Adob
 >
 >O Dynamic Media funciona imediatamente [depois de ser habilitado](#enabling-dynamic-media). No entanto, você pode optar por ajustar a instalação configurando o Servidor de imagens do Dynamic Media para atender a determinadas especificações ou requisitos.
 
-**Pré-requisito** - *Antes* de configurar o Servidor de Imagens do Dynamic Media, certifique-se de que sua VM do Windows® inclua uma instalação das Bibliotecas do Microsoft® Visual C++. As bibliotecas são necessárias para executar o Servidor de imagens do Dynamic Media. Você pode [baixar o Pacote Redistribuível do Microsoft® Visual C++ 2010 (x64) aqui](https://www.microsoft.com/en-us/download/details.aspx?id=26999).
+**Pré-requisito** — Certifique-se de que a VM do Windows® inclui as Bibliotecas do Microsoft® Visual C++ necessárias para executar o Servidor de Imagens do Dynamic Media. [Baixe o Pacote Microsoft® Visual C++ 2010 Redistributable (x64) aqui](https://www.microsoft.com/en-us/download/details.aspx?id=26999).
 
 Para definir as configurações do Servidor de imagens do Dynamic Media:
 
@@ -895,11 +895,11 @@ O local da configuração de manifesto padrão é obtido do valor padrão **[!UI
 
 ![Configurar o Servidor de Imagens no CRXDE Lite](assets/configimageservercrxdelite.png)
 
-É possível alterar os valores das propriedades, conforme descrito na tabela abaixo, inserindo novos valores.
+Altere os valores de propriedade descritos na tabela abaixo inserindo novos valores.
 
 Quando terminar de alterar o manifesto padrão, no canto superior esquerdo da página, selecione **[!UICONTROL Salvar tudo]**.
 
-Certifique-se de selecionar a guia **[!UICONTROL Controle de Acesso]** (à direita da guia Propriedades) e definir os privilégios de controle de acesso como `jcr:read` para todos os usuários e usuários de replicação de mídia dinâmica.
+Certifique-se de selecionar a guia **[!UICONTROL Controle de Acesso]** (à direita da guia Propriedades) e, em seguida, definir os privilégios de controle de acesso como `jcr:read` para todos os usuários e usuários de replicação de mídia dinâmica.
 
 ![Configurar o Servidor de Imagens no CRXDE Lite e definir a guia Controle de Acesso](assets/configimageservercrxdeliteaccesscontroltab.png)
 
@@ -927,7 +927,7 @@ O gerenciamento de cores do Adobe usa perfis ICC (International Color Consortium
 
 É possível configurar o gerenciamento de cores do Dynamic Media e configurar as predefinições de imagem usando a saída CMYK, RGB ou cinza. Consulte [Configurando Predefinições De Imagem](/help/assets/managing-image-presets.md).
 
-Casos de uso avançados podem usar um modificador de configuração manual `icc=` para selecionar explicitamente um perfil de cor de saída:
+Casos de uso avançados usam o modificador `icc=` de configuração manual para selecionar explicitamente um perfil de cor de saída:
 
 * `icc` - [https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=pt-BR](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/r-icc.html?lang=pt-BR)
 
@@ -1213,16 +1213,16 @@ Após instalar o pacote de recursos, configure os perfis de cor padrão apropria
    </tbody>
    </table>
 
-1. Selecione **[!UICONTROL Salvar tudo]**.
+1. Select **[!UICONTROL Salvar tudo]**.
 
-Por exemplo, você pode definir o **[!UICONTROL iccprofilergb]** como `sRGB` e o **[!UICONTROL iccprofilecmyk]** como **[!UICONTROL WebCoated]**.
+Por exemplo, defina o **[!UICONTROL iccprofilergb]** como `sRGB` e o **[!UICONTROL iccprofilecmyk]** como **[!UICONTROL WebCoated]**.
 
-Isso faria o seguinte:
+Isso faz o seguinte:
 
 * Ativa a correção de cores para imagens RGB e CMYK.
 * Pressupõe-se que as imagens do RGB que não têm um perfil de cores estejam no espaço de cores *sRGB*.
 * Supõe-se que as imagens CMYK que não têm um perfil de cores estejam no espaço de cores *WebCoated*.
-* Representações dinâmicas que retornam a saída do RGB, retornam no espaço de cores *sRGB *.
+* Representações dinâmicas que retornam a saída do RGB, retornam no espaço de cores *sRGB*.
 * Representações dinâmicas que retornam saída CMYK, retornam no espaço de cores *WebCoated*.
 
 ## Entrega do Assets {#delivering-assets}
