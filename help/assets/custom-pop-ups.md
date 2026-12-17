@@ -25,16 +25,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: c8936f2320ce62838be7138e05a7fb0713e0b69e
 workflow-type: tm+mt
-source-wordcount: '1279'
+source-wordcount: '1275'
 ht-degree: 1%
 ---
 # Criar pop-ups personalizados usando o Quickview {#using-quickviews-to-create-custom-pop-ups}
 
-O Quickview padrão é usado em experiências de comércio eletrônico pelas quais um pop-up é exibido com as informações do produto para impulsionar uma compra. No entanto, é possível acionar a exibição do conteúdo personalizado nas janelas pop-up. Dependendo do visualizador, essa funcionalidade permite que os usuários selecionem em um ponto de acesso, uma imagem em miniatura ou um mapa de imagem para ver informações ou conteúdo relacionado.
+O Quickview padrão é usado em experiências de comércio eletrônico, onde um pop-up é exibido com as informações do produto para impulsionar uma compra. Para exibir conteúdo personalizado nos pop-ups, você pode acioná-los. Dependendo do visualizador, essa funcionalidade permite que os usuários selecionem um ponto de acesso, uma imagem em miniatura ou um mapa de imagem para ver informações ou conteúdo relacionado.
 
-O Quickview é compatível com os seguintes visualizadores no Dynamic Media:
+Os seguintes visualizadores no Dynamic Media são compatíveis com o Quickview:
 
 * Imagem interativa (pontos de acesso clicáveis)
 * Vídeo interativo (imagens em miniatura clicáveis durante a reprodução do vídeo)
@@ -69,7 +69,7 @@ Embora a funcionalidade de cada visualizador seja diferente, o processo de cria�
     </tbody>
    </table>
 
-1. Obtenha o código de inserção do visualizador para Integrar o visualizador no seu site.
+1. Para integrar o visualizador ao seu site, obtenha o código incorporado do visualizador.
 
    <table>
     <tbody>
@@ -163,7 +163,7 @@ Embora a funcionalidade de cada visualizador seja diferente, o processo de cria�
 
      * Atualize a chamada `loadQuickView(sku,*var1*,*var2*)` se estiver adicionando variáveis adicionais.
 
-   * Crie uma função simples `loadQuickView` () na página, fora do visualizador.
+   * Crie uma função simples `loadQuickView`() na página, fora do visualizador.
 
      Por exemplo, o código a seguir grava o valor do SKU no console do navegador:
 
@@ -203,7 +203,7 @@ Embora a funcionalidade de cada visualizador seja diferente, o processo de cria�
    </div>
    ```
 
-1. Adicione uma função para atualizar o valor SKU no pop-up; torne o pop-up visível substituindo a função simples criada na etapa 5. com o seguinte:
+1. Adicione uma função para atualizar o valor SKU no pop-up; torne o pop-up visível substituindo a função simples criada na etapa 5 pela seguinte:
 
    ```xml
    <script type="text/javascript">
