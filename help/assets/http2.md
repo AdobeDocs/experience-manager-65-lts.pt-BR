@@ -75,7 +75,7 @@ Para usar HTTP/2, você deve atender aos seguintes requisitos:
 
 Você inicia a solicitação para ativar o HTTP/2; ela não é executada automaticamente.
 
-1. Para habilitar HTTP/2, inicie uma solicitação de Suporte ao cliente da Adobe. Consulte [Abrir um tíquete de suporte](https://experienceleague.adobe.com/?support-solution=General&lang=en&support-tab=home#support).
+1. Para habilitar HTTP/2, inicie uma solicitação de Suporte ao cliente da Adobe. Consulte [Abrir um tíquete de suporte](https://experienceleague.adobe.com/pt-br?support-solution=General&lang=en&support-tab=home#support).
 
    1. Forneça as seguintes informações em sua solicitação de suporte:
 
