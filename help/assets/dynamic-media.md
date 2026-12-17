@@ -27,14 +27,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
-ht-degree: 8%
+source-wordcount: '422'
+ht-degree: 7%
 ---
 # Trabalhar com o Dynamic Media {#working-with-dynamic-media}
 
-[Dynamic Media](https://business.adobe.com/br/products/experience-manager/assets/dynamic-media.html) ajuda a fornecer ativos avançados de merchandising e marketing visuais sob demanda, dimensionados automaticamente para consumo em sites da Web, móveis e sociais. Usando um conjunto de ativos de origem primária, o software gera e fornece várias variações de conteúdo avançado em tempo real por meio de sua rede global, dimensionável e com desempenho otimizado.
+[Dynamic Media](https://business.adobe.com/products/experience-manager/assets/dynamic-media.html) ajuda a fornecer ativos avançados de merchandising e marketing visuais sob demanda, dimensionados automaticamente para consumo em sites da Web, móveis e sociais. Usando um conjunto de ativos de origem primária, o software gera e fornece várias variações de conteúdo avançado em tempo real por meio de sua rede global, dimensionável e com desempenho otimizado.
 
 O software proporciona experiências de visualização interativa, incluindo zoom, rotação de 360 graus e vídeo. Ele incorpora de maneira exclusiva os fluxos de trabalho da solução Adobe Experience Manager digital asset management (Assets) para simplificar e simplificar o processo de gerenciamento de campanhas digitais.
 
@@ -46,7 +46,7 @@ O software proporciona experiências de visualização interativa, incluindo zoo
 
 ## O que você pode fazer com o software {#what-you-can-do-with-dynamic-media}
 
-O software permite gerenciar os ativos antes de publicá-los. Como trabalhar com ativos em geral é abordado em detalhes em [Trabalhar com ativos digitais](manage-assets.md). Os tópicos gerais incluem upload, download, edição e publicação de ativos, visualização e edição de propriedades e pesquisa de ativos.
+O software permite gerenciar os ativos antes de publicá-los. [Trabalhar com ativos digitais](manage-assets.md) aborda como trabalhar com ativos em geral. Os tópicos gerais incluem upload, download, edição e publicação de ativos, visualização e edição de propriedades e pesquisa de ativos.
 
 Os recursos exclusivos do Dynamic Media incluem o seguinte:
 
@@ -59,7 +59,7 @@ Os recursos exclusivos do Dynamic Media incluem o seguinte:
 
 * [Conjuntos de rotação](spin-sets.md)
 * [Vídeo](video.md)
-* [Entregar ativos do Dynamic Media](delivering-dynamic-media-assets.md)
+* [Fornecer o Dynamic Media Assets](delivering-dynamic-media-assets.md)
 * [Gerenciar ativos](managing-assets.md)
 * [Criar pop-ups personalizados usando o Quickview](custom-pop-ups.md)
 
@@ -71,7 +71,7 @@ Consulte também [Configurar Dynamic Media](administering-dynamic-media.md).
 
 ## Dynamic Media ativada ou Dynamic Media desativada {#dynamic-media-on-versus-dynamic-media-off}
 
-Você pode saber se o software está ativado pelas seguintes características:
+As seguintes características indicam se o software está ativado (ativado):
 
 * As representações dinâmicas estão disponíveis ao baixar ou visualizar ativos.
 * Conjuntos de imagens, conjuntos de rotação e conjuntos de mídia mista estão disponíveis.
@@ -93,13 +93,13 @@ Conjuntos de imagens, conjuntos de rotação e conjuntos de mídia mista estarã
 
 ### Representações PTIFF {#ptiff-renditions}
 
-Os ativos habilitados para Dynamic Media incluem `pyramid.tiffs`.
+O Assets habilitado para Dynamic Media inclui `pyramid.tiff`.
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### Exibições de ativos alteradas {#asset-views-change}
 
-Com o software habilitado, você pode ampliar e reduzir clicando nos botões `+` e `-`. Você também pode clicar em para aplicar zoom em determinada área. Reverter leva à versão original e você pode tornar a imagem em tela cheia clicando nas setas diagonais. Com o software ativado, ele tem a seguinte aparência:
+Com o software habilitado, você pode ampliar e reduzir clicando nos botões `+` e `-`. Você também pode clicar em para aplicar zoom em uma determinada área. Reverter restaura a versão original e você pode tornar a imagem em tela cheia clicando nas setas diagonais. Com o software ativado, a interface é exibida da seguinte maneira:
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 

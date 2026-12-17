@@ -28,16 +28,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '2299'
-ht-degree: 7%
+source-wordcount: '2285'
+ht-degree: 4%
 ---
 # Conjuntos de imagem {#image-sets}
 
 Os Conjuntos de imagens oferecem aos usuários uma experiência de visualização integrada, em que os usuários podem ver diferentes visualizações de um item selecionando uma imagem em miniatura. Os Conjuntos de imagens permitem apresentar visualizações alternativas de um item e o visualizador oferece ferramentas de zoom para examinar as imagens de perto.
 
-Os conjuntos de imagens são designados por um banner com a palavra `IMAGESET`. Além disso, se o Conjunto de imagens for publicado, a data de publicação, indicada pelo ícone **[!UICONTROL Mundo]**, estará no banner junto com a última data de modificação, indicada pelo ícone **[!UICONTROL Lápis]**.
+Um banner com a palavra `IMAGESET` designa conjuntos de imagens. Além disso, se o Conjunto de imagens for publicado, a data de publicação, indicada pelo ícone **[!UICONTROL Mundo]**, estará no banner junto com a última data de modificação, indicada pelo ícone **[!UICONTROL Lápis]**.
 
 ![Conjunto de imagens](assets/chlimage_1-339.png)
 
@@ -45,7 +45,7 @@ No Conjunto de imagens, também é possível criar amostras criando um Conjunto 
 
 Esse aplicativo é útil para quando você deseja mostrar um item em uma cor, padrão ou fim diferente. Para criar um Conjunto de imagens com amostras de cores, é necessário ter uma imagem para cada cor, padrão ou acabamento diferente que você deseja apresentar aos usuários. Você também precisa de uma amostra de cor, padrão ou fim para cada cor, padrão ou fim.
 
-Por exemplo, suponha que você queira apresentar imagens de tampas com diferentes listas de cores; as listas são vermelha, verde e azul. Neste caso, você precisa de três doses do mesmo boné. Você precisa de uma foto com um vermelho, uma com verde e outra com uma nota azul. Você também precisa de uma amostra de cor vermelha, verde e azul. As amostras de cores servem como miniaturas que os usuários selecionam no Visualizador de conjuntos de amostras para ver a tampa de faturamento vermelho, verde ou azul.
+Por exemplo, suponha que você queira apresentar imagens de tampas com diferentes listas de cores; as listas são vermelha, verde e azul. Neste caso, você precisa de três doses do mesmo boné. Você precisa de uma de bico vermelho, uma de bico verde e uma de bico azul. Você também precisa de uma amostra de cor vermelha, verde e azul. As amostras de cores servem como miniaturas que os usuários selecionam no Visualizador de conjuntos de amostras para ver a tampa de faturamento vermelho, verde ou azul.
 
 >[!NOTE]
 >
@@ -68,7 +68,7 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
 
 1. [Faça upload das imagens de origem primária para várias exibições](#uploading-assets-in-image-sets).
 
-   Comece fazendo upload das imagens para os seus Conjuntos de imagens. Ao escolher imagens, lembre-se de que seus clientes podem ampliar imagens no Visualizador do conjunto de imagens. Verifique se as imagens têm pelo menos 2000 pixels na maior dimensão para obter os detalhes de zoom ideais. O Dynamic Media pode renderizar imagens de até 25 MP (megapixels) cada uma. Por exemplo, você pode usar uma imagem de 5000 x 5000 MP ou qualquer outra combinação de tamanho de até 25 MP.
+   Comece fazendo upload das imagens para os seus Conjuntos de imagens. Ao escolher imagens, lembre-se de que seus clientes podem ampliar imagens no Visualizador do conjunto de imagens. Verifique se as imagens têm pelo menos 2000 pixels na maior dimensão para obter os detalhes de zoom ideais. O Dynamic Media pode renderizar imagens de até 25 MP (megapixels) cada uma. Por exemplo, use uma imagem de 5000 x 5000 pixels ou qualquer outra combinação de tamanho de até 25 MP.
 
    Consulte [Dynamic Media - Formatos de imagem de varredura compatíveis](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media) para obter uma lista de formatos compatíveis com Conjuntos de imagens.
 
@@ -85,7 +85,7 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
    >
    >Os conjuntos em lotes são criados pelo IPS (Sistema de produção de imagem) como parte da assimilação de ativos e estão disponíveis somente no modo Dynamic Media - Scene7.
 
-   Consulte [Preparar ativos do Conjunto de Imagens para carregar e carregar seus arquivos](#uploading-assets-in-image-sets).
+   Consulte [Preparar o Assets do Conjunto de Imagens para carregar e carregar seus arquivos](#uploading-assets-in-image-sets).
 
    Consulte [Trabalhar com seletores](/help/assets/working-with-selectors.md).
 
@@ -98,19 +98,19 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
 1. (Opcional) [Exibir um Conjunto de Imagens](/help/assets/image-sets.md#viewing-image-sets) que foi criado usando predefinições de conjunto de lotes.
 1. [Visualizar Conjuntos de Imagens](/help/assets/previewing-assets.md).
 
-   Selecione o Conjunto de imagens para poder visualizá-lo. Selecione os ícones de miniatura para que você possa examinar seu Conjunto de imagens no Visualizador selecionado. Você pode escolher visualizadores diferentes no menu **[!UICONTROL Visualizadores]**, disponível no menu suspenso do painel esquerdo.
+   Select o Conjunto de imagens e você pode visualizá-lo. Select os ícones de miniatura para que você possa examinar seu Conjunto de imagens no Visualizador selecionado. Você pode escolher visualizadores diferentes no menu **[!UICONTROL Visualizadores]**, disponível no menu suspenso do painel esquerdo.
 
 1. [Publicar um Conjunto de Imagens](/help/assets/publishing-dynamicmedia-assets.md).
 
-   A publicação de um Conjunto de imagens ativa o URL e o código incorporado. Além disso, você deve [publicar qualquer predefinição do visualizador personalizado](/help/assets/managing-viewer-presets.md) que tenha criado. As predefinições do visualizador pronto para uso já estão publicadas.
+   A publicação de um Conjunto de imagens ativa o URL e o código incorporado. Além disso, você deve [publicar qualquer predefinição do visualizador personalizado](/help/assets/managing-viewer-presets.md) que tenha criado. As predefinições do visualizador padrão já foram publicadas.
 
-1. [Vincular URLs ao Aplicativo Web](/help/assets/linking-urls-to-yourwebapplication.md) ou [Incorporar o Visualizador de Vídeo ou Imagem](/help/assets/embed-code.md).
+1. [Vincular URLs ao Aplicativo Web](/help/assets/linking-urls-to-yourwebapplication.md) ou [Incorporar o Vídeo ou Adobe Image Viewer](/help/assets/embed-code.md).
 
    O Experience Manager Assets cria chamadas de URL para Conjuntos de imagens e as ativa após a publicação dos conjuntos de imagens. É possível copiar esses URLs ao visualizar ativos. Como alternativa, você pode incorporá-los ao seu site.
 
    Selecione o Conjunto de imagens e, no menu suspenso do painel à esquerda, selecione **[!UICONTROL Visualizadores]**.
 
-   Consulte [Vincular um Conjunto de Imagens a uma página da Web](/help/assets/linking-urls-to-yourwebapplication.md) e [Incorporar o Visualizador de Vídeo ou Imagem](/help/assets/embed-code.md).
+   Consulte [Vincular um Conjunto de Imagens a uma página da Web](/help/assets/linking-urls-to-yourwebapplication.md) e [Incorporar o Vídeo ou o Adobe Image Viewer](/help/assets/embed-code.md).
 
 Para editar conjuntos de imagens, consulte [Editar conjuntos de imagens](#editing-image-sets). Além disso, você pode exibir e editar [propriedades do Conjunto de Imagens](/help/assets/manage-assets.md#editing-properties).
 
@@ -120,11 +120,11 @@ Se tiver problemas ao criar conjuntos, consulte Imagens e Conjuntos em [Soluçã
 
 Comece fazendo upload das imagens para os seus Conjuntos de imagens. Ao escolher imagens, lembre-se de que seus clientes podem ampliar imagens no Visualizador do conjunto de imagens. Verifique se as imagens têm pelo menos 2000 pixels na maior dimensão. Os Conjuntos de imagens são compatíveis com muitos formatos de arquivo de imagem, mas são recomendadas imagens TIFF, PNG e EPS sem perdas.
 
-Você pode carregar imagens para Conjuntos de imagens da mesma maneira que faria [ao carregar qualquer outro ativo no Assets](/help/assets/manage-assets.md#uploading-assets).
+Carregue imagens para Conjuntos de imagens enquanto você [carrega qualquer outro ativo no Assets](/help/assets/manage-assets.md#uploading-assets).
 
 Consulte [Dynamic Media - Formatos de imagem de varredura compatíveis](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media) para obter uma lista de formatos compatíveis com Conjuntos de imagens.
 
-### Preparar ativos do conjunto de imagens para upload {#preparing-image-set-assets-for-upload}
+### Preparar o Assets do conjunto de imagens para upload {#preparing-image-set-assets-for-upload}
 
 Antes de criar Conjuntos de imagens, verifique se as imagens têm o tamanho e o formato corretos.
 
@@ -148,13 +148,13 @@ Como os usuários podem ampliar imagens em Conjuntos de imagens, verifique se as
 >[!NOTE]
 >
 >Você também pode criar conjuntos de imagens automaticamente por meio de [predefinições de conjunto de lotes](/help/assets/config-dms7.md#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets).
->**Importante:** conjuntos em lotes são criados pelo IPS (Sistema de Produção de Imagem) como parte da assimilação de ativos e estão disponíveis apenas no modo Dynamic Media - Scene7.
+>**Importante:** o IPS (Sistema de Produção de Imagens) cria conjuntos em lotes como parte da assimilação de ativos, e eles estão disponíveis apenas no modo Dynamic Media - Scene7.
 
 Ao adicionar ativos ao conjunto, eles são automaticamente adicionados em ordem alfanumérica. É possível reordenar ou classificar manualmente os ativos depois de adicionados.
 
 >[!NOTE]
 >
->Os conjuntos de imagens não são compatíveis com ativos com &quot;,&quot; (vírgula) no nome do arquivo.
+>Os conjuntos de imagens não são compatíveis com ativos com uma vírgula (,) em seus nomes de arquivo.
 
 Ao criar um Conjunto de imagens, a Adobe recomenda as seguintes práticas recomendadas e impõe os seguintes limites:
 
@@ -185,9 +185,9 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
 
    * Próximo ao meio da página Editor do conjunto de imagens, selecione **[!UICONTROL Toque para abrir o Seletor de ativos]**.
 
-   Selecione os ativos que deseja incluir no Conjunto de imagens. Os ativos selecionados têm um ícone de marca de seleção sobre eles. Quando terminar, próximo ao canto superior direito da página, selecione **[!UICONTROL Selecionar]**.
+   Select os ativos que deseja incluir no conjunto de imagens. Os ativos selecionados têm um ícone de marca de seleção sobre eles. Quando terminar, próximo ao canto superior direito da página, selecione **[!UICONTROL Select]**.
 
-   Com o Seletor de ativos, procure por ativos ao digitar uma palavra-chave e tocar ou clicar em **[!UICONTROL Retornar]**. Aplique filtros para refinar os resultados da pesquisa. Filtre por caminho, coleção, tipo de arquivo e tag. Selecione o filtro e o ícone **[!UICONTROL Filtro]** na barra de ferramentas. Altere a exibição ao tocar no ícone Exibir e selecionar **[!UICONTROL Exibição em coluna]**, **[!UICONTROL Exibição de cartão]** ou **[!UICONTROL Exibição em lista]**.
+   Com o Seletor de ativos, procure por ativos ao digitar uma palavra-chave e tocar ou clicar em **[!UICONTROL Retornar]**. Para refinar os resultados da pesquisa, aplique filtros. Filtre por caminho, coleção, tipo de arquivo e tag. Select o filtro e selecione o ícone **[!UICONTROL Filtro]** na barra de ferramentas. Altere a exibição ao tocar no ícone Exibir e selecionar **[!UICONTROL Exibição em coluna]**, **[!UICONTROL Exibição de cartão]** ou **[!UICONTROL Exibição em lista]**.
 
    Consulte [Trabalhar com seletores](/help/assets/working-with-selectors.md).
 
@@ -211,7 +211,7 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
    >
    >Ao criar o Conjunto de imagens, você pode alterar a miniatura do Conjunto de imagens ou permitir que o Experience Manager selecione a miniatura automaticamente com base nos ativos no Conjunto de imagens. Para selecionar uma miniatura, selecione **[!UICONTROL Alterar miniatura]** acima do campo Título na página Editor do conjunto de imagens e selecione qualquer imagem (você também pode navegar para outras pastas para localizar imagens). Se tiver selecionado uma miniatura e decidir que deseja que o Experience Manager gere uma a partir do Conjunto de imagens, selecione **[!UICONTROL Alternar para]** > **[!UICONTROL Miniatura automática]**.
 
-1. Selecione **[!UICONTROL Salvar]**. O conjunto de imagens recém-criado aparece na pasta em que você o criou.
+1. Selecione **[!UICONTROL Salvar]**. O Conjunto de imagens criado recentemente aparece na pasta em que você o criou.
 
 ## Exibir um conjunto de imagens {#viewing-image-sets}
 
@@ -219,15 +219,15 @@ Você pode criar conjuntos de imagens na interface ou automaticamente usando [pr
 
 >[!IMPORTANT]
 >
->Os conjuntos em lotes são criados pelo IPS [Sistema de produção de imagem] como parte da assimilação de ativos e estão disponíveis apenas no modo Dynamic Media - Scene7.)
+>O [Sistema de Produção de Imagens] do IPS cria conjuntos em lotes como parte da assimilação de ativos e eles estão disponíveis apenas no modo Dynamic Media - Scene7.
 
-No entanto, conjuntos criados usando predefinições de conjunto de lotes, *não*, aparecerão na interface do usuário. Você pode visualizar esses conjuntos de três maneiras diferentes. (Esses métodos estão disponíveis mesmo se você tiver criado os conjuntos de imagens na interface do usuário do ).
+No entanto, os conjuntos criados usando as predefinições de conjunto de lotes *não* aparecem na interface. Você pode visualizar esses conjuntos de três maneiras diferentes. (Esses métodos estão disponíveis mesmo se você tiver criado os conjuntos de imagens na interface do usuário do ).
 
-* Abra as propriedades de um ativo individual. As propriedades indicam quais conjuntos o ativo selecionado é referenciado ou um membro de. Selecione o nome do conjunto se quiser ver todo o conjunto.
+* Abra as propriedades de um ativo individual. As propriedades indicam quais conjuntos o ativo selecionado é referenciado ou um membro de. Select o nome do conjunto se desejar ver todo o conjunto.
 
   ![6_5_imageset-assetproperties](assets/6_5_imageset-assetproperties2.png)
 
-* A partir de uma imagem de membro de qualquer conjunto. Selecione o menu **[!UICONTROL Conjuntos]** para exibir os conjuntos dos quais o ativo é membro.
+* A partir de uma imagem de membro de qualquer conjunto. Use o menu **[!UICONTROL Conjuntos]** para exibir os conjuntos dos quais o ativo é membro.
 
   ![6_5_imageset-setspulldownmenu](assets/6_5_imageset-setspulldownmenu.png)
 
@@ -256,27 +256,27 @@ No entanto, conjuntos criados usando predefinições de conjunto de lotes, *não
 1. Siga um destes procedimentos:
 
    * Passe o mouse sobre um ativo Conjunto de imagens e selecione **[!UICONTROL Editar]** (ícone de lápis).
-   * Passe o mouse sobre um ativo Conjunto de imagens, selecione **[!UICONTROL Selecionar]** (ícone de marca de seleção) e **[!UICONTROL Editar]** na barra de ferramentas.
-   * Selecione em um ativo Conjunto de imagens e selecione **[!UICONTROL Editar]** (ícone de lápis) na barra de ferramentas.
+   * Passe o mouse sobre um ativo Conjunto de imagens, selecione **[!UICONTROL Select]** (ícone de marca de seleção) e **[!UICONTROL Editar]** na barra de ferramentas.
+   * Select um ativo Conjunto de imagens e selecione **[!UICONTROL Editar]** (ícone de lápis) na barra de ferramentas.
 
 1. Para editar as imagens no Conjunto de imagens, siga um destes procedimentos:
 
    * Para reordenar ativos, arraste uma imagem para um novo local (selecione o ícone reordenar para mover itens).
    * Para classificar itens em ordem crescente ou decrescente, selecione o cabeçalho da coluna.
-   * Para adicionar um ativo ou atualizar um ativo existente, selecione **[!UICONTROL Adicionar ativo]**. Navegue até um ativo, selecione-o e, em seguida, selecione **[!UICONTROL Selecionar]** próximo ao canto superior direito da página.
+   * Para adicionar um ativo ou atualizar um ativo existente, selecione **[!UICONTROL Adicionar ativo]**. Navegue até um ativo, selecione-o e, em seguida, selecione **[!UICONTROL Select]** próximo ao canto superior direito da página.
      >[!NOTE]
      >
      >Se você excluir a imagem que o Experience Manager usa para a miniatura substituindo-a por outra imagem, o ativo original ainda será exibido.
    * Para excluir um ativo, selecione-o e selecione **[!UICONTROL Excluir ativo]**.
    * Para aplicar uma predefinição, próximo ao canto superior direito da página, selecione **[!UICONTROL Predefinição]** e, em seguida, selecione uma predefinição do visualizador.
-   * Para adicionar ou alterar uma miniatura, selecione o ícone de miniatura à direita do ativo. Navegue até a nova miniatura ou ativo de amostra, selecione-o e, em seguida, selecione **[!UICONTROL Selecionar]**.
+   * Para adicionar ou alterar uma miniatura, selecione o ícone de miniatura à direita do ativo. Navegue até a nova miniatura ou ativo de amostra, selecione-o e, em seguida, selecione **[!UICONTROL Select]**.
    * Para excluir um Conjunto de Imagens inteiro, navegue até o Conjunto de Imagens, selecione-o e **[!UICONTROL Excluir]**.
 
    >[!NOTE]
    >
    >Edite as imagens em um Conjunto de imagens ao navegar até o conjunto, selecionar **[!UICONTROL Definir membros]** no painel à esquerda e selecionar o ícone Lápis em um ativo individual para abrir a janela de edição.
 
-1. Selecione **[!UICONTROL Salvar]** quando terminar a edição.
+1. Select **[!UICONTROL Salve]** quando terminar de editar.
 
 ## Visualizar um conjunto de imagens {#previewing-image-sets}
 

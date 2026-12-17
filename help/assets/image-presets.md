@@ -25,14 +25,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '346'
+source-wordcount: '336'
 ht-degree: 3%
 ---
 # Aplicar predefinições de imagem do Dynamic Media {#applying-image-presets}
 
-As predefinições de imagem permitem que os ativos forneçam imagens dinamicamente em diferentes tamanhos, formatos ou com outras propriedades de imagem geradas dinamicamente. É possível escolher uma predefinição ao exportar imagens. A predefinição reformata imagens de acordo com as especificações especificadas pelo administrador.
+As predefinições de imagem permitem que os ativos forneçam imagens dinamicamente em diferentes tamanhos, formatos ou com outras propriedades de imagem geradas dinamicamente. É possível escolher uma predefinição ao exportar imagens. A predefinição reformata as imagens de acordo com as especificações definidas pelo administrador.
 
 Além disso, você pode escolher uma predefinição de imagem que seja responsiva (designada pelo botão **[!UICONTROL RESS]** depois de selecioná-la).
 
@@ -40,7 +40,7 @@ Esta seção descreve como usar predefinições de imagens. [Os administradores 
 
 >[!NOTE]
 >
->A geração de imagens inteligentes funciona com suas predefinições de imagens existentes e usa inteligência nos últimos milissegundos do delivery para reduzir ainda mais o tamanho do arquivo de imagem com base na velocidade do navegador ou da conexão de rede. Consulte [Smart Imaging](imaging-faq.md) para obter mais informações.
+>A geração de imagens inteligentes funciona com suas predefinições de imagens existentes e usa inteligência durante o delivery para reduzir ainda mais o tamanho do arquivo de imagem com base na velocidade do navegador ou da conexão de rede. Consulte [Smart Imaging](imaging-faq.md) para obter mais informações.
 
 É possível aplicar uma predefinição de imagem a uma imagem sempre que ela for visualizada.
 
@@ -62,7 +62,7 @@ Esta seção descreve como usar predefinições de imagens. [Os administradores 
 
 1. Siga um destes procedimentos:
 
-   * Selecione uma representação dinâmica para poder visualizar a predefinição de imagem.
+   * O Select cria uma representação dinâmica para visualizar a predefinição da imagem.
    * Para exibir o pop-up, selecione **[!UICONTROL URL]**, **[!UICONTROL Incorporar]** ou **[!UICONTROL RESS]**.
 
    >[!NOTE]

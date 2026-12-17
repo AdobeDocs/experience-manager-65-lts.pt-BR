@@ -25,10 +25,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '3098'
-ht-degree: 4%
+source-wordcount: '3074'
+ht-degree: 1%
 ---
 # Perfis de imagem de mídia dinâmica {#image-profiles}
 
@@ -53,16 +53,16 @@ Consulte também [limitações do Dynamic Media](/help/assets/limitations.md).
 
 As coordenadas de corte inteligente dependem da taxa de proporção. Para as várias configurações de recorte inteligente em um Perfil de imagem, se a proporção for a mesma para as dimensões adicionadas no Perfil de imagem, a mesma proporção será enviada para o Dynamic Media. A Adobe recomenda usar a mesma área de corte. Isso garante que não haja impacto em diferentes dimensões usadas no Perfil de imagem.
 
-Cada geração de Recorte inteligente criada requer processamento extra. Por exemplo, adicionar mais de cinco proporções de corte inteligente pode resultar em uma taxa de assimilação de ativos lenta. Também provoca um aumento de carga nos sistemas. Como você pode aplicar o Corte inteligente no nível da pasta, a Adobe recomenda usá-lo nas pastas *somente* onde for necessário.
+Cada geração de Recorte inteligente criada requer processamento extra. Por exemplo, adicionar mais de cinco proporções de corte inteligente pode resultar em uma taxa de assimilação de ativos lenta. Também aumenta o uso de recursos do sistema. Como é possível aplicar o Corte inteligente no nível da pasta, a Adobe recomenda usá-lo em pastas somente onde for necessário.
 
 **Diretrizes para definir o Recorte Inteligente em um Perfil de Imagem**
-Para manter o uso do Corte inteligente sob controle e otimizar o tempo de processamento e o armazenamento de cultivos, a Adobe recomenda as seguintes diretrizes e dicas:
+Para gerenciar o uso de Recorte inteligente e otimizar o tempo de processamento e o armazenamento de recortes, a Adobe recomenda as seguintes diretrizes e dicas:
 
-* Os ativos de imagem que terão um recorte inteligente aplicado a eles devem ter no mínimo 50 x 50 pixels ou mais.
+* Os ativos de imagem que têm um recorte inteligente aplicado a eles devem ter no mínimo 50 x 50 pixels ou mais.
 * Idealmente, tenha de 10 a 15 recortes inteligentes por imagem para otimizar as taxas de tela e o tempo de processamento.
 * Nomeie os cortes inteligentes com base nas dimensões do corte, não no uso final. Isso ajuda a otimizar para duplicatas em que uma única dimensão é usada em várias páginas.
-* Crie perfis de imagem ao nível da página/tipo de ativo para pastas e subpastas específicas em vez de um perfil de recorte inteligente comum que é aplicado a todas as pastas ou todos os ativos.
-* Um perfil de imagem aplicado a subpastas substitui um perfil de imagem aplicado à pasta.
+* Crie perfis de imagem para pastas e subpastas específicas em nível de página/tipo de ativo, em vez de um perfil de recorte inteligente comum aplicado a todas as pastas ou a todos os ativos.
+* Um Perfil de imagem que você aplica a subpastas substitui um Perfil de imagem que é aplicado à pasta.
 * Um Perfil de Imagem que contém dimensões de corte inteligente duplicadas não é permitido.
 * Perfis de imagem nomeados duplicados com opções de corte inteligente definidas não são permitidos.
 
@@ -77,7 +77,7 @@ Você tem duas opções de corte de imagem para escolher: Corte de pixels ou Cor
 | --- | --- | --- |
 | Cortar pixel | Imagens de corte em massa somente com base em dimensões. | Para usar esta opção, selecione **[!UICONTROL Recorte de pixel]** na lista suspensa Opções de Recorte.<br><br>Para recortar das laterais de uma imagem, digite o número de pixels a serem recortados de qualquer lado ou de cada lado da imagem. O quanto da imagem é cortada depende da configuração ppi (pixels por polegada) no arquivo de imagem.<br><br>O recorte de pixel do Perfil de Imagem é renderizado da seguinte maneira:<br>· Os valores são Superior, Inferior, Esquerdo e Direito.<br>· Superior esquerdo é considerado `0,0` e o recorte de pixel é calculado a partir desse ponto.<br>· Ponto inicial do recorte: Esquerdo é X e Superior é Y<br>· Cálculo horizontal: dimensão de pixel horizontal da imagem original menos Esquerdo e depois menos Direito.<br>· Cálculo vertical: Altura de pixel vertical menos Superior e depois menos Inferior.<br><br>Por exemplo, suponha que você tenha um 40000 x Imagem de 3000 pixels. Você usa valores: Superior=250, Inferior=500, Esquerda=300, Direita=700.<br><br>Do Canto superior esquerdo (300,250), use o espaço de preenchimento de (4000-300-700, 3000-250-500 ou 3000,2250). |
 | Corte inteligente | Recorte de imagens em massa com base em seu ponto focal visual. | O Recorte inteligente usa o poder da inteligência artificial no Adobe AI para automatizar rapidamente o recorte de imagens em massa. O Corte inteligente detecta automaticamente e recorta até o ponto focal em qualquer imagem para capturar o ponto de interesse desejado, independentemente do tamanho da tela.</p> <p>Para usar o Recorte inteligente, selecione **[!UICONTROL Recorte inteligente]** na lista suspensa Opções de recorte, à direita de Recorte responsivo de imagem, habilite (ative) o recurso.</p> <p>Os tamanhos padrão de pontos de interrupção de Grande, Medium e Pequeno geralmente cobrem a gama completa de tamanhos que a maioria das imagens é usada em dispositivos móveis e tablets, desktops e banners. Se desejar, você pode editar os nomes padrão Grande, Medium e Pequeno.</p> <p>Para adicionar mais pontos de interrupção, selecione **[!UICONTROL Adicionar corte]** para excluir um corte, selecione o ícone Lixeira. |
-| Amostra de cor e imagem | O gera uma amostra de imagem em massa para cada imagem. | **Observação**: não há suporte para a Amostra Inteligente no Dynamic Media Classic.<br><br>Localize e gere automaticamente amostras de alta qualidade a partir de imagens de produtos que mostram cor ou textura.<br><br>Para usar a Amostra de Cor e Imagem, selecione **[!UICONTROL Recorte Inteligente]** na lista suspensa Opções de Recorte e, à direita de Amostra de Cor e Imagem, habilite (ative) o recurso. Insira um valor de pixel nas caixas de texto Largura e Altura.<br><br>Embora todos os recortes de imagem estejam disponíveis no painel Representações, as amostras são usadas somente por meio do recurso Copiar URL. Use seu próprio componente de visualização para renderizar a amostra em seu site. (A exceção a essa regra são os banners do carrossel. O Dynamic Media fornece o componente de visualização para a amostra usada nos banners do carrossel.)<br><br>**Usando amostras de imagem**<br> A URL para amostras de imagem é simples. É:<br><br>`/is/image/company/&lt;asset_name&gt;:Swatch`<br>onde `:Swatch` é anexado à solicitação de ativo.<br><br>**Usando amostras de cores**<br> Para usar amostras de cores, você faz uma solicitação `req=userdata` com o seguinte:<br>`/is/image/&lt;company_name&gt;/&lt;swatch_asset_name&gt;:Swatch?req=userdata`<br><br>Por exemplo, este é um ativo de amostra no Dynamic Media Classic:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch`<br>e aqui está a URL `req=userdata` correspondente do ativo de amostra:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata`<br><br>A resposta do `req=userdata` é a seguinte:<br>`SmartCropDef=Swatch SmartCropHeight=200.0`<br>`SmartCropRect=0.421671,0.389815,0.0848564,0.0592593,200,200`<br>`SmartCropType=Swatch`<br>`SmartCropWidth=200.0`<br>`SmartSwatchColor=0xA56DB2`<br><br>Você também pode solicitar uma resposta do `req=userdata` no formato XML ou JSON, como nos seguintes exemplos de URL:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata,json`<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata,xml`<br><br>**Observação:** Crie seu próprio componente WCM para solicitar uma amostra de cores e analisar o atributo `SmartSwatchColor`, representado por um Valor hexadecimal do RGB de 24 bits.<br><br>Consulte também [`userdata` no Guia de Referência de Visualizadores](https://experienceleague.adobe.com/pt-br/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/req/r-userdata). |
+| Amostra de cor e imagem | O gera uma amostra de imagem em massa para cada imagem. | **Observação**: não há suporte para a Amostra Inteligente no Dynamic Media Classic.<br><br>Localize e gere automaticamente amostras de alta qualidade a partir de imagens de produtos que mostram cor ou textura.<br><br>Para usar a Amostra de Cor e Imagem, selecione **[!UICONTROL Recorte Inteligente]** na lista suspensa Opções de Recorte e, à direita de Amostra de Cor e Imagem, habilite (ative) o recurso. Insira um valor de pixel nas caixas de texto Largura e Altura.<br><br>Embora todos os recortes de imagem estejam disponíveis no painel Representações, as amostras são usadas somente por meio do recurso Copiar URL. Use seu próprio componente de visualização para renderizar a amostra em seu site. (A exceção a essa regra são os banners do carrossel. O Dynamic Media fornece o componente de visualização para a amostra usada nos banners do carrossel.)<br><br>**Usando amostras de imagem**<br> A URL para amostras de imagem é simples. É:<br><br>`/is/image/company/&lt;asset_name&gt;:Swatch`<br>onde `:Swatch` é anexado à solicitação de ativo.<br><br>**Usando amostras de cores**<br> Para usar amostras de cores, você faz uma solicitação `req=userdata` com o seguinte:<br>`/is/image/&lt;company_name&gt;/&lt;swatch_asset_name&gt;:Swatch?req=userdata`<br><br>Por exemplo, este é um ativo de amostra no Dynamic Media Classic:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch`<br>e aqui está a URL `req=userdata` correspondente do ativo de amostra:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata`<br><br>A resposta do `req=userdata` é a seguinte:<br>`SmartCropDef=Swatch SmartCropHeight=200.0`<br>`SmartCropRect=0.421671,0.389815,0.0848564,0.0592593,200,200`<br>`SmartCropType=Swatch`<br>`SmartCropWidth=200.0`<br>`SmartSwatchColor=0xA56DB2`<br><br>Você também pode solicitar uma resposta do `req=userdata` no formato XML ou JSON, como nos seguintes exemplos de URL:<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata,json`<br>`https://my.company.com:8080/is/image/DemoCo/Sleek:Swatch?req=userdata,xml`<br><br>**Observação:** Crie seu próprio componente WCM para solicitar uma amostra de cores e analisar o atributo `SmartSwatchColor`, representado por um Valor hexadecimal do RGB de 24 bits.<br><br>Consulte também [`userdata` no Guia de Referência de Visualizadores](https://experienceleague.adobe.com/en/docs/dynamic-media-developer-resources/image-serving-api/image-serving-api/http-protocol-reference/command-reference/req/r-userdata). |
 
 ## Tirar nitidez da máscara {#unsharp-mask}
 
@@ -85,7 +85,7 @@ Use a **[!UICONTROL Tirar nitidez da máscara]** para ajustar um efeito de filtr
 
 >[!NOTE]
 >
->A máscara de nitidez só é aplicada a representações em menor escala no PTIFF (tiff de pirâmide) com uma resolução reduzida de mais de 50%. Isso significa que as representações de maior tamanho dentro do ptiff não são afetadas pela máscara não nítida, enquanto representações de menor tamanho, como miniaturas, são alteradas (e mostram a máscara não nítida).
+>A máscara de nitidez só é aplicada a representações em menor escala no PTIFF (tiff de pirâmide) com uma resolução reduzida de mais de 50%. Isso significa que a máscara de não nitidez não afeta as representações de maior tamanho dentro do ptiff, enquanto altera representações de menor tamanho, como miniaturas (e mostra a máscara de não nitidez).
 
 Em **[!UICONTROL Tirar nitidez da máscara]**, você tem as seguintes opções de filtro:
 
@@ -107,8 +107,8 @@ Consulte também [Práticas recomendadas para organizar sua Assets digital para 
 
 **Para criar Perfis de Imagem de Mídia Dinâmica:**
 
-1. Selecione o logotipo do Adobe Experience Manager e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
-1. Selecione **[!UICONTROL Criar]** para adicionar um Perfil de Imagem.
+1. Use o logotipo da Adobe Experience Manager no Select e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
+1. Select **[!UICONTROL Crie]** para poder adicionar um Perfil de Imagem.
 1. Insira um nome de perfil e valores para Tirar nitidez da máscara, do recorte ou da amostra, ou ambos.
 
    Use um nome de perfil específico para a finalidade pretendida. Por exemplo, se você quiser criar um perfil que gere apenas amostras, ou seja, o Recorte inteligente está desativado (desativado) e a Amostra de cor e imagem está ativada (ativada), use o nome de perfil &quot;Amostras inteligentes&quot;.
@@ -121,8 +121,8 @@ Consulte também [Práticas recomendadas para organizar sua Assets digital para 
 
 ## Editar ou excluir perfis de imagem do Dynamic Media {#editing-or-deleting-image-profiles}
 
-1. Selecione o logotipo do Experience Manager e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
-1. Selecione o Perfil de imagem que deseja editar ou remover. Para editá-lo, selecione **[!UICONTROL Editar Perfil de Imagem]**. Para removê-lo, selecione **[!UICONTROL Excluir Perfil de Imagem]**.
+1. Use o logotipo da Experience Manager no Select e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
+1. Select o Perfil de imagem que você deseja editar ou remover. Para editá-lo, selecione **[!UICONTROL Editar Perfil de Imagem]**. Para removê-lo, selecione **[!UICONTROL Excluir Perfil de Imagem]**.
 
    ![chlimage_1-254](assets/chlimage_1-254.png)
 
@@ -130,15 +130,15 @@ Consulte também [Práticas recomendadas para organizar sua Assets digital para 
 
 ## Aplicar um perfil de imagem do Dynamic Media a pastas {#applying-an-image-profile-to-folders}
 
-Quando você atribui um Perfil de imagem a uma pasta, todas as subpastas herdam automaticamente o perfil da pasta principal. Esse fluxo de trabalho significa que você pode atribuir apenas um Perfil de imagem a uma pasta. Dessa forma, considere cuidadosamente a estrutura de pastas de onde você faz upload, armazena, usa e arquiva ativos.
+Quando você atribui um Perfil de imagem a uma pasta, todas as subpastas herdam automaticamente o perfil da pasta principal. Esse fluxo de trabalho significa que você pode atribuir apenas um Perfil de imagem a uma pasta. Considere cuidadosamente a estrutura de pastas de onde você faz upload, armazena, usa e arquiva ativos.
 
 Se você atribuiu um Perfil de imagem diferente a uma pasta, o novo perfil substituirá o perfil anterior. Os ativos de pasta existentes anteriormente permanecem inalterados. O novo perfil é aplicado aos ativos que são adicionados à pasta posteriormente.
 
-As pastas que têm um perfil atribuído a elas são indicadas na interface do usuário usando o nome do perfil exibido no cartão.
+As pastas que têm um perfil atribuído a elas são indicadas na interface usando o nome do perfil que aparece no cartão.
 
 <!-- When you add smart crop to an existing Image Profile, you need to re-trigger the [DAM Update Asset workflow](assets-workflow.md) if you want to generate crops for existing assets in your asset repository. -->
 
-Aplique Perfis de imagem a pastas específicas ou globalmente a todos os ativos.
+Para aplicar Perfis de imagem a pastas específicas ou globalmente a todos os ativos, faça isso.
 
 É possível reprocessar ativos em uma pasta que já tenha um Perfil de imagem existente que você alterou posteriormente. Consulte [Reprocessar ativos em uma pasta depois de editar seu perfil de processamento](processing-profiles.md#reprocessing-assets).
 
@@ -146,30 +146,30 @@ Aplique Perfis de imagem a pastas específicas ou globalmente a todos os ativos.
 
 Aplique um Perfil de Imagem a uma pasta no menu **[!UICONTROL Ferramentas]** ou, se estiver na pasta, em **[!UICONTROL Propriedades]**. Esta seção descreve como aplicar Perfis de imagem a pastas de ambas as maneiras.
 
-As pastas que têm um perfil já atribuído a elas são indicadas ao exibir do nome do perfil logo abaixo do nome da pasta.
+A exibição do nome do perfil logo abaixo do nome da pasta indica pastas que têm um perfil já atribuído a elas.
 
-Você pode reprocessar ativos em uma pasta que já tenha um perfil de vídeo existente que você alterou posteriormente. Consulte [Reprocessar ativos em uma pasta depois de editar seu perfil de processamento](processing-profiles.md#reprocessing-assets).
+É possível reprocessar ativos em uma pasta que já tenha um perfil de imagem existente que você alterou posteriormente. Consulte [Reprocessar ativos em uma pasta depois de editar seu perfil de processamento](processing-profiles.md#reprocessing-assets).
 
 #### Aplicar Perfis de imagem do Dynamic Media a pastas da interface do usuário Perfis {#applying-image-profiles-to-folders-from-profiles-user-interface}
 
-1. Selecione o logotipo do Experience Manager e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
-1. Selecione o Perfil de imagem que deseja aplicar a uma ou várias pastas.
+1. Use o logotipo da Experience Manager no Select e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
+1. Select o Perfil de imagem que deseja aplicar a uma ou várias pastas.
 
    ![chlimage_1-255](assets/chlimage_1-255.png)
 
-1. Selecione **[!UICONTROL Aplicar perfil de processamento às pastas]** e selecione uma ou várias pastas que deseja usar para receber os ativos carregados recentemente e selecione **[!UICONTROL Aplicar]**. As pastas que têm um perfil já atribuído a elas são indicadas ao exibir do nome do perfil logo abaixo do nome da pasta.
+1. Select **[!UICONTROL Aplicar perfil de processamento às pastas]** e selecione uma ou várias pastas que deseja usar para receber os ativos carregados recentemente e selecione **[!UICONTROL Aplicar]**. A exibição do nome do perfil logo abaixo do nome da pasta indica pastas que têm um perfil já atribuído a elas.
 
 #### Aplicar perfis de imagem do Dynamic Media a pastas de propriedades {#applying-image-profiles-to-folders-from-properties}
 
-1. Selecione o logotipo do Experience League e navegue até **[!UICONTROL Assets]**. Em seguida, navegue até a pasta principal da pasta à qual deseja aplicar um Perfil de imagem.
+1. Use o logotipo da Adobe Experience Manager no Select e navegue até **[!UICONTROL Assets]**. Em seguida, navegue até a pasta principal da pasta à qual deseja aplicar um Perfil de imagem.
 1. Na pasta, marque a marca de seleção para selecioná-la e selecione **[!UICONTROL Propriedades]**.
-1. Selecione a guia **[!UICONTROL Perfis de imagem]**. Na lista suspensa **[!UICONTROL Nome do Perfil]**, selecione o perfil e **[!UICONTROL Salvar e Fechar]**. As pastas que têm um perfil já atribuído a elas são indicadas ao exibir do nome do perfil logo abaixo do nome da pasta.
+1. Select na guia **[!UICONTROL Perfis de imagem]**. Na lista suspensa **[!UICONTROL Nome do Perfil]**, selecione o perfil e **[!UICONTROL Salvar e Fechar]**. A exibição do nome do perfil logo abaixo do nome da pasta indica pastas que têm um perfil já atribuído a elas.
 
    ![chlimage_1-256](assets/chlimage_1-256.png)
 
 ### Aplicar um perfil de imagem do Dynamic Media globalmente {#applying-an-image-profile-globally}
 
-Além de aplicar um perfil a uma pasta, também é possível aplicá-lo globalmente para que qualquer conteúdo carregado nos ativos do Experience Manager em qualquer pasta tenha o perfil selecionado aplicado.
+Além de aplicar um perfil a uma pasta, também é possível aplicá-lo globalmente para que qualquer conteúdo carregado no Experience Manager Assets em qualquer pasta tenha o perfil selecionado aplicado.
 
 Você pode reprocessar ativos em uma pasta que já tenha um perfil de vídeo existente que você alterou posteriormente. Consulte [Reprocessando ativos em uma pasta após editar seu perfil de processamento](processing-profiles.md#reprocessing-assets).
 
@@ -203,9 +203,9 @@ Consulte também [Editar o recorte inteligente ou a amostra inteligente de vári
 
 **Para editar o recorte inteligente ou a amostra inteligente de uma única imagem:**
 
-1. Selecione o logotipo do Experience Manager e navegue até o **[!UICONTROL Assets]**, em seguida, acesse a pasta que tem um Recorte inteligente ou um Perfil de Imagem de amostra inteligente aplicado a ela.
-1. Selecione a pasta para poder abrir seu conteúdo.
-1. Selecione a imagem cujo corte inteligente ou amostra inteligente você deseja ajustar.
+1. Use o logotipo do Experience Manager e navegue até o **[!UICONTROL Assets]**, em seguida, acesse a pasta que tem um Recorte inteligente ou um Perfil de Imagem de amostra inteligente aplicado a ela.
+1. Select a pasta para que você possa abrir seu conteúdo.
+1. Select a imagem cujo recorte inteligente ou amostra inteligente você deseja ajustar.
 1. Na barra de ferramentas, selecione **[!UICONTROL Recorte inteligente]**.
 
    >[!TIP]
@@ -214,8 +214,8 @@ Consulte também [Editar o recorte inteligente ou a amostra inteligente de vári
 
 1. Siga um destes procedimentos:
 
-   * Próximo ao canto superior direito da página, arraste a barra deslizante para a esquerda ou direita para aumentar ou diminuir a exibição da imagem, respectivamente.
-   * Na imagem, arraste uma alça de canto para ajustar o tamanho da área visível do corte ou da amostra.
+   * Próximo ao canto superior direito da página, arraste a barra deslizante para a esquerda ou direita para aumentar ou diminuir a exibição da imagem.
+   * Para ajustar o tamanho da área visível do corte ou da amostra, arraste uma alça de canto na imagem.
    * Na imagem, arraste a caixa/amostra para um novo local. Só é possível editar amostras de imagens; as amostras de cores são estáticas.
    * Acima da imagem, selecione **[!UICONTROL Reverter]** para desfazer todas as edições e restaurar o recorte ou a amostra original.
 
@@ -227,7 +227,7 @@ Consulte também [Editar o recorte inteligente ou a amostra inteligente de vári
 >
 >* O recorte inteligente está disponível somente no modo Dynamic Media - Scene7.
 
-Depois de aplicar um Perfil de imagem - contendo Recorte inteligente - a uma pasta, todas as imagens nessa pasta têm um recorte aplicado a elas. Se desejar, você pode *realinhar manualmente* ou redimensionar a janela de recorte inteligente em várias imagens para refinar ainda mais seu ponto focal.
+Depois de aplicar um Perfil de imagem - contendo Recorte inteligente - a uma pasta, todas as imagens nessa pasta têm um recorte aplicado a elas. Realinhe ou redimensione a janela de recorte inteligente em várias imagens manualmente para refinar ainda mais seu ponto focal.
 
 Depois de editar um recorte inteligente e salvar, a alteração é propagada em todos os lugares em que você usa o recorte para as imagens específicas.
 
@@ -235,7 +235,7 @@ Execute novamente o corte inteligente para gerar os cortes adicionais novamente,
 
 **Para editar o recorte inteligente ou a amostra inteligente de várias imagens:**
 
-1. Selecione o logotipo do Experience Manager e navegue até o **[!UICONTROL Assets]** e, em seguida, acesse uma pasta que tenha um Perfil de Imagem de corte inteligente ou de amostra inteligente aplicado a ela.
+1. Use o logotipo do Experience Manager e navegue até o **[!UICONTROL Assets]**, depois vá até uma pasta que tenha um perfil de imagem de recorte inteligente ou de amostra inteligente aplicado a ela.
 1. Na pasta, selecione as **[!UICONTROL Mais Ações]** (...) e selecione **[!UICONTROL Recorte inteligente]**.
 
 1. Na página **[!UICONTROL Editar cortes inteligentes]**, siga um destes procedimentos:
@@ -254,7 +254,7 @@ Execute novamente o corte inteligente para gerar os cortes adicionais novamente,
 
    * Redimensionar a caixa de corte inteligente. Siga um destes procedimentos:
 
-     * Se a imagem tiver apenas um recorte inteligente ou uma amostra inteligente, arraste a alça do canto da caixa de recorte para ajustar o tamanho da área visível do recorte.
+     * Se a imagem tiver apenas um recorte inteligente ou uma amostra inteligente, para ajustar o tamanho da área visível do recorte, arraste a alça de canto da caixa de recorte na imagem.
      * Se a imagem tiver um corte inteligente e uma amostra inteligente, arraste a alça do canto da caixa de corte para ajustar o tamanho da área visível do corte. Ou selecione a amostra inteligente abaixo da imagem (as amostras de cores são estáticas) e arraste a alça do canto da caixa de recorte para ajustar o tamanho da área visível da amostra.
 
      ![Redimensionar o recorte inteligente de uma imagem](assets/edit_smart_crops-resize.png)
@@ -268,7 +268,7 @@ Execute novamente o corte inteligente para gerar os cortes adicionais novamente,
 
    * Desfazer todas as edições e restaurar o recorte inteligente original ou a amostra inteligente (aplica-se somente à sessão de edição atual).
 
-     Selecione **[!UICONTROL Reverter]** acima da imagem.
+     Select **[!UICONTROL Reverter]** acima da imagem.
 
      ![editar_cortes_inteligentes-reverter](assets/edit_smart_crops-revert.png)
 
@@ -280,19 +280,19 @@ Ao remover um Perfil de imagem de uma pasta, todas as subpastas herdam automatic
 
 Remova um Perfil de Imagem de uma pasta no menu **[!UICONTROL Ferramentas]** ou, se estiver na pasta, em **[!UICONTROL Propriedades]**. Esta seção descreve como remover Perfis de imagem de pastas de ambas as maneiras.
 
-### Remover perfis de imagem do Dynamic Media das pastas por meio da interface do usuário Perfis {#removing-image-profiles-from-folders-via-profiles-user-interface}
+### Remover perfis de imagem do Dynamic Media das pastas usando a interface do usuário Perfis {#removing-image-profiles-from-folders-via-profiles-user-interface}
 
-1. Selecione o logotipo do Experience Manager e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
-1. Selecione o Perfil de imagem que deseja remover de uma ou várias pastas.
-1. Selecione **[!UICONTROL Remover Perfil de Processamento das Pastas]**, selecione uma ou várias pastas que deseja usar para remover o perfil e selecione **[!UICONTROL Remover]**.
+1. Use o logotipo da Experience Manager no Select e navegue até **[!UICONTROL Ferramentas]** > **[!UICONTROL Assets]** > **[!UICONTROL Perfis de imagem]**.
+1. Select o Perfil de imagem que deseja remover de uma ou várias pastas.
+1. Select **[!UICONTROL Remover Perfil de Processamento das Pastas]** e selecione uma ou várias pastas que deseja usar para remover o perfil e selecione **[!UICONTROL Remover]**.
 
    É possível confirmar que o Perfil de imagem não é mais aplicado a uma pasta porque o nome não aparece mais abaixo do nome da pasta.
 
-### Remova perfis de imagem do Dynamic Media das pastas por meio de Propriedades {#removing-image-profiles-from-folders-via-properties}
+### Remover perfis de imagem do Dynamic Media das pastas usando propriedades {#removing-image-profiles-from-folders-via-properties}
 
-1. Selecione o logotipo do Experience Manager, navegue até a **[!UICONTROL Assets]** e, em seguida, acesse a pasta da qual deseja remover um Perfil de Imagem.
+1. Use o logotipo da Experience Manager no Select e navegue até o **[!UICONTROL Assets]** e, em seguida, até a pasta da qual você deseja remover um Perfil de Imagem.
 1. Na pasta, marque a marca de seleção para selecioná-la e selecione **[!UICONTROL Propriedades]**.
-1. Selecione a guia **[!UICONTROL Perfis de imagem]**.
+1. Select na guia **[!UICONTROL Perfis de imagem]**.
 1. Na lista suspensa **[!UICONTROL Nome do Perfil]**, selecione **[!UICONTROL Nenhum]** e **[!UICONTROL Salvar e Fechar]**.
 
-   As pastas que têm um perfil já atribuído a elas são indicadas ao exibir do nome do perfil logo abaixo do nome da pasta.
+   A exibição do nome do perfil logo abaixo do nome da pasta indica pastas que têm um perfil já atribuído a elas.
