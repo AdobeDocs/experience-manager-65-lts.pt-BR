@@ -27,9 +27,9 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '788'
+source-wordcount: '758'
 ht-degree: 3%
 ---
 # Entrega de conteúdo HTTP/2 {#http-delivery-of-content}
@@ -38,11 +38,11 @@ A Adobe está animada em anunciar a disponibilidade da entrega de conteúdo HTTP
 
 >[!NOTE]
 >
->Esse recurso exige o uso da CDN pronta para uso que é fornecida com o Adobe Experience Manager Dynamic Media. Qualquer outra CDN personalizada não é compatível com esse recurso.
+>Esse recurso exige o uso da CDN padrão fornecida com o Adobe Experience Manager Dynamic Media. Qualquer outra CDN personalizada não é compatível com esse recurso.
 
 ## O que é HTTP/2? {#what-is-http}
 
-HTTP/2 melhora a maneira como os navegadores e servidores se comunicam, permitindo uma transferência mais rápida de informações e reduzindo a quantidade de poder de processamento necessária.
+HTTP/2 melhora a maneira como navegadores e servidores se comunicam. Ele permite uma transferência mais rápida das informações e, ao mesmo tempo, reduz a quantidade de poder de processamento necessário.
 
 O site a seguir descreve o HTTP/2 e seus benefícios de maneira breve e simples:
 
@@ -50,16 +50,14 @@ O site a seguir descreve o HTTP/2 e seus benefícios de maneira breve e simples:
 
 ## Quais são os principais benefícios da migração para HTTP/2 na entrega de conteúdo? {#what-are-the-key-benefits-of-moving-to-http-for-content-delivery}
 
-A melhora do desempenho pode variar muito. Ela se baseia em muitos fatores, como o código do site, a forma como você usa o Dynamic Media, o dispositivo, a tela e a localização do consumidor.
+A melhora do desempenho pode variar muito. Ela se baseia em fatores como o código do site, o uso do Dynamic Media e o dispositivo, a tela e a localização do consumidor.
 
 Os próprios testes da Adobe produziram os seguintes resultados:
 
 * Para imagens, o tempo de resposta melhorou de 7% a 28%, dependendo do dispositivo e do navegador. Os ganhos de desempenho mais notáveis foram em dispositivos iOS.
-* Para visualizadores, o desempenho do tempo de carregamento melhorou em 15%.
+* Para visualizadores, o desempenho de tempo de carregamento melhorou em até 15%.
 
-A demonstração a seguir ilustra a diferença entre o carregamento HTTP/1 e HTTP/2:
-
-[https://http2.akamai.com/demo](https://http2.akamai.com/demo)
+Consulte também [Uma Introdução a HTTP/2](https://techdocs.akamai.com/tutorials/docs/introducing-http-2)
 
 ## Posso mudar para HTTP/2? {#am-i-eligible-to-switch-over-to-http}
 
@@ -67,33 +65,33 @@ Para usar HTTP/2, você deve atender aos seguintes requisitos:
 
 * Use HTTPS seguro para suas solicitações de mídia avançada.
 * Use a CDN (content delivery network) fornecida pela Adobe como parte de sua licença do Dynamic Media.
-* Use um domínio dedicado (não company-h.assetsadobe#.com).
+* Use um domínio dedicado (não empresa-h.assetsadobe#.com).
 
-  Se você já tiver um domínio dedicado, poderá aceitar por meio do Suporte ao cliente da Adobe.
+  Se você já tiver um domínio dedicado, poderá solicitar a ativação desse recurso por meio do Suporte ao cliente da Adobe.
 
   Se você não tiver um domínio dedicado, a Adobe planeja agendar sua transição para HTTP/2 em 2018.
 
 ## Qual é o processo de habilitação do HTTP/2 para minha conta do Dynamic Media? {#what-is-the-process-for-enabling-http-for-my-dynamic-media-account}
 
-Você inicia a solicitação para mudar para HTTP/2; isso não é feito automaticamente para você.
+Você inicia a solicitação para ativar o HTTP/2; ela não é executada automaticamente.
 
-1. Para mudar para HTTP/2, inicie uma solicitação de Suporte ao cliente da Adobe. Consulte [Abrir um tíquete de suporte](https://experienceleague.adobe.com/pt-br?support-solution=General&lang=en&support-tab=home#support).
+1. Para habilitar HTTP/2, inicie uma solicitação de Suporte ao cliente da Adobe. Consulte [Abrir um tíquete de suporte](https://experienceleague.adobe.com/pt-br?support-solution=General&lang=en&support-tab=home#support).
 
    1. Forneça as seguintes informações em sua solicitação de suporte:
 
       1. Nome do contato principal, email, telefone.
-      1. Todos os domínios que serão transferidos para HTTP/2.
+      1. Todos os domínios que serão migrados para HTTP/2.
       1. Verifique se você usa HTTPS seguro para solicitações de mídia avançada.
-      1. Verifique se você usa a CDN por meio do Adobe e se não é gerenciado com um relacionamento direto.
-      1. Verifique se você usa um domínio dedicado. Se você usa o Dynamic Media, você usa um domínio dedicado.
+      1. Verifique se você usa o CDN por meio do Adobe e se não tem uma relação direta com o provedor de CDN.
+      1. Verifique se você usa um domínio dedicado. Se você usar o Dynamic Media, deverá usar um domínio dedicado.
 
-   1. O Suporte ao cliente adiciona você à lista de espera do cliente HTTP/2 com base na ordem em que as solicitações foram enviadas.
+   1. O Suporte ao cliente adiciona você à lista de espera do cliente HTTP/2 na ordem em que as solicitações foram recebidas.
    1. Quando a Adobe estiver pronta para atender à sua solicitação, o Suporte ao cliente entrará em contato com você para coordenar a transição e definir uma data limite.
-   1. Você é notificado após a conclusão e pode verificar se a transição para HTTP2 foi bem-sucedida.
+   1. Você é notificado após a conclusão e pode verificar a transição bem-sucedida para HTTP/2.
 
-      Como o navegador não declara esse fato, é necessário baixar uma extensão.
+      Como o navegador não fornece essas informações, é necessário baixar uma extensão.
 
-      Para o Firefox e o Chrome, há uma extensão chamada &quot;Indicador HTTP/2 e SPDY&quot;. Os navegadores só são compatíveis com http/2 de forma segura, portanto, é necessário chamar um URL com https para verificação. Se http/2 for suportado, ele será indicado pela extensão na forma de um símbolo de Flash azul, e um cabeçalho &quot;X-Firefox-Spdy&quot; : &quot;h2&quot;.
+      Para o Firefox e o Chrome, há uma extensão chamada &quot;Indicador HTTP/2 e SPDY&quot;. Os navegadores só são compatíveis com HTTP/2 de forma segura, portanto, é necessário chamar um URL com https para verificação. Se HTTP/2 for aceito, a extensão o indicará com um símbolo Flash azul e um cabeçalho &quot;X-Firefox-Spdy&quot;: &quot;h2&quot;.
 
 ## Quando posso esperar a transição para HTTP/2? {#when-can-i-expect-to-be-transitioned-over-to-http}
 
@@ -101,7 +99,7 @@ As solicitações são processadas na ordem em que são recebidas pelo Suporte a
 
 >[!NOTE]
 >
->Pode haver um lead time longo, pois a transição para HTTP/2 envolve a limpeza do cache. Portanto, somente algumas transições de clientes podem ser tratadas de cada vez.
+>Pode haver um atraso significativo porque a transição para HTTP/2 envolve a limpeza do cache. Portanto, somente algumas transições de clientes podem ser tratadas de cada vez.
 
 ## Quais são os riscos com a mudança para HTTP/2? {#what-are-the-risks-with-moving-to-http}
 
@@ -113,4 +111,4 @@ O conteúdo não armazenado em cache atinge diretamente os servidores de origem 
 
 Como o navegador não declara esse fato, é necessário baixar uma extensão.
 
-Para o Firefox e o Chrome, há uma extensão chamada &quot;Indicador HTTP/2 e SPDY&quot;. Os navegadores só são compatíveis com http/2 de forma segura, portanto, é necessário chamar um URL com https para verificação. Se houver suporte para http/2, ele será indicado pela extensão na forma de um símbolo Flash azul e um cabeçalho `X-Firefox-Spdy` : `h2`.
+Para o Firefox e o Chrome, há uma extensão chamada &quot;Indicador HTTP/2 e SPDY&quot;. Os navegadores só são compatíveis com http/2 de forma segura, portanto, é necessário chamar um URL com https para verificação. Se http/2 for aceito, a extensão a indicará com um símbolo Flash azul e um cabeçalho `X-Firefox-Spdy`: `h2`.
